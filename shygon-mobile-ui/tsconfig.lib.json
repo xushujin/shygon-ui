@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "./src",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "./dist/types",
+    "outDir": "./dist/types"
+  },
+  "include": [
+    "src/env.d.ts",
+    "src/index.ts",
+    "src/global.d.ts",
+    "src/utils/**/*.ts",
+    "src/composables/**/*.ts",
+    "src/components/**/*.vue",
+    "src/components/**/*.ts"
+  ]
+}

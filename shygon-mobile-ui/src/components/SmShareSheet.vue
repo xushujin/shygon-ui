@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 const open = defineModel<boolean>({ default: false })
+const props = defineProps<{ teleport?: string | HTMLElement }>()
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 const emit = defineEmits<{ select: [name: string] }>()
 
 const channels: { name: string; icon: MobileIconName; tone: string }[] = [
@@ -19,7 +23,7 @@ const pick = (name: string) => {
 </script>
 
 <template>
-  <Teleport to="#sm-overlay-host">
+  <Teleport :to="teleportTarget">
     <Transition name="sg-fade">
       <div v-if="open" class="sm-sh-mask" @click.self="open = false">
         <Transition name="sg-sheet-up" appear>

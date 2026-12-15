@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import SmIcon from './SmIcon.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 export interface MobilePoster {
   id: string
@@ -10,7 +11,8 @@ export interface MobilePoster {
   code: string
 }
 
-const props = defineProps<{ items: MobilePoster[] }>()
+const props = defineProps<{ items: MobilePoster[]; teleport?: string | HTMLElement }>()
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 
 const open = ref(false)
 const idx = ref(0)
@@ -47,7 +49,7 @@ const prev = () => {
     </button>
   </div>
 
-  <Teleport to="#sm-overlay-host">
+  <Teleport :to="teleportTarget">
     <Transition name="sg-fade">
       <div v-if="open" class="sm-ip-mask" @click.self="open = false">
         <header class="sm-ip-top">

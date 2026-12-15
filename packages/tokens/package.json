@@ -1,14 +1,34 @@
 {
   "name": "@shygon/tokens",
   "version": "1.0.0",
-  "private": true,
+  "description": "Shygon UI design tokens — Warm Tea Forest × Sage Linen Flat 2.0 CSS variables, surfaces, and organic motion physics",
+  "license": "MIT",
   "type": "module",
-  "main": "./src/index.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./src/index.ts"
+    },
+    "./all.css": "./src/all.css",
     "./tokens.css": "./src/tokens.css",
     "./surfaces.css": "./src/surfaces.css",
-    "./motion.css": "./src/motion.css",
-    "./all.css": "./src/all.css"
+    "./motion.css": "./src/motion.css"
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   }
 }

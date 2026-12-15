@@ -9,7 +9,13 @@ export interface MobileTab {
 }
 
 const active = defineModel<string>({ required: true })
-const props = defineProps<{ tabs: MobileTab[] }>()
+const props = withDefaults(
+  defineProps<{
+    tabs: MobileTab[]
+    hidden?: boolean
+  }>(),
+  { hidden: false },
+)
 
 const dockRef = ref<HTMLElement | null>(null)
 const pillLeft = ref(0)
@@ -176,7 +182,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <nav class="sm-dock-wrap" aria-label="底部导航（点击或滑动切换）">
+  <nav
+    class="sm-dock-wrap"
+    :class="{ 'is-hidden': hidden }"
+    aria-label="底部导航（点击或滑动切换）"
+  >
     <div
       ref="dockRef"
       class="sm-dock sg-surface-glass"
@@ -243,6 +253,19 @@ onUnmounted(() => {
   right: 14px;
   bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 40;
+  pointer-events: none;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms var(--sg-ease-tactile);
+  will-change: transform, opacity;
+}
+
+.sm-dock-wrap.is-hidden {
+  transform: translateY(calc(100% + 26px));
+  opacity: 0;
+}
+
+.sm-dock-wrap.is-hidden .sm-dock {
   pointer-events: none;
 }
 

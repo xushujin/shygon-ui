@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, watch, onUnmounted } from 'vue'
 import { SmTabBar, SmToast, SmSheet, SmButton, SmIcon, SmTag, SmBackTop } from '@/components'
 import type { MobileTab } from '@/components/SmTabBar.vue'
 import HomeView from '@/views/HomeView.vue'
@@ -14,6 +14,47 @@ const compCategory = ref('basic')
 const quickSheetOpen = ref(false)
 const quickNote = ref('')
 const fullScreenMode = ref(false)
+const tabBarHidden = ref(false)
+const scrollTop = ref(0)
+const viewportRef = ref<HTMLElement | null>(null)
+let scrollIdleTimer: number | null = null
+let suppressHideUntil = 0
+
+const onViewportScroll = () => {
+  const el = viewportRef.value
+  if (!el) return
+  const y = el.scrollTop
+  scrollTop.value = y
+
+  // Ignore programmatic scroll resets during tab switching / rocket launch
+  if (performance.now() < suppressHideUntil) {
+    tabBarHidden.value = false
+    return
+  }
+
+  // Hide tab bar ONLY while actively scrolling, auto-restore once scrolling stops
+  if (y > 16) {
+    tabBarHidden.value = true
+    if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+    scrollIdleTimer = window.setTimeout(() => {
+      tabBarHidden.value = false
+    }, 240)
+  } else {
+    if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+    tabBarHidden.value = false
+  }
+}
+
+const scrollToTop = () => {
+  suppressHideUntil = performance.now() + 650
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+  tabBarHidden.value = false
+  viewportRef.value?.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+onUnmounted(() => {
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+})
 
 const { theme, toggleTheme } = useTheme()
 const { show } = useMobileToast()
@@ -30,6 +71,12 @@ watch(activeTab, (next, prev) => {
   const nextIdx = tabs.findIndex((t) => t.id === next)
   const prevIdx = tabs.findIndex((t) => t.id === prev)
   pageTransition.value = nextIdx >= prevIdx ? 'sm-slide-left' : 'sm-slide-right'
+  // Suppress scroll-hide during tab switch so tabbar slide + ripple + spin play cleanly
+  suppressHideUntil = performance.now() + 520
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+  tabBarHidden.value = false
+  scrollTop.value = 0
+  if (viewportRef.value) viewportRef.value.scrollTop = 0
 })
 
 const submitQuickNote = () => {
@@ -96,7 +143,7 @@ const submitQuickNote = () => {
       </div>
 
       <!-- Scrollable App Viewport -->
-      <main class="phone-viewport">
+      <main ref="viewportRef" class="phone-viewport" @scroll.passive="onViewportScroll">
         <Transition :name="pageTransition" mode="out-in">
           <HomeView
             v-if="activeTab === 'home'"
@@ -119,13 +166,17 @@ const submitQuickNote = () => {
         </Transition>
       </main>
 
-      <!-- Floating Organic Tab Bar -->
-      <SmTabBar v-model="activeTab" :tabs="tabs" />
+      <!-- Floating Organic Tab Bar (auto-hides on scroll down) -->
+      <SmTabBar v-model="activeTab" :tabs="tabs" :hidden="tabBarHidden" />
 
       <!-- Overlay Host for Sheets / ActionSheets / Dialogs -->
       <div id="sm-overlay-host" class="sm-overlay-host" />
 
-      <SmBackTop />
+      <SmBackTop
+        :visible="scrollTop > 80"
+        :tab-bar-hidden="tabBarHidden"
+        @launch="scrollToTop"
+      />
 
       <!-- Floating Capsule Toast -->
       <SmToast />
@@ -282,6 +333,18 @@ const submitQuickNote = () => {
   overflow-x: hidden;
   padding: 8px 16px 96px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.phone-viewport::-webkit-scrollbar {
+  display: none;
+}
+.phone-shell :deep(*) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.phone-shell :deep(*::-webkit-scrollbar) {
+  display: none;
 }
 
 .sm-overlay-host {

@@ -1,22 +1,49 @@
 {
-  "name": "shygon-mobile-ui",
+  "name": "@shygon/mobile-ui",
   "version": "1.0.0",
-  "private": true,
+  "description": "Shygon Mobile UI — 暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 移动端 H5 组件库（56+ 组件）",
+  "license": "MIT",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/shygon-mobile-ui.cjs",
+  "module": "./dist/shygon-mobile-ui.mjs",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/shygon-mobile-ui.mjs",
+      "require": "./dist/shygon-mobile-ui.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./global": {
+      "types": "./dist/types/global.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "dev": "vite --port 5174",
-    "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview --port 4174",
+    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
+    "build:demo": "vue-tsc --noEmit && vite build --outDir dist-demo",
+    "build": "npm run build:lib && npm run build:demo",
+    "preview": "vite preview --outDir dist-demo --port 4174",
     "typecheck": "vue-tsc --noEmit"
   },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
   "dependencies": {
-    "@shygon/tokens": "*",
-    "vue": "^3.5.13"
+    "@shygon/tokens": "*"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
+    "vue": "^3.5.13",
     "vue-tsc": "^2.2.0"
   }
 }

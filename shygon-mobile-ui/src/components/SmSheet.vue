@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import SmIcon from './SmIcon.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 const open = defineModel<boolean>({ default: false })
 
-defineProps<{
+const props = defineProps<{
   title?: string
   subtitle?: string
+  teleport?: string | HTMLElement
 }>()
+
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 
 const dragY = ref(0)
 let startY = 0
@@ -37,7 +41,7 @@ const onPointerUp = () => {
 </script>
 
 <template>
-  <Teleport to="#sm-overlay-host">
+  <Teleport :to="teleportTarget">
     <Transition name="sg-fade">
       <div v-if="open" class="sm-sheet-mask" @click.self="open = false">
         <Transition name="sg-sheet-up" appear>

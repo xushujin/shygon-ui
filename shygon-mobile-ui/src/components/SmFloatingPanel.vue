@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import SmIcon from './SmIcon.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 const open = defineModel<boolean>({ default: false })
+const props = defineProps<{ teleport?: string | HTMLElement }>()
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 const anchors = [120, 310, 520]
 const height = ref(310)
 const dragging = ref(false)
@@ -44,7 +47,7 @@ const cycleAnchor = () => {
 </script>
 
 <template>
-  <Teleport to="#sm-overlay-host">
+  <Teleport :to="teleportTarget">
     <Transition name="sg-sheet-up">
       <section
         v-if="open"

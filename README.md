@@ -1,8 +1,10 @@
 # Shygon UI
 
-> **暖茶森绿 × 清润亚麻 · 扁平化 2.0（Flat 2.0）跨端设计系统与 Vue 3 + TypeScript 组件库**
+> **暖茶森绿 × 清润亚麻 · 扁平化 2.0（Flat 2.0）跨端设计系统与标准化 Vue 3 + TypeScript 开源组件库**
 
-Shygon UI 是一套同时面向 **Web 管理后台（`shygon-admin-ui`）** 与 **移动端 H5（`shygon-mobile-ui`）** 的零第三方 UI 依赖组件体系，共内置 **118 个组件**（Web 端 **62 个** + 移动端 **56 个**），统一由共享设计变量底座 `@shygon/tokens` 驱动。
+Shygon UI 采用标准 Monorepo 工程化架构，包含框架无关的设计底座 `@shygon/tokens`，以及面向 Web 管理后台的 `@shygon/admin-ui`（**62 个组件 + `SAdminShell` 布局壳**）和面向移动端 H5 的 `@shygon/mobile-ui`（**56 个组件**），累计 **118 个零第三方 UI 依赖组件**。
+
+双端均支持 **ESM / CJS 双格式库构建、Tree-Shaking 按需引入、单组件 `app.use(Comp)` 插件注册、全量 `app.use(...)` 注册、完整 `.d.ts` 类型声明与 Volar 模板全局类型补全**。
 
 ---
 
@@ -12,100 +14,142 @@ Shygon UI 是一套同时面向 **Web 管理后台（`shygon-admin-ui`）** 与 
   - 摒弃冷峻科技蓝与纯白/纯黑高反差，底层采用带微弱森系呼吸感的 **清润亚麻 `#F3F4EE`**、**浅茶灰沙 `#EAECE4`** 与 **象牙暖瓷 `#FCFCF9`**，搭配 **暖茶森绿 `#2F6E51`** 主色与 **暖杉琥珀 / 温润陶土 / 嫩苔青 / 远山青** 语义色。
   - 完整内置 **晨露亚麻（Light）** 与 **暮林松烟（Warm Dark `#121714`）** 双主题，并提供实时 **设计系统调音台（`SThemeCustomizer`）** 动态切换主色倾向、同心圆角性格与亚麻纸纹。
 - **扁平化 2.0 触感细节（Flat 2.0 Tactile Craft）**
-  - 全量双端组件统一遵循 **微天光渐变表面 + 1px 顶部暖光描边（Rim Light） + 同心圆角几何 + 暖调多层次环境影**。
+  - 双端全量组件统一遵循 **微天光渐变表面 + 1px 顶部暖光描边（Rim Light）+ 同心圆角几何 + 松烟暖调多层次环境影**。
   - 全站数据指标采用 `tabular-nums` 等宽数字，动态更新零抖动。
 - **双端同源有机动效体系**
-  - Web 端与移动端共享三条物理贝塞尔曲线（`tactile` / `spring` / `out-expo`）。
-  - **Web 管理端**：支持可拖拽调宽的折叠二级侧边栏（同级/同目录拖拽调序、高亮滑块平滑跟随、抵达双环光晕波与图标旋转）、可拖拽排序的 `<KeepAlive>` 多标签工作栏、`⌘K` 指令面板、聚光灯漫游指引（`STour`）。
-  - **移动端 H5**：44px+ 拇指热区、支持点击与跟手滑动的悬浮毛玻璃底栏（抵达双环光晕波 + 360° 图标旋转）、可下拉拖拽关闭的底部抽屉（`SmSheet`）、三档磁吸悬浮面板、左滑操作列表、阻尼下拉刷新、手写茶墨签名板与 6 位安全数字键盘。
-- **双端 1:1 完整 8 类零依赖数据可视化图表**
-  - Web 端与移动端均内置 **面积图、柱状图、环形图、半圆仪表盘、六维雷达图、贡献热力图、转化漏斗图、迷你趋势图**，全部基于原生 SVG 打造，零外部图表库负担。
+  - **Web 管理端**：可拖拽调宽的折叠二级侧边栏（支持同级/同目录拖拽调序、高亮滑块平滑跟随、抵达双环光晕波与图标旋转）、可拖拽排序的 `<KeepAlive>` 多标签工作栏、`⌘K` 指令面板、聚光灯漫游指引（`STour`）与小火箭回顶（`SBackTop`）。
+  - **移动端 H5**：44px+ 拇指热区、支持点击与跟手滑动的悬浮毛玻璃底栏（滚动自动收起/停滑自动恢复、抵达双环光晕波 + 360° 图标旋转）、小火箭回顶（`SmBackTop`）、可下拉拖拽关闭的底部抽屉（`SmSheet`）、三档磁吸悬浮面板、左滑操作列表、阻尼下拉刷新、手写茶墨签名板与 6 位安全数字键盘。
+- **双端 1:1 完整 8 类零依赖 SVG 数据图表**
+  - Web 端与移动端均内置 **面积图、柱状图、环形图、半圆仪表盘、六维雷达图、贡献热力图、转化漏斗图、迷你趋势图**。
 
 ---
 
-## 仓库结构
+## Monorepo 包结构
 
 ```text
 shygon-ui/
 ├── packages/
-│   └── tokens/            # @shygon/tokens — 双端共享 CSS 变量、Flat 2.0 表面与动效物理曲线
-├── shygon-admin-ui/       # Web 管理端组件库（62 组件）+ 6 大完整示范页
-│   ├── public/            # Shygon 折叶茶印 favicon.svg / favicon.ico
+│   └── tokens/                 # @shygon/tokens — 设计变量、Flat 2.0 表面、动效曲线与主题工具
+│       ├── dist/               # TS 编译产物 (index.js + index.d.ts)
+│       └── src/                # tokens.css / surfaces.css / motion.css / all.css / index.ts
+├── shygon-admin-ui/            # @shygon/admin-ui — Web 管理后台组件库（62 组件 + SAdminShell）
+│   ├── dist/                   # 库构建产物 (shygon-admin-ui.mjs/.cjs + style.css + types/)
+│   ├── dist-demo/              # 交互式组件实验室构建产物
+│   ├── vite.lib.config.ts      # 标准库模式打包配置（Vue externalized）
+│   ├── tsconfig.lib.json       # .d.ts 类型声明输出配置
 │   └── src/
-│       ├── components/    # 62 个 S* 组件 + ShygonAdminUI 插件导出
-│       ├── composables/   # useTheme / useToast / useNotification
-│       ├── layout/        # AdminShell（二级菜单、同级拖拽调序、右侧拖拽调宽、多标签栏）
-│       └── views/         # 暖意概览 / 数据图表中心 / 组件全景库 / 数据管理 / 表单工作台 / 设计规范
-├── shygon-mobile-ui/      # 移动端 H5 组件库（56 组件）+ 4 大核心页 + 桌面端手机展台
-│   ├── public/            # Shygon 折叶茶印（琥珀露珠版）favicon.svg / favicon.ico
+│       ├── index.ts            # 库统一入口（withInstall + ShygonAdminUI + 公共类型）
+│       ├── global.d.ts         # Volar GlobalComponents 模板智能补全声明
+│       ├── utils/install.ts    # withInstall 插件包装工具
+│       ├── components/         # 62 个 S* 组件
+│       ├── composables/        # useTheme / useToast / useNotification
+│       ├── layout/             # AdminShell 布局壳
+│       └── views/              # 6 大演示页（概览 / 图表中心 / 组件全景库 / 表格 / 表单 / 规范）
+├── shygon-mobile-ui/           # @shygon/mobile-ui — 移动端 H5 组件库（56 组件）
+│   ├── dist/                   # 库构建产物 (shygon-mobile-ui.mjs/.cjs + style.css + types/)
+│   ├── dist-demo/              # 移动端真机展台演示站产物
+│   ├── vite.lib.config.ts      # 标准库模式打包配置（Vue externalized）
+│   ├── tsconfig.lib.json       # .d.ts 类型声明输出配置
 │   └── src/
-│       ├── components/    # 56 个 Sm* 组件 + ShygonMobileUI 插件导出
-│       ├── composables/   # useTheme / useMobileToast
-│       └── views/         # 首页 / 发现 / 组件全景（含 8 类图表）/ 我的
-├── DESIGN_SYSTEM.md       # 设计规范与 118 个组件完整清单
-└── package.json           # npm workspaces 根配置
+│       ├── index.ts            # 库统一入口（withInstall + ShygonMobileUI + 公共类型）
+│       ├── global.d.ts         # Volar GlobalComponents 模板智能补全声明
+│       ├── utils/install.ts    # withInstall + 弹层容器自适应解析（支持外部零配置挂载 body）
+│       ├── components/         # 56 个 Sm* 组件
+│       ├── composables/        # useTheme / useMobileToast
+│       └── views/              # 4 大演示页（首页 / 发现 / 组件与图表 / 我的）
+├── DESIGN_SYSTEM.md            # 设计语言规范与 118 个组件完整清单
+├── CONTRIBUTING.md             # 贡献与组件开发规范
+├── CHANGELOG.md                # 版本变更日志
+├── LICENSE                     # MIT 开源协议
+└── package.json                # npm workspaces 根编排
 ```
 
 ---
 
-## 快速开始
+## 外部项目引入指南
 
-环境要求：Node.js `>= 18`（已验证于 Node v24 + npm 11）。
+### Web 管理端（`@shygon/admin-ui`）
 
-```bash
-# 1. 安装依赖
-npm install
+```ts
+// 方式一：全量注册（支持自定义前缀与默认主题）
+import { createApp } from 'vue'
+import ShygonAdminUI from '@shygon/admin-ui'
+import '@shygon/admin-ui/style.css'
+import App from './App.vue'
 
-# 2. 启动 Web 管理端（默认 http://localhost:5173）
-npm run dev:admin
-
-# 3. 另开终端启动移动端 H5（默认 http://localhost:5174）
-npm run dev:mobile
+createApp(App).use(ShygonAdminUI, { theme: 'light' }).mount('#app')
 ```
 
-### 构建与类型检查
+```vue
+<!-- 方式二：按需 Tree-Shaking 引入 -->
+<script setup lang="ts">
+import { SButton, SCard, SChartArea, useToast } from '@shygon/admin-ui'
+import '@shygon/admin-ui/style.css'
+</script>
+```
+
+```ts
+// 方式三：单组件插件注册（Element Plus / Vant 风格）
+import { SButton, SModal } from '@shygon/admin-ui'
+app.use(SButton).use(SModal)
+```
+
+### 移动端 H5（`@shygon/mobile-ui`）
+
+```ts
+import { createApp } from 'vue'
+import ShygonMobileUI from '@shygon/mobile-ui'
+import '@shygon/mobile-ui/style.css'
+import App from './App.vue'
+
+createApp(App).use(ShygonMobileUI, { theme: 'light' }).mount('#app')
+```
+
+```vue
+<!-- 按需引入（弹层组件自动降级挂载至 body，外部零配置即用） -->
+<script setup lang="ts">
+import { SmButton, SmTabBar, SmAreaChart, SmSheet } from '@shygon/mobile-ui'
+import '@shygon/mobile-ui/style.css'
+</script>
+```
+
+### Volar / IDE 模板自动补全
+
+在消费项目的 `tsconfig.json` 中加入：
+
+```json
+{
+  "compilerOptions": {
+    "types": ["@shygon/admin-ui/global", "@shygon/mobile-ui/global"]
+  }
+}
+```
+
+---
+
+## 本地开发与全量构建
+
+环境要求：Node.js `>= 18`。
 
 ```bash
-# 双端严格 TypeScript 检查（vue-tsc --noEmit）+ Vite 生产构建
+# 安装依赖
+npm install
+
+# 启动交互式演示与组件实验室
+npm run dev:admin    # Web 管理端  http://localhost:5173
+npm run dev:mobile   # 移动端 H5  http://localhost:5174
+
+# 构建可发布的标准 npm 库包（ESM + CJS + style.css + .d.ts）
+npm run build:lib
+
+# 构建交互式演示站（dist-demo/）
+npm run build:demo
+
+# 一键全量构建（tokens + 双端库包 + 双端演示站）
 npm run build
 
-# 单独构建
-npm run build:admin
-npm run build:mobile
-
-# 仅执行类型检查
+# 全量严格 TypeScript 类型检查
 npm run typecheck
 ```
 
----
-
-## 组件引入方式
-
-双端均支持 **按需导入** 或 **Vue 插件全量注册**：
-
-```ts
-// Web 管理端（shygon-admin-ui）
-import '@shygon/tokens/all.css'
-import { ShygonAdminUI, SButton, SCard, SChartArea, useToast } from './src/components'
-
-app.use(ShygonAdminUI)
-```
-
-```ts
-// 移动端 H5（shygon-mobile-ui）
-import '@shygon/tokens/all.css'
-import { ShygonMobileUI, SmButton, SmTabBar, SmAreaChart, useMobileToast } from './src/components'
-
-app.use(ShygonMobileUI)
-```
-
----
-
-## 组件规模总览（共 118 个组件）
-
-| 端别 | 组件数 | 覆盖分类 |
-| :--- | :---: | :--- |
-| **Web 管理端 (`shygon-admin-ui`)** | **62** | 基础通用 (7) · 表单录入 (15) · 数据展示与 8 类图表 (21) · 导航与多标签/主题 (11) · 反馈浮层 (8) |
-| **移动端 H5 (`shygon-mobile-ui`)** | **56** | 基础布局 (7) · 表单与手势录入 (13) · 数据展示与 8 类图表 (22) · 导航分栏 (7) · 反馈弹层 (7) |
-
-详细组件列表与色彩/动效 Token 定义见 [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)。
+更多细节请参阅 [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)、[`CONTRIBUTING.md`](./CONTRIBUTING.md) 与各子包 README。

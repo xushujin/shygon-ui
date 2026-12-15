@@ -2,18 +2,22 @@
   "name": "shygon-ui",
   "version": "1.0.0",
   "private": true,
-  "description": "Shygon UI — 暖茶森绿 × 亚麻浅沙 | 扁平化 2.0 跨端设计系统与 Vue 3 组件库",
+  "description": "Shygon UI — 暖茶森绿 × 清润亚麻 | 扁平化 2.0 跨端设计系统与 Vue 3 组件库 Monorepo",
+  "license": "MIT",
   "workspaces": [
     "packages/*",
     "shygon-admin-ui",
     "shygon-mobile-ui"
   ],
   "scripts": {
-    "dev:admin": "npm --workspace=shygon-admin-ui run dev",
-    "dev:mobile": "npm --workspace=shygon-mobile-ui run dev",
-    "build": "npm --workspace=shygon-admin-ui run build && npm --workspace=shygon-mobile-ui run build",
-    "build:admin": "npm --workspace=shygon-admin-ui run build",
-    "build:mobile": "npm --workspace=shygon-mobile-ui run build",
-    "typecheck": "npm --workspace=shygon-admin-ui run typecheck && npm --workspace=shygon-mobile-ui run typecheck"
+    "dev:admin": "npm --workspace=@shygon/admin-ui run dev",
+    "dev:mobile": "npm --workspace=@shygon/mobile-ui run dev",
+    "build:tokens": "npm --workspace=@shygon/tokens run build",
+    "build:lib": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build:lib && npm --workspace=@shygon/mobile-ui run build:lib",
+    "build:demo": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build:demo && npm --workspace=@shygon/mobile-ui run build:demo",
+    "build": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build && npm --workspace=@shygon/mobile-ui run build",
+    "build:admin": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build",
+    "build:mobile": "npm run build:tokens && npm --workspace=@shygon/mobile-ui run build",
+    "typecheck": "npm --workspace=@shygon/tokens run typecheck && npm --workspace=@shygon/admin-ui run typecheck && npm --workspace=@shygon/mobile-ui run typecheck"
   }
 }

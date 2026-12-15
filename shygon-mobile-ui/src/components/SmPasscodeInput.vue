@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import SmIcon from './SmIcon.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 const code = defineModel<string>({ default: '' })
 
@@ -8,12 +9,15 @@ const props = withDefaults(
   defineProps<{
     length?: number
     masked?: boolean
+    teleport?: string | HTMLElement
   }>(),
   {
     length: 6,
     masked: false,
   },
 )
+
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 
 const emit = defineEmits<{ complete: [val: string] }>()
 const keyboardOpen = ref(false)
@@ -54,7 +58,7 @@ const tapKey = (k: string) => {
     </div>
     <div class="sm-otp__hint">轻点上方 6 位方格呼出 Flat 2.0 数字安全键盘</div>
 
-    <Teleport to="#sm-overlay-host">
+    <Teleport :to="teleportTarget">
       <Transition name="sg-fade">
         <div v-if="keyboardOpen" class="sm-kb-mask" @click.self="keyboardOpen = false">
           <Transition name="sg-sheet-up" appear>

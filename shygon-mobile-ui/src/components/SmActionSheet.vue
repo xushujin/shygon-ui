@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 export interface ActionSheetItem {
   key: string
@@ -10,10 +12,13 @@ export interface ActionSheetItem {
 }
 
 const open = defineModel<boolean>({ default: false })
-defineProps<{
+const props = defineProps<{
   title?: string
   actions: ActionSheetItem[]
+  teleport?: string | HTMLElement
 }>()
+
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 
 const emit = defineEmits<{ select: [key: string] }>()
 
@@ -24,7 +29,7 @@ const pick = (key: string) => {
 </script>
 
 <template>
-  <Teleport to="#sm-overlay-host">
+  <Teleport :to="teleportTarget">
     <Transition name="sg-fade">
       <div v-if="open" class="sm-as-mask" @click.self="open = false">
         <Transition name="sg-sheet-up" appear>

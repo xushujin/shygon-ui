@@ -1,14 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SmButton from './SmButton.vue'
+import { resolveOverlayTarget } from '@/utils/install'
 
 const open = defineModel<boolean>({ default: false })
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string
     message: string
     confirmText?: string
     cancelText?: string
     showCancel?: boolean
+    teleport?: string | HTMLElement
   }>(),
   {
     confirmText: '确认',
@@ -17,11 +20,13 @@ withDefaults(
   },
 )
 
+const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
+
 const emit = defineEmits<{ confirm: []; cancel: [] }>()
 </script>
 
 <template>
-  <Teleport to="#sm-overlay-host">
+  <Teleport :to="teleportTarget">
     <Transition name="sg-fade">
       <div v-if="open" class="sm-dlg-mask" @click.self="open = false">
         <Transition name="sg-modal" appear>

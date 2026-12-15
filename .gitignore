@@ -4,6 +4,8 @@ node_modules/
 # Build outputs
 dist/
 */dist/
+dist-demo/
+*/dist-demo/
 
 # OS & Editor files
 .DS_Store
