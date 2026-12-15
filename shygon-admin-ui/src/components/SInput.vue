@@ -64,11 +64,11 @@ const focused = ref(false)
 .s-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .s-field__label {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--sg-text-secondary);
 }
@@ -76,11 +76,11 @@ const focused = ref(false)
 .s-input-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: var(--sg-bg-elevated);
   border: 1px solid var(--sg-border-default);
   border-radius: var(--sg-radius-md);
-  padding: 0 12px;
+  padding: 0 10px;
   box-shadow:
     inset 0 1px 2px rgba(45, 39, 27, 0.04),
     0 1px 0 var(--sg-rim-light);
@@ -90,8 +90,8 @@ const focused = ref(false)
     background-color var(--sg-duration-fast) var(--sg-ease-tactile);
 }
 
-.s-input-box--md { height: 40px; }
-.s-input-box--sm { height: 34px; border-radius: var(--sg-radius-sm); }
+.s-input-box--md { height: 34px; }
+.s-input-box--sm { height: 30px; border-radius: var(--sg-radius-sm); }
 
 .s-input-box:hover:not(.is-disabled):not(.is-focused) {
   border-color: var(--sg-border-strong);

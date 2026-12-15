@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { SHYGON_PALETTE, SHYGON_MOTION, type ColorSwatch } from '@shygon/tokens'
-import { SCard, SButton, SBadge, SIcon } from '@/components'
+import { SCard, SButton, SIcon } from '@/components'
 import { useToast } from '@/composables/useToast'
 
 const { push } = useToast()
@@ -34,14 +34,6 @@ const copyToken = async (swatch: ColorSwatch) => {
 
 <template>
   <div class="tok">
-    <header class="sg-stagger-in" style="--sg-index: 0">
-      <SBadge tone="primary" size="sm">@shygon/tokens</SBadge>
-      <h1 class="tok__title">暖茶森绿 × 亚麻浅沙 · 设计规范</h1>
-      <p class="tok__desc">
-        点击任意色块即可复制 CSS Token；下方可实时对比扁平化 2.0 质感层次与三条核心弹簧动效曲线。
-      </p>
-    </header>
-
     <!-- Color Palette Sections -->
     <div class="tok__groups">
       <SCard
@@ -143,32 +135,32 @@ const copyToken = async (swatch: ColorSwatch) => {
 .tok {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 9px;
 }
 
 .tok__title {
-  margin: 8px 0 6px;
-  font-size: 26px;
+  margin: 3px 0 2px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .tok__desc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--sg-text-secondary);
 }
 
 .tok__groups {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 }
 
 .swatch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 7px;
 }
 
 .swatch {
@@ -243,7 +235,7 @@ const copyToken = async (swatch: ColorSwatch) => {
 .tok__bottom {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 8px;
 }
 
 .compare-grid {

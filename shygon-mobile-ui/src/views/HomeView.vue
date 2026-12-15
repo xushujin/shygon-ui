@@ -187,7 +187,7 @@ const notes = ref([
 .m-home {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 8px;
 }
 
 .m-home__top {
@@ -197,13 +197,13 @@ const notes = ref([
 }
 
 .m-home__hello {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--sg-text-tertiary);
 }
 
 .m-home__title {
-  margin: 2px 0 0;
-  font-size: 23px;
+  margin: 1px 0 0;
+  font-size: 20px;
   font-weight: 750;
   letter-spacing: -0.025em;
 }
@@ -212,7 +212,7 @@ const notes = ref([
   font-family: var(--sg-font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 27px;
+  font-size: 24px;
   color: var(--sg-primary-500);
 }
 
@@ -279,16 +279,16 @@ const notes = ref([
 .m-quick {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 6px;
 }
 
 .m-quick__btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 12px 6px;
-  border-radius: 18px;
+  gap: 4px;
+  padding: 7px 3px;
+  border-radius: 13px;
   border: 1px solid var(--sg-border-subtle);
   background: var(--sg-surface-grad);
   color: var(--sg-text-primary);
@@ -322,7 +322,7 @@ const notes = ref([
 .m-kpi-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 6px;
 }
 .m-kpi__lbl {
   display: block;
@@ -374,7 +374,7 @@ const notes = ref([
 .m-feed {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 7px;
 }
 
 .feed-top {

@@ -24,7 +24,7 @@ withDefaults(
 
 <style scoped>
 .sm-card {
-  border-radius: 22px;
+  border-radius: 14px;
   transition: transform 180ms var(--sg-ease-spring), box-shadow 200ms;
 }
 
@@ -60,8 +60,8 @@ withDefaults(
 }
 
 .sm-card--pad-none { padding: 0; }
-.sm-card--pad-sm { padding: 13px 14px; }
-.sm-card--pad-md { padding: 17px 18px; }
+.sm-card--pad-sm { padding: 8px 9px; }
+.sm-card--pad-md { padding: 10px 11px; }
 
 .sm-card.is-pressable {
   cursor: pointer;

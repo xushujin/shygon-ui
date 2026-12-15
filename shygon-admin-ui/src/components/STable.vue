@@ -226,12 +226,12 @@ const totalCols = computed(
 .s-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .s-tbl th {
-  padding: 12px 16px;
-  font-size: 12px;
+  padding: 7px 10px;
+  font-size: 11.5px;
   font-weight: 650;
   color: var(--sg-text-tertiary);
   background: var(--sg-bg-subtle);
@@ -269,7 +269,7 @@ const totalCols = computed(
 }
 
 .s-tbl td {
-  padding: 13px 16px;
+  padding: 7px 10px;
   border-bottom: 1px solid var(--sg-border-subtle);
   vertical-align: middle;
 }

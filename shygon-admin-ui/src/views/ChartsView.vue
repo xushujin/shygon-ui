@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue'
 import {
   SCard,
-  SBadge,
   SSegmented,
   SButton,
   SChartArea,
@@ -73,32 +72,24 @@ const funnelStages = [
 
 <template>
   <div class="charts">
-    <header class="charts__head sg-stagger-in" style="--sg-index: 0">
-      <div>
-        <SBadge tone="primary" dot pulse size="sm">Data Visualization · 8 Chart Types</SBadge>
-        <h1 class="charts__title">数据可视化图表中心</h1>
-        <p class="charts__desc">
-          全套零第三方依赖自研 SVG 暖意图表：双曲线面积图、圆角柱状图、环形占比、六维雷达、活跃热力图、转化漏斗与半圆仪表盘。
-        </p>
-      </div>
-      <SSegmented
-        v-model="period"
-        :options="[
-          { label: '月度走势', value: 'month' },
-          { label: '季度对比', value: 'quarter' },
-        ]"
-        size="sm"
-      />
-    </header>
-
     <!-- Row 1: Area Chart + Semicircle Gauge -->
     <section class="charts__row-2-1">
       <SCard
         title="SChartArea · 双曲线平滑面积图"
         subtitle="移动鼠标悬停查看垂直参考线与暖瓷数据浮窗"
         class="sg-stagger-in"
-        style="--sg-index: 1"
+        style="--sg-index: 0"
       >
+        <template #extra>
+          <SSegmented
+            v-model="period"
+            :options="[
+              { label: '月度走势', value: 'month' },
+              { label: '季度对比', value: 'quarter' },
+            ]"
+            size="sm"
+          />
+        </template>
         <SChartArea
           :data="areaSeries"
           primary-label="活跃请求"
@@ -185,46 +176,46 @@ const funnelStages = [
 .charts {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 9px;
 }
 
 .charts__head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .charts__title {
-  margin: 8px 0 6px;
-  font-size: 26px;
+  margin: 3px 0 2px;
+  font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.02em;
 }
 
 .charts__desc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--sg-text-secondary);
 }
 
 .charts__row-2-1 {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  gap: 8px;
 }
 
 .charts__row-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 8px;
 }
 
 .charts__row-2 {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 18px;
+  gap: 8px;
 }
 
 .gauge-wrap {

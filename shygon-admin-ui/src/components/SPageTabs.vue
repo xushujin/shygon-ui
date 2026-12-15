@@ -302,14 +302,14 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 <style scoped>
 .s-ptabs {
   position: sticky;
-  top: 62px;
+  top: 46px;
   z-index: 18;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  height: 46px;
-  padding: 0 22px;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
   background: var(--sg-bg-subtle);
   border-bottom: 1px solid var(--sg-border-subtle);
 }
@@ -320,11 +320,11 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
   overflow-y: visible;
   scrollbar-width: none;
-  padding: 6px 0;
+  padding: 3px 0;
 }
 .s-ptabs__scroll::-webkit-scrollbar { display: none; }
 
@@ -332,9 +332,9 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 .s-ptabs__slider {
   position: absolute;
   left: 0;
-  top: 7px;
-  height: 32px;
-  border-radius: 10px;
+  top: 4px;
+  height: 26px;
+  border-radius: 7px;
   background: var(--sg-primary-gradient);
   border: 1px solid rgba(255, 252, 244, 0.22);
   box-shadow:
@@ -359,10 +359,10 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 10px;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--sg-text-secondary);

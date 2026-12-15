@@ -187,13 +187,6 @@ const handleMobileLogout = () => {
         <SmButton variant="secondary" @click="fullScreenMode = true">
           纯移动视口预览
         </SmButton>
-        <SmButton
-          :variant="isLoggedIn ? 'danger' : 'soft'"
-          :icon="isLoggedIn ? 'log-out' : 'sparkles'"
-          @click="isLoggedIn ? handleMobileLogout() : handleMobileLogin(mobileUser)"
-        >
-          {{ isLoggedIn ? '预览登录页（退出）' : '快捷进入首页' }}
-        </SmButton>
       </div>
     </aside>
 
@@ -416,7 +409,7 @@ const handleMobileLogout = () => {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 8px 16px 96px;
+  padding: 4px 9px 76px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;

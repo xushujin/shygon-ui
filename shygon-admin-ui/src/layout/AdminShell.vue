@@ -688,16 +688,6 @@ const activeCrumb = computed(() => {
             <SIcon :name="theme === 'light' ? 'moon' : 'sun'" :size="16" />
             <span class="theme-pill__text">{{ theme === 'light' ? '晨露亚麻' : '暮林松烟' }}</span>
           </button>
-
-          <button
-            type="button"
-            class="icon-btn logout-top"
-            title="退出登录"
-            aria-label="退出登录"
-            @click="emit('logout')"
-          >
-            <SIcon name="log-out" :size="15" />
-          </button>
         </div>
       </header>
 
@@ -747,7 +737,7 @@ const activeCrumb = computed(() => {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 18px 14px;
+  padding: 10px 8px;
   background: var(--sg-bg-subtle);
   border-right: 1px solid var(--sg-border-subtle);
   z-index: 30;
@@ -756,8 +746,8 @@ const activeCrumb = computed(() => {
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 4px 6px 18px;
+  gap: 9px;
+  padding: 2px 5px 9px;
 }
 
 .brand__mark {
@@ -786,7 +776,7 @@ const activeCrumb = computed(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   overflow-y: auto;
   overflow-x: visible;
 }
@@ -878,15 +868,15 @@ const activeCrumb = computed(() => {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 10px 0 13px;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px 0 11px;
   border-radius: var(--sg-radius-md);
   border: 1px solid transparent;
   background: transparent;
   color: var(--sg-text-secondary);
   font-family: var(--sg-font-sans);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 650;
   cursor: pointer;
   text-align: left;
@@ -930,9 +920,9 @@ const activeCrumb = computed(() => {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-left: 19px;
-  padding: 4px 0 4px 10px;
+  gap: 2px;
+  margin-left: 17px;
+  padding: 2px 0 2px 9px;
   border-left: 1.5px solid var(--sg-border-default);
 }
 
@@ -943,15 +933,15 @@ const activeCrumb = computed(() => {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 9px;
-  height: 36px;
-  padding: 0 10px 0 13px;
-  border-radius: 11px;
+  gap: 7px;
+  height: 29px;
+  padding: 0 8px 0 11px;
+  border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--sg-text-secondary);
   font-family: var(--sg-font-sans);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 550;
   cursor: pointer;
   text-align: left;
@@ -1172,12 +1162,12 @@ const activeCrumb = computed(() => {
   position: sticky;
   top: 0;
   z-index: var(--sg-z-sticky);
-  height: 62px;
-  padding: 0 24px;
+  height: 46px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   border-left: none;
   border-right: none;
   border-top: none;
@@ -1260,9 +1250,9 @@ const activeCrumb = computed(() => {
 
 .shell__content {
   width: 100%;
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 24px 26px 54px;
+  padding: 10px 12px 24px;
 }
 
 .mobile-only { display: none; }

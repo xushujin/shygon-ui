@@ -147,7 +147,7 @@ const quietMode = ref(false)
 .m-prof {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 8px;
 }
 
 .id-top {

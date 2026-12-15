@@ -292,12 +292,6 @@ const carouselSlides = [
 
 <template>
   <div class="m-comp">
-    <header class="sg-stagger-in" style="--sg-index: 0">
-      <SmTag tone="amber">Mobile Kit · 58 Components</SmTag>
-      <h1 class="m-comp__title">移动端组件全景集</h1>
-      <p class="m-comp__sub">按主流移动端框架体系完整覆盖，所有控件均可点按与拖拽交互</p>
-    </header>
-
     <SmTabs v-model="cat" :items="catTabs" />
 
     <!-- ==================== 1. 基础 ==================== -->
@@ -804,32 +798,32 @@ const carouselSlides = [
 .m-comp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 7px;
 }
 
 .m-comp__title {
-  margin: 7px 0 4px;
-  font-size: 21px;
+  margin: 4px 0 2px;
+  font-size: 18px;
   font-weight: 750;
   letter-spacing: -0.02em;
 }
 
 .m-comp__sub {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--sg-text-tertiary);
 }
 
 .sec-h {
-  margin: 0 0 12px;
-  font-size: 13.5px;
+  margin: 0 0 7px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 6px;
 }
 
 .row {

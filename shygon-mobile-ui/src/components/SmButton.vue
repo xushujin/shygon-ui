@@ -73,10 +73,10 @@ const emit = defineEmits<{ click: [e: MouseEvent] }>()
 .sm-btn.is-pill { border-radius: var(--sg-radius-pill); }
 .sm-btn.is-block { width: 100%; }
 
-/* Mobile ergonomic touch sizes */
-.sm-btn--sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 11px; }
-.sm-btn--md { height: 44px; padding: 0 18px; font-size: 14.5px; }
-.sm-btn--lg { height: 50px; padding: 0 22px; font-size: 15.5px; border-radius: 16px; }
+/* Mobile ergonomic touch sizes (crisp compact) */
+.sm-btn--sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 9px; }
+.sm-btn--md { height: 39px; padding: 0 15px; font-size: 13.5px; border-radius: 11px; }
+.sm-btn--lg { height: 44px; padding: 0 18px; font-size: 14.5px; border-radius: 13px; }
 
 .sm-btn--primary {
   background: var(--sg-primary-gradient);

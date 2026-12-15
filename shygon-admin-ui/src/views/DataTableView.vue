@@ -161,24 +161,7 @@ const batchArchive = async () => {
 
 <template>
   <div class="tbl-page">
-    <header class="tbl-page__head sg-stagger-in" style="--sg-index: 0">
-      <div>
-        <SBadge tone="primary" size="sm">STable Component</SBadge>
-        <h1 class="tbl-page__title">高定数据表格（STable）</h1>
-        <p class="tbl-page__desc">
-          已封装为通用复用组件：支持列排序、行展开、多选半选、固定操作列、命令式异步确认弹窗与多语言分页。
-        </p>
-      </div>
-      <SButton
-        variant="primary"
-        icon="plus"
-        @click="push({ title: '新建记录草稿已就绪', description: '可在表单工作台使用 SForm 校验录入。', tone: 'primary' })"
-      >
-        新建交付项
-      </SButton>
-    </header>
-
-    <SCard padding="none" class="sg-stagger-in" style="--sg-index: 1">
+    <SCard padding="none" class="sg-stagger-in" style="--sg-index: 0">
       <div class="tbl-toolbar">
         <SSegmented v-model="statusFilter" :options="filterOptions" size="sm" />
         <div class="tbl-toolbar__right">
@@ -188,7 +171,7 @@ const batchArchive = async () => {
             size="sm"
             clearable
             placeholder="搜索编号、名称或负责人…"
-            style="width: 240px"
+            style="width: 220px"
           />
           <SButton
             variant="secondary"
@@ -197,6 +180,14 @@ const batchArchive = async () => {
             @click="push({ title: '已导出 CSV', description: `共导出 ${filteredRows.length} 条记录。`, tone: 'info' })"
           >
             导出
+          </SButton>
+          <SButton
+            variant="primary"
+            size="sm"
+            icon="plus"
+            @click="push({ title: '新建记录草稿已就绪', description: '可在表单工作台使用 SForm 校验录入。', tone: 'primary' })"
+          >
+            新建交付项
           </SButton>
         </div>
       </div>
@@ -326,24 +317,24 @@ const batchArchive = async () => {
 </template>
 
 <style scoped>
-.tbl-page { display: flex; flex-direction: column; gap: 20px; }
-.tbl-page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.tbl-page__title { margin: 8px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-.tbl-page__desc { margin: 0; font-size: 13.5px; color: var(--sg-text-secondary); }
+.tbl-page { display: flex; flex-direction: column; gap: 9px; }
+.tbl-page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tbl-page__title { margin: 3px 0 2px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.tbl-page__desc { margin: 0; font-size: 12.5px; color: var(--sg-text-secondary); }
 .tbl-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
-  padding: 16px 20px;
+  padding: 8px 11px;
   border-bottom: 1px solid var(--sg-border-subtle);
 }
-.tbl-toolbar__right { display: flex; align-items: center; gap: 10px; }
+.tbl-toolbar__right { display: flex; align-items: center; gap: 6px; }
 .tbl-footer {
   display: flex;
   justify-content: flex-end;
-  padding: 14px 20px;
+  padding: 8px 11px;
   border-top: 1px solid var(--sg-border-subtle);
 }
 .row-title { display: flex; flex-direction: column; gap: 2px; }

@@ -200,12 +200,12 @@ const toggleSave = (item: (typeof articles.value)[0]) => {
 .m-exp {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 }
 
 .m-exp__title {
-  margin: 0 0 12px;
-  font-size: 22px;
+  margin: 0 0 6px;
+  font-size: 18.5px;
   font-weight: 750;
   letter-spacing: -0.02em;
 }
@@ -311,7 +311,7 @@ const toggleSave = (item: (typeof articles.value)[0]) => {
 .m-articles {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 7px;
 }
 
 .art-head {

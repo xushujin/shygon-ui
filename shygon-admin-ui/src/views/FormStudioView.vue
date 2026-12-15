@@ -42,14 +42,6 @@ const saveForm = () => {
 
 <template>
   <div class="form-page">
-    <header class="sg-stagger-in" style="--sg-index: 0">
-      <SBadge tone="moss" size="sm">Form & Preferences</SBadge>
-      <h1 class="form-page__title">精致表单与实时预览</h1>
-      <p class="form-page__desc">
-        右侧实时名片随表单输入与开关状态同步变化，体现细腻的视觉反馈与控件节奏。
-      </p>
-    </header>
-
     <div class="form-layout">
       <!-- Left Form -->
       <SCard
@@ -181,33 +173,33 @@ const saveForm = () => {
 .form-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 9px;
 }
 
 .form-page__title {
-  margin: 8px 0 6px;
-  font-size: 26px;
+  margin: 3px 0 2px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .form-page__desc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--sg-text-secondary);
 }
 
 .form-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 9px;
   align-items: start;
 }
 
 .form-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
 }
 
 .form-row-2 {

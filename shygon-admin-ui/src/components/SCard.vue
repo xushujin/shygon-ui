@@ -100,29 +100,29 @@ withDefaults(
 
 /* Padding */
 .s-card--pad-none { padding: 0; }
-.s-card--pad-sm { padding: 14px 16px; }
-.s-card--pad-md { padding: 20px 22px; }
-.s-card--pad-lg { padding: 26px 28px; }
+.s-card--pad-sm { padding: 8px 10px; }
+.s-card--pad-md { padding: 11px 12px; }
+.s-card--pad-lg { padding: 13px 15px; }
 
 .s-card__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .s-card__title {
   margin: 0;
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 650;
   letter-spacing: -0.015em;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 
 .s-card__subtitle {
-  margin: 3px 0 0;
-  font-size: 12.5px;
+  margin: 2px 0 0;
+  font-size: 11.5px;
   color: var(--sg-text-tertiary);
 }
 
@@ -131,8 +131,8 @@ withDefaults(
 }
 
 .s-card__footer {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 9px;
+  padding-top: 8px;
   border-top: 1px solid var(--sg-border-subtle);
 }
 </style>

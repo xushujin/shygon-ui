@@ -346,13 +346,9 @@ const timelineNodes = [
 
 <template>
   <div class="studio">
-    <header class="studio__head sg-stagger-in" style="--sg-index: 0">
-      <div>
-        <SBadge tone="primary" dot pulse size="sm">Shygon Web Kit · 62 Components</SBadge>
-        <h1 class="studio__title">组件全景交互实验室</h1>
-        <p class="studio__desc">
-          对标一流设计体系的 62 枚 Web 组件（双端共 110 枚），支持实时关键词检索、聚光灯漫游与调音台实时换肤。
-        </p>
+    <div class="studio__bar sg-stagger-in" style="--sg-index: 0">
+      <div class="studio__tabs">
+        <STabs v-model="category" :items="categoryTabs" />
       </div>
       <SInput
         v-model="searchKw"
@@ -360,12 +356,8 @@ const timelineNodes = [
         size="sm"
         clearable
         placeholder="搜索组件，如：日历、水印、树、颜色…"
-        style="width: 260px"
+        style="width: 240px"
       />
-    </header>
-
-    <div class="studio__tabs sg-stagger-in" style="--sg-index: 1">
-      <STabs v-model="category" :items="categoryTabs" />
     </div>
 
     <div class="studio__grid">
@@ -961,25 +953,14 @@ const timelineNodes = [
 .studio {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 9px;
 }
-.studio__head {
+.studio__bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
-}
-.studio__title {
-  margin: 8px 0 6px;
-  font-size: 26px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-}
-.studio__desc {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--sg-text-secondary);
 }
 .studio__tabs {
   overflow-x: auto;
@@ -987,19 +968,19 @@ const timelineNodes = [
 .studio__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 8px;
   align-items: start;
 }
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 7px;
 }
 .copy {
   margin: 0;

@@ -48,9 +48,9 @@ const emit = defineEmits<{ click: [] }>()
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 54px;
-  padding: 12px 16px;
+  gap: 9px;
+  min-height: 43px;
+  padding: 8px 11px;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 150ms;
 }

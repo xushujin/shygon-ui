@@ -101,23 +101,23 @@ const emit = defineEmits<{
 
 /* Sizes */
 .s-btn--sm {
-  height: 32px;
-  padding: 0 12px;
-  font-size: 12.5px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
   border-radius: var(--sg-radius-sm);
 }
 
 .s-btn--md {
-  height: 38px;
-  padding: 0 16px;
-  font-size: 13.5px;
+  height: 33px;
+  padding: 0 13px;
+  font-size: 13px;
 }
 
 .s-btn--lg {
-  height: 44px;
-  padding: 0 22px;
-  font-size: 14.5px;
-  border-radius: 14px;
+  height: 38px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  border-radius: 10px;
 }
 
 /* Flat 2.0 Variants */

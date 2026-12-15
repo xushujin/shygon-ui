@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue'
 import {
   SCard,
-  SButton,
   SBadge,
   SSegmented,
   SSparkline,
@@ -139,34 +138,6 @@ const activities = [
 
 <template>
   <div class="dash">
-    <!-- Warm Editorial Welcome Header -->
-    <header class="dash__hero sg-stagger-in" style="--sg-index: 0">
-      <div>
-        <div class="dash__eyebrow">
-          <SBadge tone="primary" dot pulse size="sm">Shygon Design System · v1.0</SBadge>
-          <span class="dash__date">2026 年 12 月 14 日 · 晴暖微风</span>
-        </div>
-        <h1 class="dash__title">
-          午安，林栖 <span class="dash__serif">Crafted with warmth.</span>
-        </h1>
-        <p class="dash__lead">
-          以「暖茶森绿 × 亚麻浅沙」构筑低疲劳、高辨识度的扁平化 2.0 工作空间。
-        </p>
-      </div>
-      <div class="dash__hero-actions">
-        <SButton variant="secondary" icon="sparkles" @click="emit('navigate', 'charts')">
-          数据图表中心
-        </SButton>
-        <SButton
-          variant="primary"
-          icon="palette"
-          @click="emit('navigate', 'tokens')"
-        >
-          查看设计规范
-        </SButton>
-      </div>
-    </header>
-
     <!-- 4 Tactile KPI Cards -->
     <section class="dash__kpis">
       <SCard
@@ -337,32 +308,32 @@ const activities = [
 .dash {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 9px;
 }
 
 .dash__hero {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .dash__eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 7px;
+  margin-bottom: 3px;
 }
 
 .dash__date {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--sg-text-tertiary);
 }
 
 .dash__title {
   margin: 0;
-  font-size: 28px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -372,27 +343,27 @@ const activities = [
   font-family: var(--sg-font-serif);
   font-weight: 400;
   font-style: italic;
-  font-size: 31px;
+  font-size: 22px;
   color: var(--sg-primary-500);
-  margin-left: 8px;
+  margin-left: 5px;
 }
 
 .dash__lead {
-  margin: 7px 0 0;
-  font-size: 13.5px;
+  margin: 2px 0 0;
+  font-size: 12.5px;
   color: var(--sg-text-secondary);
 }
 
 .dash__hero-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .dash__kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 8px;
 }
 
 .kpi-top {
@@ -442,8 +413,8 @@ const activities = [
 
 .dash__bento {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr);
+  gap: 8px;
 }
 
 .chart-legend {
@@ -560,7 +531,7 @@ const activities = [
 .dash__bottom {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 8px;
 }
 
 .task-list {
