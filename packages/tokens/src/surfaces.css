@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Shygon UI Flat 2.0 Surface & Tactile Primitives
+   Crisp flat geometry + subtle warm rim-light + multi-layer ambient shadow
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--sg-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--sg-bg-canvas);
+  color: var(--sg-text-primary);
+  font-family: var(--sg-font-sans);
+  line-height: 1.55;
+  transition:
+    background-color var(--sg-duration-normal) var(--sg-ease-tactile),
+    color var(--sg-duration-normal) var(--sg-ease-tactile);
+}
+
+/* Subtle organic linen grain overlay (2.2% opacity, pure inline SVG) */
+.sg-linen-grain {
+  position: relative;
+}
+
+.sg-linen-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .sg-linen-grain::before {
+  opacity: 0.032;
+}
+
+/* Flat 2.0 Tactile Card Surface */
+.sg-surface {
+  background: var(--sg-bg-surface);
+  border: 1px solid var(--sg-border-subtle);
+  box-shadow:
+    inset 0 1px 0 var(--sg-rim-light),
+    var(--sg-shadow-sm);
+}
+
+.sg-surface-elevated {
+  background: var(--sg-bg-elevated);
+  border: 1px solid var(--sg-border-default);
+  box-shadow:
+    inset 0 1px 0 var(--sg-rim-light),
+    var(--sg-shadow-md);
+}
+
+.sg-surface-inset {
+  background: var(--sg-bg-inset);
+  box-shadow: var(--sg-shadow-inset);
+}
+
+.sg-surface-glass {
+  background: var(--sg-bg-glass);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--sg-border-subtle);
+  box-shadow: inset 0 1px 0 var(--sg-rim-light);
+}
+
+/* Tabular numerals for jitter-free dashboards & counters */
+.sg-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+/* Warm focus ring (accessible & cohesive) */
+.sg-focusable:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--sg-bg-surface),
+    0 0 0 4.5px var(--sg-primary-ring);
+}
+
+/* Refined thin warm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sg-border-default);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sg-border-strong);
+}
+
+::selection {
+  background: var(--sg-primary-200);
+  color: var(--sg-primary-900);
+}
+[data-theme="dark"] ::selection {
+  background: var(--sg-primary-500);
+  color: #FCFBF7;
+}

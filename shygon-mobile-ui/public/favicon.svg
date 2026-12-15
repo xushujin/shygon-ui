@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#48845F" />
+      <stop offset="100%" stop-color="#275037" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Warm Tea Forest Squircle -->
+  <rect x="3" y="3" width="58" height="58" rx="19" fill="url(#bg)" />
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="none" stroke="url(#rim)" stroke-width="1.6" />
+  <!-- Signature Shygon Folded Tea-Leaf Seal -->
+  <path
+    d="M31 13.5C40.4 17 46.6 24.4 46.6 33.6C46.6 43 39.7 50.4 31 52.8C22.3 50.4 15.4 43 15.4 33.6C15.4 24.4 21.6 17 31 13.5Z"
+    fill="#F7F3EA"
+    fill-opacity="0.16"
+    stroke="#F7F3EA"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <path d="M31 21.5V46" stroke="#F7F3EA" stroke-width="3" stroke-linecap="round" />
+  <path d="M31 32.8L38.8 27" stroke="#E8C68F" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M31 38.8L23.4 33.3" stroke="#E8C68F" stroke-width="2.8" stroke-linecap="round" />
+  <!-- Warm Cedar-Amber Mobile Dewdrop Accent -->
+  <circle cx="51" cy="14" r="7.5" fill="#D5924C" stroke="#FCFBF7" stroke-width="2.5" />
+</svg>

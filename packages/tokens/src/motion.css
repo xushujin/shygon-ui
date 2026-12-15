@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Shygon UI Motion System — Organic Spring & Micro-interaction Choreography
+   ========================================================================== */
+
+@keyframes sg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sg-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sg-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sg-pulse-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes sg-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes sg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sg-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2.5px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes sg-pop-spark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -18px)) scale(1);
+  }
+}
+
+.sg-stagger-in {
+  animation: sg-fade-up 440ms var(--sg-ease-out-expo) both;
+  animation-delay: calc(var(--sg-index, 0) * 48ms);
+}
+
+/* Vue Transition Helpers */
+.sg-page-enter-active {
+  transition:
+    opacity 260ms var(--sg-ease-out-expo),
+    transform 300ms var(--sg-ease-out-expo);
+}
+.sg-page-leave-active {
+  transition:
+    opacity 150ms var(--sg-ease-tactile),
+    transform 150ms var(--sg-ease-tactile);
+}
+.sg-page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.sg-page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.sg-fade-enter-active,
+.sg-fade-leave-active {
+  transition: opacity 220ms var(--sg-ease-tactile);
+}
+.sg-fade-enter-from,
+.sg-fade-leave-to {
+  opacity: 0;
+}
+
+.sg-modal-enter-active {
+  transition:
+    opacity 240ms var(--sg-ease-out-expo),
+    transform 300ms var(--sg-ease-spring);
+}
+.sg-modal-leave-active {
+  transition:
+    opacity 160ms var(--sg-ease-tactile),
+    transform 180ms var(--sg-ease-tactile);
+}
+.sg-modal-enter-from {
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+}
+.sg-modal-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+}
+
+.sg-drawer-right-enter-active,
+.sg-drawer-right-leave-active {
+  transition: transform 340ms var(--sg-ease-out-expo);
+}
+.sg-drawer-right-enter-from,
+.sg-drawer-right-leave-to {
+  transform: translateX(100%);
+}
+
+.sg-sheet-up-enter-active,
+.sg-sheet-up-leave-active {
+  transition: transform 360ms var(--sg-ease-out-expo);
+}
+.sg-sheet-up-enter-from,
+.sg-sheet-up-leave-to {
+  transform: translateY(100%);
+}
+
+.sg-toast-enter-active {
+  transition:
+    opacity 260ms var(--sg-ease-out-expo),
+    transform 340ms var(--sg-ease-spring);
+}
+.sg-toast-leave-active {
+  transition:
+    opacity 180ms var(--sg-ease-tactile),
+    transform 200ms var(--sg-ease-tactile);
+}
+.sg-toast-enter-from {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.94);
+}
+.sg-toast-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+}
+
+/* Explicit opt-in reduced motion mode (controlled via Design System Customizer) */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

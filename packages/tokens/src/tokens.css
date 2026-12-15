@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Shygon UI Design Tokens — 暖茶森绿 × 清润亚麻 (Warm Tea Forest × Sage Linen)
+   Unified Undertone Harmony · Flat 2.0 Tactile Craft · Dual Theme
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── Surface & Canvas (清润亚麻暖白：克制低饱和，与茶森绿同源呼吸) ────── */
+  --sg-bg-canvas: #F3F4EE;          /* 底层画布：清润米白亚麻 */
+  --sg-bg-subtle: #EAECE4;          /* 浅层分区：温润浅茶灰沙（侧栏/标签轨） */
+  --sg-bg-surface: #FCFCF9;         /* 核心承载面：暖瓷象牙白卡片 */
+  --sg-bg-elevated: #FFFFFF;        /* 高阶浮层：通透暖瓷白 */
+  --sg-bg-inset: #E2E5DB;           /* 凹槽底色：浅苔石槽（开关/分段/进度底） */
+  --sg-bg-glass: rgba(252, 252, 249, 0.84);
+  --sg-bg-overlay: rgba(22, 31, 26, 0.36);
+
+  /* ── Primary Brand: 暖茶森绿 (Refined Tea-Pine Forest) ─────────────────── */
+  --sg-primary-50: #EFF6F2;
+  --sg-primary-100: #DCECE3;
+  --sg-primary-200: #B7D8C6;
+  --sg-primary-300: #87BD9F;
+  --sg-primary-400: #559876;
+  --sg-primary-500: #2F6E51;        /* 主色：温润深茶森绿 */
+  --sg-primary-600: #245840;        /* Hover / 强调 */
+  --sg-primary-700: #1C4532;        /* Active / Pressed */
+  --sg-primary-800: #153526;
+  --sg-primary-900: #0F261B;
+
+  --sg-primary-gradient: linear-gradient(180deg, #397D5E 0%, #2B654A 100%);
+  --sg-primary-gradient-hover: linear-gradient(180deg, #327255 0%, #23573F 100%);
+  --sg-primary-soft: rgba(47, 110, 81, 0.10);
+  --sg-primary-soft-hover: rgba(47, 110, 81, 0.16);
+  --sg-primary-ring: rgba(47, 110, 81, 0.22);
+
+  /* ── Warm Secondary Accents (暖木琥珀 / 陶土 / 嫩苔 / 远山青) ─────────── */
+  --sg-amber-500: #C4833F;          /* 暖杉琥珀 */
+  --sg-amber-600: #A4692C;
+  --sg-amber-soft: #FAF1E4;
+  --sg-amber-border: rgba(196, 131, 63, 0.28);
+
+  --sg-clay-500: #C26148;           /* 温润陶土红 (Danger) */
+  --sg-clay-600: #A34B35;
+  --sg-clay-soft: #FBECE8;
+  --sg-clay-border: rgba(194, 97, 72, 0.28);
+
+  --sg-moss-500: #52874A;           /* 嫩苔青 (Success) */
+  --sg-moss-600: #3F6D38;
+  --sg-moss-soft: #ECF4EA;
+  --sg-moss-border: rgba(82, 135, 74, 0.28);
+
+  --sg-mist-500: #457780;           /* 远山青 (Info) */
+  --sg-mist-600: #355E66;
+  --sg-mist-soft: #E8F2F4;
+  --sg-mist-border: rgba(69, 119, 128, 0.28);
+
+  /* ── Ink & Typography Colors (松烟暖墨，共享森系底调) ─────────────────── */
+  --sg-text-primary: #1B2520;
+  --sg-text-secondary: #515E57;
+  --sg-text-tertiary: #7F8B84;
+  --sg-text-disabled: #B0B8B2;
+  --sg-text-on-primary: #FCFCF9;
+  --sg-text-on-dark: #F1F4EE;
+
+  /* ── Hairline Borders & Flat 2.0 Rim Light ───────────────────────────── */
+  --sg-border-subtle: rgba(29, 46, 37, 0.075);
+  --sg-border-default: rgba(29, 46, 37, 0.125);
+  --sg-border-strong: rgba(29, 46, 37, 0.21);
+  --sg-rim-light: rgba(255, 255, 255, 0.92);
+  --sg-rim-tint: rgba(255, 255, 255, 0.68);
+  --sg-rim-primary: rgba(255, 255, 255, 0.24);
+  --sg-rim-bottom: rgba(18, 36, 26, 0.20);
+
+  /* ── Unified Flat 2.0 Ceramic Surface Gradients ──────────────────────── */
+  --sg-surface-grad: linear-gradient(180deg, #FFFFFF 0%, #F9FAF6 100%);
+  --sg-elevated-grad: linear-gradient(180deg, #FFFFFF 0%, #F3F5EE 100%);
+  --sg-amber-grad: linear-gradient(180deg, #FCF5EA 0%, #F5E8D5 100%);
+  --sg-clay-grad: linear-gradient(180deg, #FDF1EE 0%, #F7E3DD 100%);
+  --sg-soft-grad: linear-gradient(180deg, #F0F7F3 0%, #E3EFE8 100%);
+  --sg-forest-grad: linear-gradient(180deg, #2D6248 0%, #1D4532 100%);
+
+  /* ── Flat 2.0 Multi-Layered Pine-Neutral Ambient Shadows ─────────────── */
+  --sg-shadow-xs:
+    0 1px 2px rgba(24, 38, 30, 0.045),
+    0 0.5px 1px rgba(24, 38, 30, 0.035);
+  --sg-shadow-sm:
+    0 2px 7px -1px rgba(24, 38, 30, 0.06),
+    0 1px 2px rgba(24, 38, 30, 0.035);
+  --sg-shadow-md:
+    0 8px 22px -4px rgba(24, 38, 30, 0.085),
+    0 3px 8px -2px rgba(24, 38, 30, 0.045);
+  --sg-shadow-lg:
+    0 18px 42px -8px rgba(24, 38, 30, 0.13),
+    0 6px 14px -4px rgba(24, 38, 30, 0.055);
+  --sg-shadow-primary:
+    0 4px 12px -2px rgba(47, 110, 81, 0.28),
+    0 1.5px 3px rgba(47, 110, 81, 0.18);
+  --sg-shadow-primary-hover:
+    0 6px 18px -3px rgba(47, 110, 81, 0.36),
+    0 2px 5px rgba(47, 110, 81, 0.20);
+  --sg-shadow-inset:
+    inset 0 1.5px 3px rgba(24, 38, 30, 0.075),
+    inset 0 0 0 1px rgba(29, 46, 37, 0.055);
+
+  /* ── Typography Scale ────────────────────────────────────────────────── */
+  --sg-font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sg-font-serif: 'Instrument Serif', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  --sg-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Concentric Radius Scale (同心圆角系统) ───────────────────────────── */
+  --sg-radius-xs: 6px;
+  --sg-radius-sm: 9px;
+  --sg-radius-md: 12px;
+  --sg-radius-lg: 16px;
+  --sg-radius-xl: 22px;
+  --sg-radius-2xl: 28px;
+  --sg-radius-pill: 9999px;
+
+  /* ── Spacing Scale (4px Base) ────────────────────────────────────────── */
+  --sg-space-1: 4px;
+  --sg-space-2: 8px;
+  --sg-space-3: 12px;
+  --sg-space-4: 16px;
+  --sg-space-5: 20px;
+  --sg-space-6: 24px;
+  --sg-space-8: 32px;
+  --sg-space-10: 40px;
+
+  /* ── Motion Physics (有机弹簧曲线) ────────────────────────────────────── */
+  --sg-ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+  --sg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sg-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --sg-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  --sg-duration-instant: 110ms;
+  --sg-duration-fast: 180ms;
+  --sg-duration-normal: 280ms;
+  --sg-duration-slow: 420ms;
+
+  /* ── Z-Index Hierarchy ───────────────────────────────────────────────── */
+  --sg-z-base: 1;
+  --sg-z-sticky: 20;
+  --sg-z-dropdown: 40;
+  --sg-z-drawer: 60;
+  --sg-z-modal: 80;
+  --sg-z-toast: 100;
+}
+
+/* ==========================================================================
+   Warm Dark Mode — 暮林松烟 (Dusk Pine Forest)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sg-bg-canvas: #121714;
+  --sg-bg-subtle: #181F1B;
+  --sg-bg-surface: #1F2823;
+  --sg-bg-elevated: #27322C;
+  --sg-bg-inset: #0E1310;
+  --sg-bg-glass: rgba(31, 40, 35, 0.86);
+  --sg-bg-overlay: rgba(7, 11, 9, 0.64);
+
+  --sg-primary-50: rgba(79, 160, 118, 0.12);
+  --sg-primary-100: rgba(79, 160, 118, 0.20);
+  --sg-primary-200: rgba(79, 160, 118, 0.32);
+  --sg-primary-300: #78BC98;
+  --sg-primary-400: #61AE85;
+  --sg-primary-500: #4A9A71;
+  --sg-primary-600: #60B086;
+  --sg-primary-700: #3A805C;
+  --sg-primary-800: #234E38;
+  --sg-primary-900: #142D20;
+
+  --sg-primary-gradient: linear-gradient(180deg, #56A87E 0%, #3E8B64 100%);
+  --sg-primary-gradient-hover: linear-gradient(180deg, #62B48A 0%, #499770 100%);
+  --sg-primary-soft: rgba(74, 154, 113, 0.16);
+  --sg-primary-soft-hover: rgba(74, 154, 113, 0.24);
+  --sg-primary-ring: rgba(74, 154, 113, 0.34);
+
+  --sg-amber-500: #DFA05B;
+  --sg-amber-600: #EBB273;
+  --sg-amber-soft: rgba(223, 160, 91, 0.15);
+  --sg-amber-border: rgba(223, 160, 91, 0.30);
+
+  --sg-clay-500: #DF7D63;
+  --sg-clay-600: #EA937B;
+  --sg-clay-soft: rgba(223, 125, 99, 0.15);
+  --sg-clay-border: rgba(223, 125, 99, 0.30);
+
+  --sg-moss-500: #77B36B;
+  --sg-moss-600: #8DC582;
+  --sg-moss-soft: rgba(119, 179, 107, 0.15);
+  --sg-moss-border: rgba(119, 179, 107, 0.30);
+
+  --sg-mist-500: #6EA5AE;
+  --sg-mist-600: #85B8C1;
+  --sg-mist-soft: rgba(110, 165, 174, 0.15);
+  --sg-mist-border: rgba(110, 165, 174, 0.30);
+
+  --sg-text-primary: #EDF2EE;
+  --sg-text-secondary: #A3B0A8;
+  --sg-text-tertiary: #707E76;
+  --sg-text-disabled: #49544E;
+  --sg-text-on-primary: #0F1D15;
+  --sg-text-on-dark: #EDF2EE;
+
+  --sg-border-subtle: rgba(228, 240, 232, 0.07);
+  --sg-border-default: rgba(228, 240, 232, 0.12);
+  --sg-border-strong: rgba(228, 240, 232, 0.21);
+  --sg-rim-light: rgba(240, 250, 244, 0.08);
+  --sg-rim-tint: rgba(240, 250, 244, 0.09);
+  --sg-rim-primary: rgba(255, 255, 255, 0.22);
+  --sg-rim-bottom: rgba(0, 0, 0, 0.34);
+
+  --sg-surface-grad: linear-gradient(180deg, #232D27 0%, #1C2520 100%);
+  --sg-elevated-grad: linear-gradient(180deg, #2B3730 0%, #232D27 100%);
+  --sg-amber-grad: linear-gradient(180deg, rgba(223, 160, 91, 0.20) 0%, rgba(223, 160, 91, 0.12) 100%);
+  --sg-clay-grad: linear-gradient(180deg, rgba(223, 125, 99, 0.20) 0%, rgba(223, 125, 99, 0.12) 100%);
+  --sg-soft-grad: linear-gradient(180deg, rgba(74, 154, 113, 0.22) 0%, rgba(74, 154, 113, 0.12) 100%);
+  --sg-forest-grad: linear-gradient(180deg, #28573F 0%, #183828 100%);
+
+  --sg-shadow-xs:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 0.5px 1px rgba(0, 0, 0, 0.22);
+  --sg-shadow-sm:
+    0 2px 8px -1px rgba(0, 0, 0, 0.34),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  --sg-shadow-md:
+    0 10px 24px -4px rgba(0, 0, 0, 0.44),
+    0 4px 10px -2px rgba(0, 0, 0, 0.28);
+  --sg-shadow-lg:
+    0 22px 48px -10px rgba(0, 0, 0, 0.58),
+    0 8px 18px -4px rgba(0, 0, 0, 0.34);
+  --sg-shadow-primary:
+    0 4px 14px -2px rgba(74, 154, 113, 0.34),
+    0 1.5px 3px rgba(0, 0, 0, 0.26);
+  --sg-shadow-primary-hover:
+    0 6px 20px -3px rgba(74, 154, 113, 0.46),
+    0 2px 6px rgba(0, 0, 0, 0.30);
+  --sg-shadow-inset:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 1px rgba(228, 240, 232, 0.06);
+}
