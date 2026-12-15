@@ -2,6 +2,24 @@
 
 All notable changes to **Shygon UI** are documented in this file.
 
+## [1.1.0] - 2026-12-15
+
+### Added
+- **P0 生产核心能力**：
+  - `SForm` + `SFormItem`：声明式同步/异步表单校验引擎（`required` / `min` / `max` / `pattern` / 异步 `validator` / `validate()` / `resetFields()` / 自动滚至首个报错项）。
+  - `STable`：企业级通用数据表格（列排序、左右固定列、多选与半选全选、行展开、自定义单元格插槽、`SSpin` 加载层与多语言空态）。
+  - `SConfigProvider` / `SmConfigProvider` + `zhCN` / `enUS` 语言包（`SThemeCustomizer` 支持实时中英切换）。
+  - 命令式确认弹窗 API：`confirmModal()`（Web，支持异步 `onOk` 自动按钮加载态）与 `confirmDialog()`（Mobile）。
+  - `SmList`：移动端 `IntersectionObserver` 触底上拉加载更多列表（加载态、失败重试、到底态）。
+- **P1 浮层定位、无障碍与自动引入**：
+  - `useFloating()` + 全局 `nextZIndex()`：`SSelect`、`SDatePicker`、`SDropdown`、`SPopconfirm` 全部升级为 `Teleport to="body"` + 视口边缘自动翻转防裁切。
+  - `useFocusTrap()`：`SModal` 与 `SDrawer` 支持 `Tab` 焦点陷阱与关闭后焦点归还；`SSelect`、`SDropdown` 支持完整键盘方向键与回车选择。
+  - `useScrollLock()`：`SmSheet`、`SmDialog`、`SmActionSheet`、`SmShareSheet` 启用底层滚动防穿透锁。
+  - 官方 `unplugin-vue-components` Resolver：`ShygonAdminResolver()` 与 `ShygonMobileResolver()`。
+- **P2 自动化测试与 CI 门禁**：
+  - 接入 **Vitest + `@vue/test-utils` + `jsdom`**，建立双端核心组件单元测试套件（14 个用例全通过）。
+  - 新增 GitHub Actions CI 工作流（`.github/workflows/ci.yml`），自动执行 `typecheck` + `test` + `build`。
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

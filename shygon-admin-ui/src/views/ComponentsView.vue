@@ -24,6 +24,9 @@ import {
   STimePicker,
   SColorPicker,
   SUpload,
+  SForm,
+  SFormItem,
+  confirmModal,
   SSegmented,
   STabs,
   SBreadcrumb,
@@ -64,13 +67,42 @@ const { notify } = useNotification()
 const category = ref('all')
 const searchKw = ref('')
 const categoryTabs = [
-  { label: '全景展示', value: 'all', count: 62 },
+  { label: '全景展示', value: 'all', count: 66 },
   { label: '基础与通用', value: 'general', count: 7 },
-  { label: '表单录入', value: 'form', count: 15 },
-  { label: '数据展示', value: 'display', count: 21 },
-  { label: '导航与主题', value: 'nav', count: 11 },
+  { label: '表单录入', value: 'form', count: 17 },
+  { label: '数据展示', value: 'display', count: 22 },
+  { label: '导航与主题', value: 'nav', count: 12 },
   { label: '反馈浮层', value: 'feedback', count: 8 },
 ]
+
+// SForm async validation playground
+const demoFormRef = ref<InstanceType<typeof SForm> | null>(null)
+const demoForm = ref({ project: '', email: '' })
+const demoRules = {
+  project: [
+    { required: true, message: '请输入项目名称' },
+    { min: 3, message: '项目名称至少 3 个字符' },
+  ],
+  email: [
+    { required: true, message: '请输入协作邮箱' },
+    { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: '邮箱格式不正确' },
+  ],
+}
+const submitDemoForm = async () => {
+  const ok = await demoFormRef.value?.validate()
+  if (ok) {
+    push({ title: 'SForm 异步校验通过', description: `项目：${demoForm.value.project}`, tone: 'success' })
+  }
+}
+const testImperativeConfirm = async () => {
+  const ok = await confirmModal({
+    title: '命令式 confirmModal() 演示',
+    content: '无需在模板声明 <SModal>，支持异步 onOk 自动显示按钮加载态。',
+    confirmText: '执行异步操作',
+    onOk: () => new Promise((r) => window.setTimeout(r, 550)),
+  })
+  if (ok) push({ title: '命令式确认已执行', tone: 'success' })
+}
 
 const show = (cat: string, keywords = '') => {
   const matchCat = category.value === 'all' || category.value === cat
@@ -401,6 +433,25 @@ const timelineNodes = [
       </SCard>
 
       <!-- ==================== 2. 表单录入 ==================== -->
+      <SCard
+        v-if="show('form', 'form validate 表单 校验 异步')"
+        title="SForm & SFormItem · 声明式表单校验引擎"
+        subtitle="支持必填、长度、正则与异步 validator 规则，提供 validate() / resetFields() 实例方法"
+      >
+        <SForm ref="demoFormRef" :model="demoForm" :rules="demoRules" @submit="submitDemoForm">
+          <SFormItem prop="project" label="项目代号">
+            <SInput v-model="demoForm.project" placeholder="至少 3 个字符，留空提交试试" clearable />
+          </SFormItem>
+          <SFormItem prop="email" label="负责人邮箱">
+            <SInput v-model="demoForm.email" placeholder="例如 team@shygon.design" clearable />
+          </SFormItem>
+          <div class="row" style="justify-content: flex-end">
+            <SButton size="sm" variant="ghost" @click="demoFormRef?.resetFields()">重置表单</SButton>
+            <SButton size="sm" variant="primary" type="submit" icon="check">提交并校验</SButton>
+          </div>
+        </SForm>
+      </SCard>
+
       <SCard
         v-if="show('form', 'select 下拉 单选 多选 搜索')"
         title="SSelect · 单选 / 多选 / 可搜索下拉框"
@@ -820,6 +871,7 @@ const timelineNodes = [
           <SDivider />
           <div class="row">
             <SButton variant="primary" @click="modalOpen = true">打开暖瓷弹窗 (Modal)</SButton>
+            <SButton variant="soft" @click="testImperativeConfirm">命令式 confirmModal()</SButton>
             <SButton variant="secondary" @click="drawerOpen = true">滑出右侧抽屉 (Drawer)</SButton>
             <SButton
               variant="amber"

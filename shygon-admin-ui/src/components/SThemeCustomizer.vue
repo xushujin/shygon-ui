@@ -6,10 +6,12 @@ import SSegmented from './SSegmented.vue'
 import SButton from './SButton.vue'
 import { useTheme } from '../composables/useTheme'
 import { useToast } from '../composables/useToast'
+import { useShygonConfig } from '../composables/useConfig'
 
 const open = defineModel<boolean>({ default: false })
 const { theme, setTheme } = useTheme()
 const { push } = useToast()
+const { locale, setLocale } = useShygonConfig()
 
 const accent = ref('tea')
 const radiusMode = ref('balanced')
@@ -184,6 +186,19 @@ const resetAll = () => {
           ]"
           block
           @update:model-value="applyRadius"
+        />
+      </section>
+
+      <section class="tune__sec">
+        <h4>语言包 · i18n (SConfigProvider)</h4>
+        <SSegmented
+          :model-value="locale.name"
+          :options="[
+            { label: '简体中文', value: 'zh-CN' },
+            { label: 'English', value: 'en-US' },
+          ]"
+          block
+          @update:model-value="(v) => setLocale(v as 'zh-CN' | 'en-US')"
         />
       </section>
 

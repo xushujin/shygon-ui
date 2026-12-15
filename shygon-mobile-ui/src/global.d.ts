@@ -44,6 +44,7 @@ declare module 'vue' {
     SmSteps: typeof ShygonMobile.SmSteps
     SmEmpty: typeof ShygonMobile.SmEmpty
     SmNoticeBar: typeof ShygonMobile.SmNoticeBar
+    SmList: typeof ShygonMobile.SmList
     SmNavBar: typeof ShygonMobile.SmNavBar
     SmTabs: typeof ShygonMobile.SmTabs
     SmSegmented: typeof ShygonMobile.SmSegmented
@@ -51,6 +52,7 @@ declare module 'vue' {
     SmIndexBar: typeof ShygonMobile.SmIndexBar
     SmFab: typeof ShygonMobile.SmFab
     SmBackTop: typeof ShygonMobile.SmBackTop
+    SmConfigProvider: typeof ShygonMobile.SmConfigProvider
     SmSheet: typeof ShygonMobile.SmSheet
     SmFloatingPanel: typeof ShygonMobile.SmFloatingPanel
     SmActionSheet: typeof ShygonMobile.SmActionSheet

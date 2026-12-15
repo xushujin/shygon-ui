@@ -45,12 +45,14 @@ import {
   SmSteps,
   SmEmpty,
   SmNoticeBar,
+  SmList,
   SmActionSheet,
   SmShareSheet,
   SmFloatingPanel,
   SmDialog,
   SmResult,
   SmIcon,
+  confirmDialog,
 } from '@/components'
 import { useMobileToast } from '@/composables/useMobileToast'
 
@@ -176,6 +178,28 @@ const casPath = ref<string[]>(['华东', '浙江省', '杭州市'])
 const shareOpen = ref(false)
 const panelOpen = ref(false)
 
+// SmList infinite load demo
+const listItems = ref(['暖茶森绿 Token 规范', '扁平化 2.0 表面梯度', '有机弹簧动效曲线'])
+const listLoading = ref(false)
+const listFinished = ref(false)
+const loadMoreList = () => {
+  window.setTimeout(() => {
+    const nextIdx = listItems.value.length + 1
+    listItems.value.push(`第 ${nextIdx} 项 · 动态加载记录`, `第 ${nextIdx + 1} 项 · 暖沙卡片`)
+    listLoading.value = false
+    if (listItems.value.length >= 9) listFinished.value = true
+  }, 550)
+}
+
+const runImperativeDialog = async () => {
+  const ok = await confirmDialog({
+    title: '命令式 confirmDialog()',
+    message: '无需在模板手写 <SmDialog>，一行代码即可弹出并等待 Promise 结果。',
+    confirmText: '收到',
+  })
+  if (ok) show('已确认命令式弹窗', 'forest')
+}
+
 const mobileCasOptions = [
   {
     label: '华东',
@@ -266,7 +290,7 @@ const carouselSlides = [
 <template>
   <div class="m-comp">
     <header class="sg-stagger-in" style="--sg-index: 0">
-      <SmTag tone="amber">Mobile Kit · 56 Components</SmTag>
+      <SmTag tone="amber">Mobile Kit · 58 Components</SmTag>
       <h1 class="m-comp__title">移动端组件全景集</h1>
       <p class="m-comp__sub">按主流移动端框架体系完整覆盖，所有控件均可点按与拖拽交互</p>
     </header>
@@ -587,6 +611,19 @@ const carouselSlides = [
       />
 
       <SmCard padding="md">
+        <h3 class="sec-h">SmList · 触底上拉加载更多列表</h3>
+        <SmList v-model:loading="listLoading" :finished="listFinished" @load="loadMoreList">
+          <div
+            v-for="row in listItems"
+            :key="row"
+            style="padding: 10px 12px; border-radius: 12px; background: var(--sg-bg-subtle); font-size: 13px; font-weight: 550"
+          >
+            {{ row }}
+          </div>
+        </SmList>
+      </SmCard>
+
+      <SmCard padding="md">
         <h3 class="sec-h">SmSteps · 进度步骤条</h3>
         <SmSteps
           :steps="[
@@ -660,9 +697,14 @@ const carouselSlides = [
               分享面板
             </SmButton>
           </div>
-          <SmButton variant="soft" block @click="dialogOpen = true">
-            SmDialog · 居中暖瓷确认框
-          </SmButton>
+          <div class="grid-2">
+            <SmButton variant="soft" size="sm" block @click="dialogOpen = true">
+              SmDialog 弹窗
+            </SmButton>
+            <SmButton variant="primary" size="sm" block @click="runImperativeDialog">
+              confirmDialog()
+            </SmButton>
+          </div>
           <div class="grid-2">
             <SmButton variant="soft" size="sm" block @click="show('深林茶绿胶囊提示', 'forest')">
               茶绿 Toast

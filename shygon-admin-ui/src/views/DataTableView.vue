@@ -9,7 +9,11 @@ import {
   SAvatar,
   SDrawer,
   SProgress,
+  STable,
+  SPagination,
   SIcon,
+  confirmModal,
+  type TableColumn,
 } from '@/components'
 import { useToast } from '@/composables/useToast'
 
@@ -27,61 +31,71 @@ interface ProjectRow {
 
 const { push } = useToast()
 
+const columns: TableColumn[] = [
+  { key: 'name', title: '编号 / 交付项', sortable: true },
+  { key: 'module', title: '所属模块', sortable: true },
+  { key: 'owner', title: '负责人' },
+  { key: 'status', title: '状态' },
+  { key: 'progress', title: '完成度', width: '170px', sortable: true },
+  { key: 'updatedAt', title: '更新时间' },
+  { key: 'actions', title: '操作', align: 'right', fixed: 'right' },
+]
+
 const rows = ref<ProjectRow[]>([
   {
     id: 'SG-101',
     name: '暖茶森绿主题引擎 v1.0',
-    module: 'Design Tokens',
+    module: '@shygon/tokens',
     owner: '林栖',
     ownerTone: 'tea',
     status: 'done',
     progress: 100,
     updatedAt: '今天 10:15',
-    summary: '统一管理晨露亚麻与暮林松烟两套语义变量，零硬编码颜色。',
+    summary: '统一管理晨露亚麻与暮林松烟两套语义变量与中英双语语言包。',
   },
   {
     id: 'SG-102',
     name: 'Web 管理后台工作台套件',
-    module: 'shygon-admin-ui',
+    module: '@shygon/admin-ui',
     owner: '沈砚',
     ownerTone: 'amber',
     status: 'active',
-    progress: 86,
+    progress: 92,
     updatedAt: '今天 09:40',
-    summary: '包含可折叠暖沙侧栏、⌘K 指令面板、双曲线交互图表与高定表格。',
+    summary: '含 66+ 组件、可调宽可排序二级侧栏、KeepAlive 多标签栏、STable 与 SForm 校验引擎。',
   },
   {
     id: 'SG-103',
-    name: '移动端弹性抽屉与底栏',
-    module: 'shygon-mobile-ui',
+    name: '移动端弹性抽屉与丝滑底栏',
+    module: '@shygon/mobile-ui',
     owner: '顾清',
     ownerTone: 'mist',
     status: 'review',
-    progress: 74,
+    progress: 84,
     updatedAt: '昨天 18:22',
-    summary: '针对单手拇指热区优化，内置手势下拉阻尼与悬浮指示胶囊。',
+    summary: '含 58+ 组件、8 套触控图表、滚滑收起底栏、小火箭回顶与上拉加载列表。',
   },
   {
     id: 'SG-104',
-    name: '微动效物理曲线校准',
-    module: 'Motion Core',
+    name: 'WAI-ARIA 焦点陷阱与浮层定位',
+    module: 'A11y & Popper',
     owner: '程木',
     ownerTone: 'clay',
     status: 'active',
-    progress: 62,
+    progress: 78,
     updatedAt: '昨天 15:08',
-    summary: '校准开关拉伸、点赞微粒、卡片悬浮微抬与页面错峰进场节奏。',
+    summary: 'SModal/SDrawer 焦点锁定与回还，SSelect/SDatePicker 视口自动翻转防裁切。',
   },
   {
     id: 'SG-105',
-    name: '无障碍对比度与键盘导航',
-    module: 'A11y Audit',
+    name: 'Vitest 自动化测试与 CI 门禁',
+    module: 'Quality Gate',
     owner: '苏禾',
     ownerTone: 'moss',
     status: 'done',
     progress: 100,
-    updatedAt: '12 月 12 日',
-    summary: '全量交互控件补齐 focus-visible 暖茶绿光环与 reduced-motion 降级。',
+    updatedAt: '12 月 15 日',
+    summary: '覆盖双端核心表单、表格、浮层与国际化单测，并接入 GitHub Actions CI。',
   },
 ])
 
@@ -90,6 +104,7 @@ const search = ref('')
 const selectedIds = ref<string[]>([])
 const activeRow = ref<ProjectRow | null>(null)
 const drawerOpen = ref(false)
+const page = ref(1)
 
 const filterOptions = [
   { label: '全部', value: 'all' },
@@ -112,28 +127,6 @@ const filteredRows = computed(() =>
   }),
 )
 
-const allSelected = computed(
-  () =>
-    filteredRows.value.length > 0 &&
-    filteredRows.value.every((r) => selectedIds.value.includes(r.id)),
-)
-
-const toggleAll = () => {
-  if (allSelected.value) {
-    selectedIds.value = []
-  } else {
-    selectedIds.value = filteredRows.value.map((r) => r.id)
-  }
-}
-
-const toggleOne = (id: string) => {
-  if (selectedIds.value.includes(id)) {
-    selectedIds.value = selectedIds.value.filter((i) => i !== id)
-  } else {
-    selectedIds.value = [...selectedIds.value, id]
-  }
-}
-
 const openDetail = (row: ProjectRow) => {
   activeRow.value = row
   drawerOpen.value = true
@@ -145,8 +138,15 @@ const statusMeta = (s: ProjectRow['status']) => {
   return { label: '进行中', tone: 'primary' as const }
 }
 
-const batchArchive = () => {
+const batchArchive = async () => {
   const count = selectedIds.value.length
+  const ok = await confirmModal({
+    title: `确认批量交付 ${count} 项记录？`,
+    content: '这是命令式 confirmModal() 演示：点击确认后会模拟 500ms 异步请求加载态。',
+    confirmText: '确认交付',
+    onOk: () => new Promise((r) => window.setTimeout(r, 500)),
+  })
+  if (!ok) return
   rows.value = rows.value.map((r) =>
     selectedIds.value.includes(r.id) ? { ...r, status: 'done', progress: 100 } : r,
   )
@@ -163,23 +163,22 @@ const batchArchive = () => {
   <div class="tbl-page">
     <header class="tbl-page__head sg-stagger-in" style="--sg-index: 0">
       <div>
-        <SBadge tone="primary" size="sm">Data Management</SBadge>
-        <h1 class="tbl-page__title">高定数据列表</h1>
+        <SBadge tone="primary" size="sm">STable Component</SBadge>
+        <h1 class="tbl-page__title">高定数据表格（STable）</h1>
         <p class="tbl-page__desc">
-          支持实时筛选、多选唤起底部深林批处理浮岛，以及点击单行滑出右侧详情抽屉。
+          已封装为通用复用组件：支持列排序、行展开、多选半选、固定操作列、命令式异步确认弹窗与多语言分页。
         </p>
       </div>
       <SButton
         variant="primary"
         icon="plus"
-        @click="push({ title: '新建记录草稿已就绪', description: '可在表单工作台快速录入项目参数。', tone: 'primary' })"
+        @click="push({ title: '新建记录草稿已就绪', description: '可在表单工作台使用 SForm 校验录入。', tone: 'primary' })"
       >
         新建交付项
       </SButton>
     </header>
 
     <SCard padding="none" class="sg-stagger-in" style="--sg-index: 1">
-      <!-- Toolbar -->
       <div class="tbl-toolbar">
         <SSegmented v-model="statusFilter" :options="filterOptions" size="sm" />
         <div class="tbl-toolbar__right">
@@ -195,103 +194,69 @@ const batchArchive = () => {
             variant="secondary"
             size="sm"
             icon="download"
-            @click="push({ title: '已导出 CSV', description: `共导出 ${filteredRows.length} 条温暖格式记录。`, tone: 'info' })"
+            @click="push({ title: '已导出 CSV', description: `共导出 ${filteredRows.length} 条记录。`, tone: 'info' })"
           >
             导出
           </SButton>
         </div>
       </div>
 
-      <!-- Table -->
-      <div class="tbl-scroll">
-        <table class="s-table">
-          <thead>
-            <tr>
-              <th style="width: 44px">
-                <button
-                  type="button"
-                  class="s-check"
-                  :class="{ 'is-checked': allSelected }"
-                  aria-label="全选"
-                  @click="toggleAll"
-                >
-                  <SIcon v-if="allSelected" name="check" :size="12" :stroke-width="2.6" />
-                </button>
-              </th>
-              <th>编号 / 交付项</th>
-              <th>所属模块</th>
-              <th>负责人</th>
-              <th>状态</th>
-              <th style="width: 170px">完成度</th>
-              <th>更新时间</th>
-              <th style="text-align: right">操作</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="row in filteredRows"
-              :key="row.id"
-              class="s-table__row"
-              :class="{ 'is-selected': selectedIds.includes(row.id) }"
-              @click="openDetail(row)"
-            >
-              <td @click.stop>
-                <button
-                  type="button"
-                  class="s-check"
-                  :class="{ 'is-checked': selectedIds.includes(row.id) }"
-                  :aria-label="`选择 ${row.name}`"
-                  @click="toggleOne(row.id)"
-                >
-                  <SIcon
-                    v-if="selectedIds.includes(row.id)"
-                    name="check"
-                    :size="12"
-                    :stroke-width="2.6"
-                  />
-                </button>
-              </td>
-              <td>
-                <div class="row-title">
-                  <span class="row-id sg-num">{{ row.id }}</span>
-                  <strong>{{ row.name }}</strong>
-                </div>
-              </td>
-              <td>
-                <span class="row-module">{{ row.module }}</span>
-              </td>
-              <td>
-                <div class="row-owner">
-                  <SAvatar :name="row.owner" :tone="row.ownerTone" size="sm" />
-                  <span>{{ row.owner }}</span>
-                </div>
-              </td>
-              <td>
-                <SBadge
-                  :tone="statusMeta(row.status).tone"
-                  dot
-                  :pulse="row.status === 'active'"
-                  size="sm"
-                >
-                  {{ statusMeta(row.status).label }}
-                </SBadge>
-              </td>
-              <td>
-                <SProgress
-                  :value="row.progress"
-                  :tone="row.progress === 100 ? 'moss' : row.status === 'review' ? 'amber' : 'primary'"
-                  :height="6"
-                />
-              </td>
-              <td class="row-time sg-num">{{ row.updatedAt }}</td>
-              <td style="text-align: right" @click.stop>
-                <SButton variant="ghost" size="sm" icon="eye" @click="openDetail(row)">
-                  详情
-                </SButton>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <STable
+        v-model:selected-keys="selectedIds"
+        :columns="columns"
+        :data="filteredRows"
+        selectable
+        expandable
+        striped
+        @row-click="openDetail"
+      >
+        <template #cell-name="{ row }">
+          <div class="row-title">
+            <span class="row-id sg-num">{{ row.id }}</span>
+            <strong>{{ row.name }}</strong>
+          </div>
+        </template>
+        <template #cell-module="{ value }">
+          <span class="row-module">{{ value }}</span>
+        </template>
+        <template #cell-owner="{ row }">
+          <div class="row-owner">
+            <SAvatar :name="row.owner" :tone="row.ownerTone" size="sm" />
+            <span>{{ row.owner }}</span>
+          </div>
+        </template>
+        <template #cell-status="{ row }">
+          <SBadge
+            :tone="statusMeta(row.status).tone"
+            dot
+            :pulse="row.status === 'active'"
+            size="sm"
+          >
+            {{ statusMeta(row.status).label }}
+          </SBadge>
+        </template>
+        <template #cell-progress="{ row }">
+          <SProgress
+            :value="row.progress"
+            :tone="row.progress === 100 ? 'moss' : row.status === 'review' ? 'amber' : 'primary'"
+            :height="6"
+          />
+        </template>
+        <template #cell-updatedAt="{ value }">
+          <span class="row-time sg-num">{{ value }}</span>
+        </template>
+        <template #cell-actions="{ row }">
+          <SButton variant="ghost" size="sm" icon="eye" @click.stop="openDetail(row)">
+            详情
+          </SButton>
+        </template>
+        <template #expand="{ row }">
+          <strong>交付摘要（{{ row.id }}）：</strong>{{ row.summary }}
+        </template>
+      </STable>
+
+      <div class="tbl-footer">
+        <SPagination v-model="page" :total="filteredRows.length * 12" :page-size="10" />
       </div>
     </SCard>
 
@@ -302,7 +267,7 @@ const batchArchive = () => {
         <div class="batch-dock__actions">
           <button type="button" class="batch-btn batch-btn--primary" @click="batchArchive">
             <SIcon name="check" :size="14" />
-            标记为已交付
+            批量交付（命令式确认）
           </button>
           <button type="button" class="batch-btn" @click="selectedIds = []">
             取消选择
@@ -311,7 +276,6 @@ const batchArchive = () => {
       </div>
     </Transition>
 
-    <!-- Row Detail Drawer -->
     <SDrawer
       v-model="drawerOpen"
       :title="activeRow?.name ?? ''"
@@ -324,12 +288,10 @@ const batchArchive = () => {
           </SBadge>
           <span class="detail-time">更新于 {{ activeRow.updatedAt }}</span>
         </div>
-
         <div class="detail-card">
           <h4>交付说明</h4>
           <p>{{ activeRow.summary }}</p>
         </div>
-
         <div class="detail-card">
           <h4>负责人与进度</h4>
           <div class="row-owner" style="margin-bottom: 14px">
@@ -364,33 +326,10 @@ const batchArchive = () => {
 </template>
 
 <style scoped>
-.tbl-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.tbl-page__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.tbl-page__title {
-  margin: 8px 0 6px;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.tbl-page__desc {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--sg-text-secondary);
-}
-
+.tbl-page { display: flex; flex-direction: column; gap: 20px; }
+.tbl-page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.tbl-page__title { margin: 8px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.tbl-page__desc { margin: 0; font-size: 13.5px; color: var(--sg-text-secondary); }
 .tbl-toolbar {
   display: flex;
   align-items: center;
@@ -400,88 +339,16 @@ const batchArchive = () => {
   padding: 16px 20px;
   border-bottom: 1px solid var(--sg-border-subtle);
 }
-
-.tbl-toolbar__right {
+.tbl-toolbar__right { display: flex; align-items: center; gap: 10px; }
+.tbl-footer {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  padding: 14px 20px;
+  border-top: 1px solid var(--sg-border-subtle);
 }
-
-.tbl-scroll {
-  overflow-x: auto;
-}
-
-.s-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-}
-
-.s-table th {
-  text-align: left;
-  padding: 12px 16px;
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--sg-text-tertiary);
-  background: var(--sg-bg-subtle);
-  border-bottom: 1px solid var(--sg-border-subtle);
-  white-space: nowrap;
-}
-
-.s-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--sg-border-subtle);
-  vertical-align: middle;
-}
-
-.s-table__row {
-  cursor: pointer;
-  transition: background-color 150ms var(--sg-ease-tactile);
-}
-.s-table__row:hover {
-  background: var(--sg-primary-50);
-}
-.s-table__row.is-selected {
-  background: var(--sg-primary-soft);
-}
-.s-table__row:last-child td {
-  border-bottom: none;
-}
-
-.s-check {
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  border: 1.5px solid var(--sg-border-strong);
-  background: var(--sg-bg-elevated);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--sg-text-on-primary);
-  cursor: pointer;
-  transition: background-color 180ms, border-color 180ms, transform 220ms var(--sg-ease-spring);
-}
-.s-check.is-checked {
-  background: var(--sg-primary-500);
-  border-color: var(--sg-primary-500);
-  transform: scale(1.06);
-}
-
-.row-title {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.row-id {
-  font-family: var(--sg-font-mono);
-  font-size: 11px;
-  color: var(--sg-text-tertiary);
-}
-.row-title strong {
-  font-weight: 650;
-  color: var(--sg-text-primary);
-}
-
+.row-title { display: flex; flex-direction: column; gap: 2px; }
+.row-id { font-family: var(--sg-font-mono); font-size: 11px; color: var(--sg-text-tertiary); }
+.row-title strong { font-weight: 650; color: var(--sg-text-primary); }
 .row-module {
   font-family: var(--sg-font-mono);
   font-size: 12px;
@@ -490,20 +357,8 @@ const batchArchive = () => {
   background: var(--sg-bg-subtle);
   color: var(--sg-text-secondary);
 }
-
-.row-owner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.row-time {
-  font-size: 12.5px;
-  color: var(--sg-text-tertiary);
-  white-space: nowrap;
-}
-
-/* Floating Batch Dock */
+.row-owner { display: flex; align-items: center; gap: 8px; }
+.row-time { font-size: 12.5px; color: var(--sg-text-tertiary); white-space: nowrap; }
 .batch-dock {
   position: fixed;
   left: 50%;
@@ -515,22 +370,13 @@ const batchArchive = () => {
   gap: 18px;
   padding: 10px 14px 10px 20px;
   border-radius: var(--sg-radius-pill);
-  background: #1D3526;
-  color: #F6F2E8;
-  border: 1px solid rgba(255, 252, 244, 0.16);
+  background: #1B3B2B;
+  color: #F4F7F3;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 18px 36px -8px rgba(18, 37, 25, 0.55);
 }
-
-.batch-dock__count {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.batch-dock__actions {
-  display: flex;
-  gap: 8px;
-}
-
+.batch-dock__count { font-size: 13px; font-weight: 600; }
+.batch-dock__actions { display: flex; gap: 8px; }
 .batch-btn {
   display: inline-flex;
   align-items: center;
@@ -540,56 +386,22 @@ const batchArchive = () => {
   border-radius: var(--sg-radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
-  color: #F6F2E8;
+  color: #F4F7F3;
   font-family: var(--sg-font-sans);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 150ms, transform 150ms;
 }
-.batch-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-.batch-btn--primary {
-  background: #55966B;
-  border-color: transparent;
-}
-.batch-btn--primary:hover {
-  background: #64A87B;
-}
-
-.detail-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.detail-pill-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.detail-time {
-  font-size: 12px;
-  color: var(--sg-text-tertiary);
-}
-
+.batch-btn--primary { background: #4A9A71; border-color: transparent; }
+.detail-body { display: flex; flex-direction: column; gap: 16px; }
+.detail-pill-row { display: flex; align-items: center; justify-content: space-between; }
+.detail-time { font-size: 12px; color: var(--sg-text-tertiary); }
 .detail-card {
   padding: 16px;
   border-radius: var(--sg-radius-lg);
   background: var(--sg-bg-subtle);
   border: 1px solid var(--sg-border-subtle);
 }
-
-.detail-card h4 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--sg-text-tertiary);
-}
-.detail-card p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.65;
-}
+.detail-card h4 { margin: 0 0 8px; font-size: 13px; color: var(--sg-text-tertiary); }
+.detail-card p { margin: 0; font-size: 13.5px; line-height: 1.65; }
 </style>

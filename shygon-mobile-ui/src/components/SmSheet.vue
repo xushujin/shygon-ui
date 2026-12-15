@@ -2,8 +2,10 @@
 import { ref, computed } from 'vue'
 import SmIcon from './SmIcon.vue'
 import { resolveOverlayTarget } from '../utils/install'
+import { useScrollLock } from '../utils/scrollLock'
 
 const open = defineModel<boolean>({ default: false })
+useScrollLock(open)
 
 const props = defineProps<{
   title?: string

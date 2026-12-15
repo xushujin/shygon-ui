@@ -12,6 +12,7 @@
   "include": [
     "src/env.d.ts",
     "src/index.ts",
+    "src/resolver.ts",
     "src/global.d.ts",
     "src/utils/**/*.ts",
     "src/composables/**/*.ts",

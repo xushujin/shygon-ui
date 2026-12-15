@@ -58,7 +58,7 @@ const quietMode = ref(false)
           <span>设计收藏</span>
         </div>
         <div class="id-stat">
-          <strong class="sg-num">56</strong>
+          <strong class="sg-num">58</strong>
           <span>移动端组件</span>
         </div>
         <div class="id-stat">

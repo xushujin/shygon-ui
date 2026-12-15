@@ -28,14 +28,17 @@ import _SDatePicker from './components/SDatePicker.vue'
 import _STimePicker from './components/STimePicker.vue'
 import _SColorPicker from './components/SColorPicker.vue'
 import _SUpload from './components/SUpload.vue'
+import _SForm from './components/SForm.vue'
+import _SFormItem from './components/SFormItem.vue'
 
-// 数据展示与可视化 (21)
+// 数据展示与可视化 (22)
 import _SBadge from './components/SBadge.vue'
 import _STag from './components/STag.vue'
 import _SAvatar from './components/SAvatar.vue'
 import _SProgress from './components/SProgress.vue'
 import _SCollapse from './components/SCollapse.vue'
 import _STree from './components/STree.vue'
+import _STable from './components/STable.vue'
 import _SImagePreview from './components/SImagePreview.vue'
 import _SDescriptions from './components/SDescriptions.vue'
 import _SStatistic from './components/SStatistic.vue'
@@ -64,6 +67,7 @@ import _SBackTop from './components/SBackTop.vue'
 import _STour from './components/STour.vue'
 import _SCommandPalette from './components/SCommandPalette.vue'
 import _SThemeCustomizer from './components/SThemeCustomizer.vue'
+import _SConfigProvider from './components/SConfigProvider.vue'
 
 // 反馈与浮层 (8)
 import _SAlert from './components/SAlert.vue'
@@ -102,6 +106,8 @@ export const SDatePicker = withInstall(_SDatePicker, 'SDatePicker')
 export const STimePicker = withInstall(_STimePicker, 'STimePicker')
 export const SColorPicker = withInstall(_SColorPicker, 'SColorPicker')
 export const SUpload = withInstall(_SUpload, 'SUpload')
+export const SForm = withInstall(_SForm, 'SForm')
+export const SFormItem = withInstall(_SFormItem, 'SFormItem')
 
 export const SBadge = withInstall(_SBadge, 'SBadge')
 export const STag = withInstall(_STag, 'STag')
@@ -109,6 +115,7 @@ export const SAvatar = withInstall(_SAvatar, 'SAvatar')
 export const SProgress = withInstall(_SProgress, 'SProgress')
 export const SCollapse = withInstall(_SCollapse, 'SCollapse')
 export const STree = withInstall(_STree, 'STree')
+export const STable = withInstall(_STable, 'STable')
 export const SImagePreview = withInstall(_SImagePreview, 'SImagePreview')
 export const SDescriptions = withInstall(_SDescriptions, 'SDescriptions')
 export const SStatistic = withInstall(_SStatistic, 'SStatistic')
@@ -136,6 +143,7 @@ export const SBackTop = withInstall(_SBackTop, 'SBackTop')
 export const STour = withInstall(_STour, 'STour')
 export const SCommandPalette = withInstall(_SCommandPalette, 'SCommandPalette')
 export const SThemeCustomizer = withInstall(_SThemeCustomizer, 'SThemeCustomizer')
+export const SConfigProvider = withInstall(_SConfigProvider, 'SConfigProvider')
 
 export const SAlert = withInstall(_SAlert, 'SAlert')
 export const SModal = withInstall(_SModal, 'SModal')
@@ -147,7 +155,7 @@ export const SToastContainer = withInstall(_SToastContainer, 'SToastContainer')
 export const SNotificationContainer = withInstall(_SNotificationContainer, 'SNotificationContainer')
 export const SAdminShell = withInstall(_AdminShell, 'SAdminShell')
 
-// Composables
+// Composables & Imperative APIs & Resolver & Locales
 export { useTheme } from './composables/useTheme'
 export { useToast, type ToastTone, type ToastItem } from './composables/useToast'
 export {
@@ -155,6 +163,12 @@ export {
   type NotificationTone,
   type NotificationItem,
 } from './composables/useNotification'
+export { useShygonConfig, setGlobalLocale, type ShygonConfigContext } from './composables/useConfig'
+export { confirmModal, type ConfirmModalOptions } from './composables/useConfirm'
+export { ShygonAdminResolver, type ShygonResolverOptions } from './resolver'
+export { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
+export type { FormRule, FormRules } from './components/formContext'
+export type { TableColumn } from './components/STable.vue'
 
 // Public Component Types
 export type { IconName } from './components/SIcon.vue'
@@ -216,12 +230,15 @@ const componentsList = {
   STimePicker,
   SColorPicker,
   SUpload,
+  SForm,
+  SFormItem,
   SBadge,
   STag,
   SAvatar,
   SProgress,
   SCollapse,
   STree,
+  STable,
   SImagePreview,
   SDescriptions,
   SStatistic,
@@ -248,6 +265,7 @@ const componentsList = {
   STour,
   SCommandPalette,
   SThemeCustomizer,
+  SConfigProvider,
   SAlert,
   SModal,
   SDrawer,

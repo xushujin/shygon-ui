@@ -24,12 +24,15 @@ declare module 'vue' {
     STimePicker: typeof ShygonAdmin.STimePicker
     SColorPicker: typeof ShygonAdmin.SColorPicker
     SUpload: typeof ShygonAdmin.SUpload
+    SForm: typeof ShygonAdmin.SForm
+    SFormItem: typeof ShygonAdmin.SFormItem
     SBadge: typeof ShygonAdmin.SBadge
     STag: typeof ShygonAdmin.STag
     SAvatar: typeof ShygonAdmin.SAvatar
     SProgress: typeof ShygonAdmin.SProgress
     SCollapse: typeof ShygonAdmin.SCollapse
     STree: typeof ShygonAdmin.STree
+    STable: typeof ShygonAdmin.STable
     SImagePreview: typeof ShygonAdmin.SImagePreview
     SDescriptions: typeof ShygonAdmin.SDescriptions
     SStatistic: typeof ShygonAdmin.SStatistic
@@ -56,6 +59,7 @@ declare module 'vue' {
     STour: typeof ShygonAdmin.STour
     SCommandPalette: typeof ShygonAdmin.SCommandPalette
     SThemeCustomizer: typeof ShygonAdmin.SThemeCustomizer
+    SConfigProvider: typeof ShygonAdmin.SConfigProvider
     SAlert: typeof ShygonAdmin.SAlert
     SModal: typeof ShygonAdmin.SModal
     SDrawer: typeof ShygonAdmin.SDrawer

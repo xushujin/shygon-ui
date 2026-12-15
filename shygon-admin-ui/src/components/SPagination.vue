@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import SIcon from './SIcon.vue'
+import { useShygonConfig } from '../composables/useConfig'
 
 const page = defineModel<number>({ default: 1 })
+const { locale } = useShygonConfig()
 
 const props = withDefaults(
   defineProps<{
@@ -37,13 +39,13 @@ const go = (p: number) => {
 
 <template>
   <nav class="s-pager" aria-label="分页导航">
-    <span class="s-pager__total sg-num">共 {{ total }} 条</span>
+    <span class="s-pager__total sg-num">{{ locale.pagination.total(total) }}</span>
     <div class="s-pager__btns">
       <button
         type="button"
         class="s-pager__btn"
         :disabled="page <= 1"
-        aria-label="上一页"
+        :aria-label="locale.pagination.prev"
         @click="go(page - 1)"
       >
         <SIcon name="chevron-left" :size="15" />

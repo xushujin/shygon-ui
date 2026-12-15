@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import SIcon, { type IconName } from './SIcon.vue'
+import { useFloating } from '../utils/floating'
 
 export interface DropdownItem {
   key: string
@@ -10,23 +11,54 @@ export interface DropdownItem {
   divided?: boolean
 }
 
-defineProps<{
+const props = defineProps<{
   items: DropdownItem[]
   align?: 'left' | 'right'
 }>()
 
 const emit = defineEmits<{ select: [key: string] }>()
 const open = ref(false)
+const activeIdx = ref(0)
 const rootRef = ref<HTMLElement | null>(null)
+const menuRef = ref<HTMLElement | null>(null)
+
+const { floatingStyle } = useFloating(rootRef, menuRef, open, {
+  placement: props.align === 'right' ? 'bottom-end' : 'bottom-start',
+})
 
 const onDoc = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (open.value && rootRef.value && !rootRef.value.contains(t) && !menuRef.value?.contains(t)) {
     open.value = false
   }
 }
 
-onMounted(() => document.addEventListener('click', onDoc))
-onUnmounted(() => document.removeEventListener('click', onDoc))
+const onKeyDown = (e: KeyboardEvent) => {
+  if (!open.value) return
+  if (e.key === 'Escape') {
+    open.value = false
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault()
+    activeIdx.value = (activeIdx.value + 1) % Math.max(props.items.length, 1)
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault()
+    activeIdx.value =
+      (activeIdx.value - 1 + Math.max(props.items.length, 1)) % Math.max(props.items.length, 1)
+  } else if (e.key === 'Enter') {
+    e.preventDefault()
+    const item = props.items[activeIdx.value]
+    if (item) pick(item.key)
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', onDoc)
+  window.addEventListener('keydown', onKeyDown)
+})
+onUnmounted(() => {
+  document.removeEventListener('click', onDoc)
+  window.removeEventListener('keydown', onKeyDown)
+})
 
 const pick = (key: string) => {
   open.value = false
@@ -39,28 +71,32 @@ const pick = (key: string) => {
     <div class="s-dd__trigger" @click="open = !open">
       <slot />
     </div>
-    <Transition name="sg-modal">
-      <div
-        v-if="open"
-        class="s-dd__menu"
-        :class="{ 'is-right': align === 'right' }"
-        role="menu"
-      >
-        <template v-for="item in items" :key="item.key">
-          <div v-if="item.divided" class="s-dd__sep" />
-          <button
-            type="button"
-            role="menuitem"
-            class="s-dd__item"
-            :class="{ 'is-danger': item.danger }"
-            @click="pick(item.key)"
-          >
-            <SIcon v-if="item.icon" :name="item.icon" :size="15" />
-            <span>{{ item.label }}</span>
-          </button>
-        </template>
-      </div>
-    </Transition>
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div
+          v-if="open"
+          ref="menuRef"
+          class="s-dd__menu"
+          :style="floatingStyle"
+          role="menu"
+        >
+          <template v-for="(item, idx) in items" :key="item.key">
+            <div v-if="item.divided" class="s-dd__sep" />
+            <button
+              type="button"
+              role="menuitem"
+              class="s-dd__item"
+              :class="{ 'is-danger': item.danger, 'is-active': idx === activeIdx }"
+              @mouseenter="activeIdx = idx"
+              @click="pick(item.key)"
+            >
+              <SIcon v-if="item.icon" :name="item.icon" :size="15" />
+              <span>{{ item.label }}</span>
+            </button>
+          </template>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
 import { resolveOverlayTarget } from '../utils/install'
+import { useScrollLock } from '../utils/scrollLock'
 
 export interface ActionSheetItem {
   key: string
@@ -12,6 +13,7 @@ export interface ActionSheetItem {
 }
 
 const open = defineModel<boolean>({ default: false })
+useScrollLock(open)
 const props = defineProps<{
   title?: string
   actions: ActionSheetItem[]

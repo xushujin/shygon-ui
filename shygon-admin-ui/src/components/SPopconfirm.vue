@@ -2,8 +2,10 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
 import SButton from './SButton.vue'
+import { useFloating } from '../utils/floating'
+import { useShygonConfig } from '../composables/useConfig'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string
     description?: string
@@ -12,18 +14,24 @@ withDefaults(
     danger?: boolean
   }>(),
   {
-    confirmText: '确认',
-    cancelText: '取消',
     danger: false,
   },
 )
 
 const emit = defineEmits<{ confirm: []; cancel: [] }>()
+const { locale } = useShygonConfig()
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
+const cardRef = ref<HTMLElement | null>(null)
+
+const { floatingStyle } = useFloating(rootRef, cardRef, open, {
+  placement: 'top-center',
+  offset: 10,
+})
 
 const onDoc = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (open.value && rootRef.value && !rootRef.value.contains(t) && !cardRef.value?.contains(t)) {
     open.value = false
   }
 }
@@ -46,25 +54,29 @@ const handleCancel = () => {
     <span class="s-pop__trigger" @click="open = !open">
       <slot />
     </span>
-    <Transition name="sg-modal">
-      <div v-if="open" class="s-pop__card" role="dialog">
-        <div class="s-pop__head">
-          <span class="s-pop__icon" :class="{ 'is-danger': danger }">
-            <SIcon name="alert" :size="16" />
-          </span>
-          <div>
-            <strong>{{ title }}</strong>
-            <p v-if="description">{{ description }}</p>
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div v-if="open" ref="cardRef" class="s-pop__card" :style="floatingStyle" role="dialog">
+          <div class="s-pop__head">
+            <span class="s-pop__icon" :class="{ 'is-danger': props.danger }">
+              <SIcon name="alert" :size="16" />
+            </span>
+            <div>
+              <strong>{{ props.title }}</strong>
+              <p v-if="props.description">{{ props.description }}</p>
+            </div>
+          </div>
+          <div class="s-pop__actions">
+            <SButton size="sm" variant="ghost" @click="handleCancel">
+              {{ props.cancelText ?? locale.common.cancel }}
+            </SButton>
+            <SButton size="sm" :variant="props.danger ? 'danger' : 'primary'" @click="handleConfirm">
+              {{ props.confirmText ?? locale.common.confirm }}
+            </SButton>
           </div>
         </div>
-        <div class="s-pop__actions">
-          <SButton size="sm" variant="ghost" @click="handleCancel">{{ cancelText }}</SButton>
-          <SButton size="sm" :variant="danger ? 'danger' : 'primary'" @click="handleConfirm">
-            {{ confirmText }}
-          </SButton>
-        </div>
-      </div>
-    </Transition>
+      </Transition>
+    </Teleport>
   </span>
 </template>
 
@@ -78,11 +90,6 @@ const handleCancel = () => {
 }
 
 .s-pop__card {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: var(--sg-z-dropdown);
   width: 248px;
   padding: 14px;
   border-radius: var(--sg-radius-lg);

@@ -1,26 +1,28 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFloating } from '../utils/floating'
+import { useShygonConfig } from '../composables/useConfig'
 
 const model = defineModel<string>({ default: '' })
+const { locale } = useShygonConfig()
 
-withDefaults(
-  defineProps<{
-    label?: string
-    placeholder?: string
-  }>(),
-  {
-    placeholder: '选择日期 (YYYY-MM-DD)',
-  },
-)
+const props = defineProps<{
+  label?: string
+  placeholder?: string
+}>()
 
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const { floatingStyle } = useFloating(triggerRef, panelRef, open, { placement: 'bottom-start' })
+
 const now = new Date()
 const viewYear = ref(now.getFullYear())
 const viewMonth = ref(now.getMonth()) // 0-11
 
-const weekHeads = ['日', '一', '二', '三', '四', '五', '六']
+const weekHeads = computed(() => locale.value.date.weeks)
 
 const fmt = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
@@ -64,7 +66,13 @@ const pickToday = () => {
 }
 
 const onDocClick = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (
+    open.value &&
+    rootRef.value &&
+    !rootRef.value.contains(t) &&
+    !panelRef.value?.contains(t)
+  ) {
     open.value = false
   }
 }
@@ -77,6 +85,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
   <div ref="rootRef" class="s-dp">
     <label v-if="label" class="s-dp__label">{{ label }}</label>
     <button
+      ref="triggerRef"
       type="button"
       class="s-dp__trigger sg-focusable"
       :class="{ 'is-open': open }"
@@ -84,51 +93,53 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
     >
       <SIcon name="calendar" :size="16" class="s-dp__icon" />
       <span v-if="model" class="s-dp__val sg-num">{{ model }}</span>
-      <span v-else class="s-dp__placeholder">{{ placeholder }}</span>
+      <span v-else class="s-dp__placeholder">{{ props.placeholder ?? locale.date.placeholder }}</span>
     </button>
 
-    <Transition name="sg-modal">
-      <div v-if="open" class="s-dp__panel">
-        <header class="s-dp__head">
-          <button type="button" class="s-dp__nav" aria-label="上个月" @click="shiftMonth(-1)">
-            <SIcon name="chevron-left" :size="15" />
-          </button>
-          <strong class="sg-num">{{ viewYear }} 年 {{ viewMonth + 1 }} 月</strong>
-          <button type="button" class="s-dp__nav" aria-label="下个月" @click="shiftMonth(1)">
-            <SIcon name="chevron-right" :size="15" />
-          </button>
-        </header>
-
-        <div class="s-dp__weeks">
-          <span v-for="w in weekHeads" :key="w">{{ w }}</span>
-        </div>
-
-        <div class="s-dp__grid">
-          <template v-for="c in cells" :key="c.key">
-            <span v-if="!c.day" />
-            <button
-              v-else
-              type="button"
-              class="s-dp__day sg-num"
-              :class="{
-                'is-today': c.dateStr === todayStr,
-                'is-selected': c.dateStr === model,
-              }"
-              @click="selectDate(c.dateStr)"
-            >
-              {{ c.day }}
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div v-if="open" ref="panelRef" class="s-dp__panel" :style="floatingStyle">
+          <header class="s-dp__head">
+            <button type="button" class="s-dp__nav" aria-label="上个月" @click="shiftMonth(-1)">
+              <SIcon name="chevron-left" :size="15" />
             </button>
-          </template>
-        </div>
+            <strong class="sg-num">{{ locale.date.yearMonth(viewYear, viewMonth + 1) }}</strong>
+            <button type="button" class="s-dp__nav" aria-label="下个月" @click="shiftMonth(1)">
+              <SIcon name="chevron-right" :size="15" />
+            </button>
+          </header>
 
-        <footer class="s-dp__foot">
-          <button type="button" class="s-dp__act" @click="pickToday">今天</button>
-          <button type="button" class="s-dp__act is-muted" @click="(model = ''), (open = false)">
-            清除
-          </button>
-        </footer>
-      </div>
-    </Transition>
+          <div class="s-dp__weeks">
+            <span v-for="w in weekHeads" :key="w">{{ w }}</span>
+          </div>
+
+          <div class="s-dp__grid">
+            <template v-for="c in cells" :key="c.key">
+              <span v-if="!c.day" />
+              <button
+                v-else
+                type="button"
+                class="s-dp__day sg-num"
+                :class="{
+                  'is-today': c.dateStr === todayStr,
+                  'is-selected': c.dateStr === model,
+                }"
+                @click="selectDate(c.dateStr)"
+              >
+                {{ c.day }}
+              </button>
+            </template>
+          </div>
+
+          <footer class="s-dp__foot">
+            <button type="button" class="s-dp__act" @click="pickToday">{{ locale.common.today }}</button>
+            <button type="button" class="s-dp__act is-muted" @click="(model = ''), (open = false)">
+              {{ locale.common.clear }}
+            </button>
+          </footer>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 

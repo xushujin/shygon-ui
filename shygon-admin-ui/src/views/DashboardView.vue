@@ -235,14 +235,14 @@ const activities = [
           <div class="forest-metric">
             <div class="forest-metric__row">
               <span>Web 管理组件库</span>
-              <span class="sg-num">62 / 62</span>
+              <span class="sg-num">66 / 66</span>
             </div>
             <div class="forest-bar"><span style="width: 100%" /></div>
           </div>
           <div class="forest-metric">
             <div class="forest-metric__row">
               <span>Mobile 移动端组件库</span>
-              <span class="sg-num">56 / 56</span>
+              <span class="sg-num">58 / 58</span>
             </div>
             <div class="forest-bar"><span style="width: 100%" /></div>
           </div>

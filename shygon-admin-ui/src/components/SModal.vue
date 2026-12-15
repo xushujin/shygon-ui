@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFocusTrap } from '../utils/focusTrap'
+import { nextZIndex } from '../utils/zIndex'
 
 const open = defineModel<boolean>({ default: false })
+const modalRef = ref<HTMLElement | null>(null)
+const zIndex = ref(nextZIndex())
+
+watch(open, (v) => {
+  if (v) zIndex.value = nextZIndex()
+})
+
+useFocusTrap(modalRef, open)
 
 withDefaults(
   defineProps<{
@@ -26,9 +36,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
 <template>
   <Teleport to="body">
     <Transition name="sg-fade">
-      <div v-if="open" class="s-modal-backdrop" @click.self="open = false">
+      <div v-if="open" class="s-modal-backdrop" :style="{ zIndex }" @click.self="open = false">
         <Transition name="sg-modal" appear>
-          <div class="s-modal" :style="{ maxWidth: width }" role="dialog" aria-modal="true">
+          <div ref="modalRef" tabindex="-1" class="s-modal" :style="{ maxWidth: width }" role="dialog" aria-modal="true">
             <header class="s-modal__header">
               <div>
                 <h3 class="s-modal__title">{{ title }}</h3>

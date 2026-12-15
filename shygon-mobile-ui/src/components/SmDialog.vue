@@ -2,8 +2,10 @@
 import { computed } from 'vue'
 import SmButton from './SmButton.vue'
 import { resolveOverlayTarget } from '../utils/install'
+import { useScrollLock } from '../utils/scrollLock'
 
 const open = defineModel<boolean>({ default: false })
+useScrollLock(open)
 const props = withDefaults(
   defineProps<{
     title: string
@@ -39,7 +41,7 @@ const emit = defineEmits<{ confirm: []; cancel: [] }>()
                 variant="secondary"
                 size="sm"
                 block
-                @click="(open = false), emit('cancel')"
+                @click="emit('cancel'), (open = false)"
               >
                 {{ cancelText }}
               </SmButton>
@@ -47,7 +49,7 @@ const emit = defineEmits<{ confirm: []; cancel: [] }>()
                 variant="primary"
                 size="sm"
                 block
-                @click="(open = false), emit('confirm')"
+                @click="emit('confirm'), (open = false)"
               >
                 {{ confirmText }}
               </SmButton>

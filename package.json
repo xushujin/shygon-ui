@@ -22,6 +22,13 @@
     "build": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build && npm --workspace=@shygon/mobile-ui run build",
     "build:admin": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build",
     "build:mobile": "npm run build:tokens && npm --workspace=@shygon/mobile-ui run build",
-    "typecheck": "npm --workspace=@shygon/tokens run typecheck && npm --workspace=@shygon/admin-ui run typecheck && npm --workspace=@shygon/mobile-ui run typecheck"
+    "typecheck": "npm run build:tokens && npm --workspace=@shygon/admin-ui run typecheck && npm --workspace=@shygon/mobile-ui run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFloating } from '../utils/floating'
+import { useShygonConfig } from '../composables/useConfig'
 
 export interface SelectOption {
   label: string
@@ -10,6 +12,7 @@ export interface SelectOption {
 }
 
 const model = defineModel<string | string[]>({ required: true })
+const { locale } = useShygonConfig()
 
 const props = withDefaults(
   defineProps<{
@@ -30,7 +33,15 @@ const props = withDefaults(
 
 const open = ref(false)
 const search = ref('')
+const highlightIdx = ref(0)
 const rootRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+
+const { floatingStyle } = useFloating(triggerRef, panelRef, open, {
+  placement: 'bottom-start',
+  matchWidth: true,
+})
 
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
@@ -75,8 +86,40 @@ const removeTag = (val: string) => {
   model.value = model.value.filter((v) => v !== val)
 }
 
+const onKeyDown = (e: KeyboardEvent) => {
+  if (!open.value) {
+    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      open.value = true
+      highlightIdx.value = 0
+    }
+    return
+  }
+  if (e.key === 'Escape') {
+    open.value = false
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault()
+    highlightIdx.value = (highlightIdx.value + 1) % Math.max(filtered.value.length, 1)
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault()
+    highlightIdx.value =
+      (highlightIdx.value - 1 + Math.max(filtered.value.length, 1)) %
+      Math.max(filtered.value.length, 1)
+  } else if (e.key === 'Enter') {
+    e.preventDefault()
+    const target = filtered.value[highlightIdx.value]
+    if (target) pick(target)
+  }
+}
+
 const onDocClick = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (
+    open.value &&
+    rootRef.value &&
+    !rootRef.value.contains(t) &&
+    !panelRef.value?.contains(t)
+  ) {
     open.value = false
   }
 }
@@ -89,11 +132,15 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
   <div ref="rootRef" class="s-sel">
     <label v-if="label" class="s-sel__label">{{ label }}</label>
     <button
+      ref="triggerRef"
       type="button"
+      role="combobox"
+      :aria-expanded="open"
       class="s-sel__trigger sg-focusable"
       :class="{ 'is-open': open, 'is-disabled': disabled }"
       :disabled="disabled"
       @click="open = !open"
+      @keydown="onKeyDown"
     >
       <div class="s-sel__value">
         <template v-if="multiple && Array.isArray(model) && selectedOptions.length">
@@ -112,31 +159,51 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
       <SIcon name="chevron-down" :size="16" class="s-sel__arrow" :class="{ 'is-open': open }" />
     </button>
 
-    <Transition name="sg-modal">
-      <div v-if="open" class="s-sel__panel">
-        <div v-if="searchable" class="s-sel__search">
-          <SIcon name="search" :size="14" />
-          <input v-model="search" type="text" placeholder="筛选选项…" />
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div
+          v-if="open"
+          ref="panelRef"
+          class="s-sel__panel"
+          :style="floatingStyle"
+          role="listbox"
+        >
+          <div v-if="searchable" class="s-sel__search">
+            <SIcon name="search" :size="14" />
+            <input
+              v-model="search"
+              type="text"
+              :placeholder="locale.common.search"
+              @keydown="onKeyDown"
+            />
+          </div>
+          <div class="s-sel__list">
+            <div v-if="!filtered.length" class="s-sel__empty">{{ locale.common.noMatch }}</div>
+            <button
+              v-for="(opt, idx) in filtered"
+              :key="opt.value"
+              type="button"
+              role="option"
+              :aria-selected="isSelected(opt.value)"
+              class="s-sel__opt"
+              :class="{
+                'is-selected': isSelected(opt.value),
+                'is-highlighted': idx === highlightIdx,
+                'is-disabled': opt.disabled,
+              }"
+              @mouseenter="highlightIdx = idx"
+              @click="pick(opt)"
+            >
+              <div class="s-sel__opt-text">
+                <span>{{ opt.label }}</span>
+                <small v-if="opt.hint">{{ opt.hint }}</small>
+              </div>
+              <SIcon v-if="isSelected(opt.value)" name="check" :size="15" class="s-sel__check" />
+            </button>
+          </div>
         </div>
-        <div class="s-sel__list">
-          <div v-if="!filtered.length" class="s-sel__empty">无匹配选项</div>
-          <button
-            v-for="opt in filtered"
-            :key="opt.value"
-            type="button"
-            class="s-sel__opt"
-            :class="{ 'is-selected': isSelected(opt.value), 'is-disabled': opt.disabled }"
-            @click="pick(opt)"
-          >
-            <div class="s-sel__opt-text">
-              <span>{{ opt.label }}</span>
-              <small v-if="opt.hint">{{ opt.hint }}</small>
-            </div>
-            <SIcon v-if="isSelected(opt.value)" name="check" :size="15" class="s-sel__check" />
-          </button>
-        </div>
-      </div>
-    </Transition>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -275,7 +342,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
   cursor: pointer;
   transition: background-color 140ms;
 }
-.s-sel__opt:hover:not(.is-disabled) { background: var(--sg-bg-subtle); }
+.s-sel__opt:hover:not(.is-disabled),
+.s-sel__opt.is-highlighted:not(.is-disabled):not(.is-selected) { background: var(--sg-bg-subtle); }
 .s-sel__opt.is-selected {
   background: var(--sg-primary-soft);
   color: var(--sg-primary-600);

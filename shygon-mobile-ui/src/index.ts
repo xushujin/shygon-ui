@@ -50,8 +50,9 @@ import _SmSwipeCell from './components/SmSwipeCell.vue'
 import _SmSteps from './components/SmSteps.vue'
 import _SmEmpty from './components/SmEmpty.vue'
 import _SmNoticeBar from './components/SmNoticeBar.vue'
+import _SmList from './components/SmList.vue'
 
-// 导航与分栏 (7)
+// 导航与分栏 (8)
 import _SmNavBar from './components/SmNavBar.vue'
 import _SmTabs from './components/SmTabs.vue'
 import _SmSegmented from './components/SmSegmented.vue'
@@ -59,6 +60,7 @@ import _SmTabBar from './components/SmTabBar.vue'
 import _SmIndexBar from './components/SmIndexBar.vue'
 import _SmFab from './components/SmFab.vue'
 import _SmBackTop from './components/SmBackTop.vue'
+import _SmConfigProvider from './components/SmConfigProvider.vue'
 
 // 反馈与弹层 (7)
 import _SmSheet from './components/SmSheet.vue'
@@ -113,6 +115,7 @@ export const SmSwipeCell = withInstall(_SmSwipeCell, 'SmSwipeCell')
 export const SmSteps = withInstall(_SmSteps, 'SmSteps')
 export const SmEmpty = withInstall(_SmEmpty, 'SmEmpty')
 export const SmNoticeBar = withInstall(_SmNoticeBar, 'SmNoticeBar')
+export const SmList = withInstall(_SmList, 'SmList')
 
 export const SmNavBar = withInstall(_SmNavBar, 'SmNavBar')
 export const SmTabs = withInstall(_SmTabs, 'SmTabs')
@@ -121,6 +124,7 @@ export const SmTabBar = withInstall(_SmTabBar, 'SmTabBar')
 export const SmIndexBar = withInstall(_SmIndexBar, 'SmIndexBar')
 export const SmFab = withInstall(_SmFab, 'SmFab')
 export const SmBackTop = withInstall(_SmBackTop, 'SmBackTop')
+export const SmConfigProvider = withInstall(_SmConfigProvider, 'SmConfigProvider')
 
 export const SmSheet = withInstall(_SmSheet, 'SmSheet')
 export const SmFloatingPanel = withInstall(_SmFloatingPanel, 'SmFloatingPanel')
@@ -130,13 +134,17 @@ export const SmDialog = withInstall(_SmDialog, 'SmDialog')
 export const SmResult = withInstall(_SmResult, 'SmResult')
 export const SmToast = withInstall(_SmToast, 'SmToast')
 
-// Composables
+// Composables & Imperative APIs & Resolver & Locales
 export { useTheme } from './composables/useTheme'
 export {
   useMobileToast,
   type MobileToastTone,
   type MobileToastState,
 } from './composables/useMobileToast'
+export { useMobileConfig, type MobileConfigContext } from './composables/useMobileConfig'
+export { confirmDialog, type ConfirmDialogOptions } from './composables/useConfirmDialog'
+export { ShygonMobileResolver, type ShygonMobileResolverOptions } from './resolver'
+export { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
 
 // Public Component Types
 export type { MobileIconName } from './components/SmIcon.vue'
@@ -214,6 +222,7 @@ const componentsList = {
   SmSteps,
   SmEmpty,
   SmNoticeBar,
+  SmList,
   SmNavBar,
   SmTabs,
   SmSegmented,
@@ -221,6 +230,7 @@ const componentsList = {
   SmIndexBar,
   SmFab,
   SmBackTop,
+  SmConfigProvider,
   SmSheet,
   SmFloatingPanel,
   SmActionSheet,

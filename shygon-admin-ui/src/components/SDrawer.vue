@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFocusTrap } from '../utils/focusTrap'
+import { nextZIndex } from '../utils/zIndex'
 
 const open = defineModel<boolean>({ default: false })
+const drawerRef = ref<HTMLElement | null>(null)
+const zIndex = ref(nextZIndex())
+
+watch(open, (v) => {
+  if (v) zIndex.value = nextZIndex()
+})
+
+useFocusTrap(drawerRef, open)
 
 withDefaults(
   defineProps<{
@@ -26,9 +36,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 <template>
   <Teleport to="body">
     <Transition name="sg-fade">
-      <div v-if="open" class="s-drawer-backdrop" @click.self="open = false">
+      <div v-if="open" class="s-drawer-backdrop" :style="{ zIndex }" @click.self="open = false">
         <Transition name="sg-drawer-right" appear>
-          <aside class="s-drawer" :style="{ maxWidth: width }" role="dialog" aria-modal="true">
+          <aside ref="drawerRef" tabindex="-1" class="s-drawer" :style="{ maxWidth: width }" role="dialog" aria-modal="true">
             <header class="s-drawer__header">
               <div>
                 <h3 class="s-drawer__title">{{ title }}</h3>
