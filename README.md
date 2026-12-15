@@ -150,6 +150,19 @@ npm run build
 
 # 全量严格 TypeScript 类型检查
 npm run typecheck
+
+# ESLint 代码规范检查
+npm run lint
+
+# Vitest 单元测试与 Vue SSR 渲染测试
+npm test
+
+# 真实 npm pack 消费端冒烟测试
+npm run smoke:pack
+
+# 启动 / 构建 VitePress 交互式文档站（http://localhost:5175）
+npm run docs:dev
+npm run docs:build
 ```
 
 ---

@@ -1,14 +1,12 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    title?: string
-    description?: string
-  }>(),
-  {
-    title: '林间静谧，暂无数据',
-    description: '尝试调整筛选条件，或点击下方按钮创建第一条记录。',
-  },
-)
+import { useShygonConfig } from '../composables/useConfig'
+
+defineProps<{
+  title?: string
+  description?: string
+}>()
+
+const { locale } = useShygonConfig()
 </script>
 
 <template>
@@ -22,8 +20,8 @@ withDefaults(
       <path d="M52 12.5C54.6 13.7 56.2 15.8 56.2 18.4C56.2 21 54.4 23 52 23.6C49.6 23 47.8 21 47.8 18.4C47.8 15.8 49.4 13.7 52 12.5Z" stroke="var(--sg-primary-500)" stroke-width="1.5" />
       <path d="M52 15V22" stroke="var(--sg-primary-500)" stroke-width="1.4" stroke-linecap="round" />
     </svg>
-    <strong class="s-empty__title">{{ title }}</strong>
-    <p class="s-empty__desc">{{ description }}</p>
+    <strong class="s-empty__title">{{ title ?? locale.common.emptyTitle }}</strong>
+    <p class="s-empty__desc">{{ description ?? locale.common.emptyDesc }}</p>
     <div v-if="$slots.default" class="s-empty__actions">
       <slot />
     </div>

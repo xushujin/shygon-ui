@@ -6,6 +6,8 @@ dist/
 */dist/
 dist-demo/
 */dist-demo/
+docs-site/.vitepress/dist/
+docs-site/.vitepress/cache/
 
 # OS & Editor files
 .DS_Store

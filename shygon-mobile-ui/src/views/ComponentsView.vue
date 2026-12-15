@@ -19,6 +19,7 @@ import {
   SmRate,
   SmSlider,
   SmPicker,
+  SmPickerGroup,
   SmCalendar,
   SmAreaChart,
   SmBarChart,
@@ -147,6 +148,8 @@ const sliderVal = ref(72)
 const sw1 = ref(true)
 const pickerOpen = ref(false)
 const pickerVal = ref('morning')
+const pickerGroupOpen = ref(false)
+const pickerGroupVal = ref(['2026年', '12月', '15日'])
 const pickerOpts = [
   { label: '晨露亚麻 (Light)', value: 'morning', description: '温和米沙底色，白天高清晰阅读' },
   { label: '暮林松烟 (Dark)', value: 'dusk', description: '深松木炭，柔和护眼低眩光' },
@@ -478,6 +481,13 @@ const carouselSlides = [
           </div>
           <SmDivider />
           <div class="between">
+            <span class="lbl">多列组合滚轮</span>
+            <SmButton size="sm" variant="secondary" @click="pickerGroupOpen = true">
+              {{ pickerGroupVal.join(' · ') }}
+            </SmButton>
+          </div>
+          <SmDivider />
+          <div class="between">
             <span class="lbl">区间日历 (SmCalendar)</span>
             <SmButton size="sm" variant="soft" icon="calendar" @click="calendarOpen = true">
               {{ dateRange[0].slice(5) }} ~ {{ dateRange[1].slice(5) }}
@@ -729,6 +739,17 @@ const carouselSlides = [
 
     <!-- Overlays teleported cleanly to #sm-overlay-host -->
     <SmPicker v-model:open="pickerOpen" v-model="pickerVal" title="选择主题模式" :options="pickerOpts" />
+
+    <SmPickerGroup
+      v-model:open="pickerGroupOpen"
+      v-model="pickerGroupVal"
+      title="多列组合选择 (SmPickerGroup)"
+      :columns="[
+        { label: '年份', options: ['2025年', '2026年', '2027年'] },
+        { label: '月份', options: ['10月', '11月', '12月'] },
+        { label: '日期', options: ['14日', '15日', '16日'] },
+      ]"
+    />
 
     <SmCalendar v-model:open="calendarOpen" v-model="dateRange" />
 

@@ -7,7 +7,7 @@ const MOBILE_COMPONENTS = new Set([
   'SmIcon', 'SmButton', 'SmCard', 'SmTag', 'SmBadge', 'SmDivider', 'SmGrid',
   'SmField', 'SmSearchBar', 'SmPasscodeInput', 'SmSignature', 'SmCascader',
   'SmSwitch', 'SmStepper', 'SmCheckbox', 'SmRadioGroup', 'SmRate', 'SmSlider',
-  'SmPicker', 'SmCalendar', 'SmAreaChart', 'SmBarChart', 'SmDonutChart',
+  'SmPicker', 'SmPickerGroup', 'SmCalendar', 'SmAreaChart', 'SmBarChart', 'SmDonutChart',
   'SmGaugeChart', 'SmRadarChart', 'SmHeatmapChart', 'SmFunnelChart',
   'SmSparkline', 'SmCarousel', 'SmPullRefresh', 'SmImagePreview', 'SmCountDown',
   'SmCell', 'SmCellGroup', 'SmProgressRing', 'SmLikeButton', 'SmSkeleton',

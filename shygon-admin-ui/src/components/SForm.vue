@@ -76,8 +76,9 @@ const clearValidate = () => {
 }
 
 const resetFields = () => {
+  const target = props.model
   Object.keys(initialSnapshot).forEach((k) => {
-    props.model[k] =
+    target[k] =
       typeof initialSnapshot[k] === 'object' && initialSnapshot[k] !== null
         ? JSON.parse(JSON.stringify(initialSnapshot[k]))
         : initialSnapshot[k]

@@ -25,6 +25,7 @@ import _SmRadioGroup from './components/SmRadioGroup.vue'
 import _SmRate from './components/SmRate.vue'
 import _SmSlider from './components/SmSlider.vue'
 import _SmPicker from './components/SmPicker.vue'
+import _SmPickerGroup from './components/SmPickerGroup.vue'
 import _SmCalendar from './components/SmCalendar.vue'
 
 // 数据展示与图表 (22)
@@ -91,6 +92,7 @@ export const SmRadioGroup = withInstall(_SmRadioGroup, 'SmRadioGroup')
 export const SmRate = withInstall(_SmRate, 'SmRate')
 export const SmSlider = withInstall(_SmSlider, 'SmSlider')
 export const SmPicker = withInstall(_SmPicker, 'SmPicker')
+export const SmPickerGroup = withInstall(_SmPickerGroup, 'SmPickerGroup')
 export const SmCalendar = withInstall(_SmCalendar, 'SmCalendar')
 
 export const SmAreaChart = withInstall(_SmAreaChart, 'SmAreaChart')
@@ -152,6 +154,7 @@ export type { GridTile } from './components/SmGrid.vue'
 export type { MobileCasNode } from './components/SmCascader.vue'
 export type { MobileRadioOpt } from './components/SmRadioGroup.vue'
 export type { PickerOption } from './components/SmPicker.vue'
+export type { PickerColumn } from './components/SmPickerGroup.vue'
 export type { MobileChartPoint } from './components/SmAreaChart.vue'
 export type { MobileBarDatum } from './components/SmBarChart.vue'
 export type { MobileDonutSlice } from './components/SmDonutChart.vue'
@@ -199,6 +202,7 @@ const componentsList = {
   SmRate,
   SmSlider,
   SmPicker,
+  SmPickerGroup,
   SmCalendar,
   SmAreaChart,
   SmBarChart,

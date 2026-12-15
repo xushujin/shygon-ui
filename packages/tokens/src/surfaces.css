@@ -114,3 +114,9 @@ body {
   background: var(--sg-primary-500);
   color: #FCFBF7;
 }
+
+/* RTL logical layout helper */
+[dir="rtl"] .s-icon,
+[dir="rtl"] .sm-icon {
+  transform: scaleX(-1);
+}

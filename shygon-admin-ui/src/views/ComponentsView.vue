@@ -21,11 +21,13 @@ import {
   SSlider,
   SRate,
   SDatePicker,
+  SDateRangePicker,
   STimePicker,
   SColorPicker,
   SUpload,
   SForm,
   SFormItem,
+  SVirtualList,
   confirmModal,
   SSegmented,
   STabs,
@@ -156,6 +158,12 @@ const numVal = ref(16)
 const sliderVal = ref(68)
 const rateVal = ref(4)
 const dateVal = ref('2026-12-14')
+const dateRangeVal = ref<[string, string]>(['2026-12-08', '2026-12-15'])
+const hugeRows = Array.from({ length: 10000 }, (_, i) => ({
+  id: i + 1,
+  name: `Shygon 虚拟节点 #${String(i + 1).padStart(5, '0')}`,
+  group: i % 3 === 0 ? '暖茶森绿' : i % 3 === 1 ? '暖杉琥珀' : '远山青雾',
+}))
 const timeVal = ref('09:30')
 const pickedColor = ref('#3C7351')
 const statUsers = ref(12840)
@@ -474,11 +482,12 @@ const timelineNodes = [
       </SCard>
 
       <SCard
-        v-if="show('form', 'date time color 日期 时间 颜色 评分 数字')"
-        title="SDatePicker, STimePicker & SColorPicker"
-        subtitle="自研温暖扁平 2.0 日历、双列时间选择与植物色板取色器"
+        v-if="show('form', 'date time color range 日期 区间 时间 颜色 评分 数字')"
+        title="SDatePicker, SDateRangePicker, STimePicker & SColorPicker"
+        subtitle="自研双月区间日历（内置近7/30/90天快捷项）、单日历、双列时间与取色器"
       >
         <div class="stack">
+          <SDateRangePicker v-model="dateRangeVal" label="双月日期区间 (SDateRangePicker)" />
           <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
             <SDatePicker v-model="dateVal" label="发布日期 (SDatePicker)" />
             <STimePicker v-model="timeVal" label="发布时间 (STimePicker)" />
@@ -631,6 +640,21 @@ const timelineNodes = [
         subtitle="CSS Grid 行高无缝过渡 + 箭头弹簧旋转"
       >
         <SCollapse :items="collapseItems" />
+      </SCard>
+
+      <SCard
+        v-if="show('display', 'virtual list 虚拟列表 10000 性能')"
+        title="SVirtualList · 10,000 行高性能虚拟滚动"
+        subtitle="仅渲染可见视口附近的少量 DOM，滚动万条数据依然 60fps 丝滑"
+      >
+        <SVirtualList :items="hugeRows" :item-height="40" :height="200" key-field="id">
+          <template #default="{ item }">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 13px">
+              <strong class="sg-num">{{ item.name }}</strong>
+              <SBadge tone="primary" size="sm">{{ item.group }}</SBadge>
+            </div>
+          </template>
+        </SVirtualList>
       </SCard>
 
       <SCard

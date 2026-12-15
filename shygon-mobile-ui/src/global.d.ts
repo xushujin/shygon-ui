@@ -21,6 +21,7 @@ declare module 'vue' {
     SmRate: typeof ShygonMobile.SmRate
     SmSlider: typeof ShygonMobile.SmSlider
     SmPicker: typeof ShygonMobile.SmPicker
+    SmPickerGroup: typeof ShygonMobile.SmPickerGroup
     SmCalendar: typeof ShygonMobile.SmCalendar
     SmAreaChart: typeof ShygonMobile.SmAreaChart
     SmBarChart: typeof ShygonMobile.SmBarChart

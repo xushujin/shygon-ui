@@ -23,12 +23,23 @@
     "build:admin": "npm run build:tokens && npm --workspace=@shygon/admin-ui run build",
     "build:mobile": "npm run build:tokens && npm --workspace=@shygon/mobile-ui run build",
     "typecheck": "npm run build:tokens && npm --workspace=@shygon/admin-ui run typecheck && npm --workspace=@shygon/mobile-ui run typecheck",
+    "lint": "eslint packages shygon-admin-ui/src shygon-mobile-ui/src tests scripts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "smoke:pack": "node scripts/smoke-pack.mjs",
+    "docs:dev": "vitepress dev docs-site --port 5175",
+    "docs:build": "vitepress build docs-site",
+    "docs:preview": "vitepress preview docs-site --port 4175"
   },
   "devDependencies": {
+    "@vue/server-renderer": "^3.5.47",
     "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "typescript-eslint": "^8.76.0",
+    "vitepress": "^1.6.4",
     "vitest": "^5.1.2"
   }
 }

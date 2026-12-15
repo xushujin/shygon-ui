@@ -32,6 +32,7 @@
       "require": "./dist/shygon-admin-ui.cjs"
     },
     "./style.css": "./dist/style.css",
+    "./es/*": "./dist/es/*",
     "./global": {
       "types": "./dist/types/global.d.ts"
     }
@@ -42,7 +43,7 @@
   ],
   "scripts": {
     "dev": "vite --port 5173",
-    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
+    "build:lib": "vite build --config vite.lib.config.ts && vite build --config vite.es.config.ts && vue-tsc -p tsconfig.lib.json && node -e \"import('node:fs').then(fs=>fs.copyFileSync('src/global.d.ts','dist/types/global.d.ts'))\"",
     "build:demo": "vue-tsc --noEmit && vite build --outDir dist-demo",
     "build": "npm run build:lib && npm run build:demo",
     "preview": "vite preview --outDir dist-demo --port 4173",

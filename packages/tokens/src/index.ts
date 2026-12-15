@@ -1,5 +1,5 @@
 export type ShygonTheme = 'light' | 'dark'
-export { zhCN, enUS, type ShygonLocale } from './locales'
+export { zhCN, enUS, type ShygonLocale } from './locales.js'
 
 export interface ColorSwatch {
   name: string

@@ -3,13 +3,15 @@ import { ref, computed } from 'vue'
 import SmSheet from './SmSheet.vue'
 import SmButton from './SmButton.vue'
 import SmIcon from './SmIcon.vue'
+import { useMobileConfig } from '../composables/useMobileConfig'
 
 const open = defineModel<boolean>('open', { default: false })
 const range = defineModel<[string, string]>({ default: () => ['2026-12-14', '2026-12-18'] })
+const { locale } = useMobileConfig()
 
 const viewYear = ref(2026)
 const viewMonth = ref(11) // Dec (0-indexed)
-const weeks = ['日', '一', '二', '三', '四', '五', '六']
+const weeks = computed(() => locale.value.date.weeks)
 
 const draftStart = ref(range.value[0])
 const draftEnd = ref(range.value[1])
@@ -67,7 +69,7 @@ const confirm = () => {
       <button type="button" class="sm-cal__nav" @click="shift(-1)">
         <SmIcon name="chevron-left" :size="16" />
       </button>
-      <strong class="sg-num">{{ viewYear }} 年 {{ viewMonth + 1 }} 月</strong>
+      <strong class="sg-num">{{ locale.date.yearMonth(viewYear, viewMonth + 1) }}</strong>
       <button type="button" class="sm-cal__nav" @click="shift(1)">
         <SmIcon name="chevron-right" :size="16" />
       </button>

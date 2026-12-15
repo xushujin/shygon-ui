@@ -9,12 +9,14 @@ const props = withDefaults(
     locale?: ShygonLocale | 'zh-CN' | 'en-US'
     size?: 'sm' | 'md' | 'lg'
     reducedMotion?: boolean
+    dir?: 'ltr' | 'rtl'
     zIndex?: number
   }>(),
   {
     locale: 'zh-CN',
     size: 'md',
     reducedMotion: false,
+    dir: 'ltr',
   },
 )
 
@@ -47,6 +49,16 @@ watch(
       document.documentElement.toggleAttribute('data-reduced-motion', val)
       if (val) document.documentElement.setAttribute('data-reduced-motion', 'true')
       else document.documentElement.removeAttribute('data-reduced-motion')
+    }
+  },
+  { immediate: true },
+)
+
+watch(
+  () => props.dir,
+  (val) => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('dir', val)
     }
   },
   { immediate: true },

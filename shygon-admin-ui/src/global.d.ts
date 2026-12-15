@@ -21,6 +21,7 @@ declare module 'vue' {
     SSlider: typeof ShygonAdmin.SSlider
     SRate: typeof ShygonAdmin.SRate
     SDatePicker: typeof ShygonAdmin.SDatePicker
+    SDateRangePicker: typeof ShygonAdmin.SDateRangePicker
     STimePicker: typeof ShygonAdmin.STimePicker
     SColorPicker: typeof ShygonAdmin.SColorPicker
     SUpload: typeof ShygonAdmin.SUpload
@@ -33,6 +34,7 @@ declare module 'vue' {
     SCollapse: typeof ShygonAdmin.SCollapse
     STree: typeof ShygonAdmin.STree
     STable: typeof ShygonAdmin.STable
+    SVirtualList: typeof ShygonAdmin.SVirtualList
     SImagePreview: typeof ShygonAdmin.SImagePreview
     SDescriptions: typeof ShygonAdmin.SDescriptions
     SStatistic: typeof ShygonAdmin.SStatistic

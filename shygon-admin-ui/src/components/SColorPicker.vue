@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFloating } from '../utils/floating'
 
 const model = defineModel<string>({ default: '#3C7351' })
 
@@ -8,6 +9,9 @@ defineProps<{ label?: string }>()
 
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const { floatingStyle } = useFloating(triggerRef, panelRef, open, { placement: 'bottom-start' })
 
 const presets = [
   { name: '暖茶森绿', hex: '#3C7351' },
@@ -23,7 +27,8 @@ const presets = [
 ]
 
 const onDoc = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (open.value && rootRef.value && !rootRef.value.contains(t) && !panelRef.value?.contains(t)) {
     open.value = false
   }
 }
@@ -34,33 +39,35 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
 <template>
   <div ref="rootRef" class="s-cp">
     <label v-if="label" class="s-cp__label">{{ label }}</label>
-    <button type="button" class="s-cp__trigger sg-focusable" @click="open = !open">
+    <button ref="triggerRef" type="button" class="s-cp__trigger sg-focusable" @click="open = !open">
       <span class="s-cp__swatch" :style="{ background: model }" />
       <code class="s-cp__hex">{{ model.toUpperCase() }}</code>
       <SIcon name="chevron-down" :size="14" class="s-cp__chev" />
     </button>
 
-    <Transition name="sg-modal">
-      <div v-if="open" class="s-cp__panel">
-        <div class="s-cp__title">Shygon 推荐植物与矿物色</div>
-        <div class="s-cp__grid">
-          <button
-            v-for="p in presets"
-            :key="p.hex"
-            type="button"
-            class="s-cp__dot"
-            :class="{ 'is-active': model.toLowerCase() === p.hex.toLowerCase() }"
-            :style="{ background: p.hex }"
-            :title="`${p.name} ${p.hex}`"
-            @click="model = p.hex"
-          />
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div v-if="open" ref="panelRef" class="s-cp__panel" :style="floatingStyle">
+          <div class="s-cp__title">Shygon 推荐植物与矿物色</div>
+          <div class="s-cp__grid">
+            <button
+              v-for="p in presets"
+              :key="p.hex"
+              type="button"
+              class="s-cp__dot"
+              :class="{ 'is-active': model.toLowerCase() === p.hex.toLowerCase() }"
+              :style="{ background: p.hex }"
+              :title="`${p.name} ${p.hex}`"
+              @click="model = p.hex"
+            />
+          </div>
+          <div class="s-cp__custom">
+            <input v-model="model" type="color" class="s-cp__native" aria-label="自定义取色" />
+            <input v-model="model" type="text" class="s-cp__input sg-num" maxlength="7" />
+          </div>
         </div>
-        <div class="s-cp__custom">
-          <input v-model="model" type="color" class="s-cp__native" aria-label="自定义取色" />
-          <input v-model="model" type="text" class="s-cp__input sg-num" maxlength="7" />
-        </div>
-      </div>
-    </Transition>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 

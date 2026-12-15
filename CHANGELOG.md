@@ -2,6 +2,21 @@
 
 All notable changes to **Shygon UI** are documented in this file.
 
+## [2.0.0] - 2026-12-15
+
+### Added
+- **组件级按需 Subpath 构建（`dist/es/`）**：双端新增 `vite.es.config.ts`（`preserveModules` + `cssCodeSplit: true`），输出单组件 `.mjs` 与独立 `.css` 样式，同步导出 `./es/*`。
+- **生产极端场景组件**：
+  - `SVirtualList`（`@shygon/admin-ui`）：10,000+ 行高性能窗口虚拟滚动列表。
+  - `SDateRangePicker`（`@shygon/admin-ui`）：双月区间日期选择器（内置近 7/30/90 天快捷项与中英 i18n）。
+  - `SmPickerGroup`（`@shygon/mobile-ui`）：移动端多列组合选择器。
+- **全组件浮层防裁切、i18n 与 RTL 收口**：`SCascader`、`STimePicker`、`SColorPicker` 升级至 `Teleport` + `useFloating`；`SEmpty`、`SmEmpty`、`SmCalendar` 接入双语语言包；`SConfigProvider` 支持 `dir="ltr" | "rtl"`。
+- **ESLint 10 + 真实 `.tgz` 消费端冒烟测试 + Vue SSR 测试**：
+  - 新增 `eslint.config.mjs`（0 error / 0 warning）；
+  - 新增 `tests/ssr-and-v2.spec.ts`（`vue/server-renderer` 双端 SSR 认证 + 新组件单测，累计 19/19 全通过）；
+  - 新增 `scripts/smoke-pack.mjs`（真实 `npm pack` 打包三包并验证导出与 `.d.ts` 无别名泄漏，同步修复 `global.d.ts` 复制与 `@shygon/tokens` 严格 ESM `.js` 后缀）。
+- **VitePress 交互式文档站（`docs-site/`）**：内嵌真实可交互 Web 与移动端组件演练及暗/浅主题联动，并接入 `.github/workflows/ci.yml` 六阶段全量门禁。
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

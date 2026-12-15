@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFloating } from '../utils/floating'
+import { useShygonConfig } from '../composables/useConfig'
 
 const model = defineModel<string>({ default: '09:30' })
+const { locale } = useShygonConfig()
 
 withDefaults(
   defineProps<{
@@ -16,6 +19,9 @@ withDefaults(
 
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const { floatingStyle } = useFloating(triggerRef, panelRef, open, { placement: 'bottom-start' })
 const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
 const minutes = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'))
 
@@ -37,7 +43,8 @@ const pickNow = () => {
 }
 
 const onDoc = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (open.value && rootRef.value && !rootRef.value.contains(t) && !panelRef.value?.contains(t)) {
     open.value = false
   }
 }
@@ -49,6 +56,7 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
   <div ref="rootRef" class="s-tp">
     <label v-if="label" class="s-tp__label">{{ label }}</label>
     <button
+      ref="triggerRef"
       type="button"
       class="s-tp__trigger sg-focusable"
       :class="{ 'is-open': open }"
@@ -59,46 +67,48 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
       <span v-else class="s-tp__ph">{{ placeholder }}</span>
     </button>
 
-    <Transition name="sg-modal">
-      <div v-if="open" class="s-tp__panel">
-        <div class="s-tp__cols">
-          <div class="s-tp__col">
-            <div class="s-tp__col-h">时</div>
-            <div class="s-tp__scroll">
-              <button
-                v-for="h in hours"
-                :key="h"
-                type="button"
-                class="s-tp__cell sg-num"
-                :class="{ 'is-active': currH() === h }"
-                @click="pickHour(h)"
-              >
-                {{ h }}
-              </button>
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div v-if="open" ref="panelRef" class="s-tp__panel" :style="floatingStyle">
+          <div class="s-tp__cols">
+            <div class="s-tp__col">
+              <div class="s-tp__col-h">时</div>
+              <div class="s-tp__scroll">
+                <button
+                  v-for="h in hours"
+                  :key="h"
+                  type="button"
+                  class="s-tp__cell sg-num"
+                  :class="{ 'is-active': currH() === h }"
+                  @click="pickHour(h)"
+                >
+                  {{ h }}
+                </button>
+              </div>
+            </div>
+            <div class="s-tp__col">
+              <div class="s-tp__col-h">分</div>
+              <div class="s-tp__scroll">
+                <button
+                  v-for="m in minutes"
+                  :key="m"
+                  type="button"
+                  class="s-tp__cell sg-num"
+                  :class="{ 'is-active': currM() === m }"
+                  @click="pickMin(m)"
+                >
+                  {{ m }}
+                </button>
+              </div>
             </div>
           </div>
-          <div class="s-tp__col">
-            <div class="s-tp__col-h">分</div>
-            <div class="s-tp__scroll">
-              <button
-                v-for="m in minutes"
-                :key="m"
-                type="button"
-                class="s-tp__cell sg-num"
-                :class="{ 'is-active': currM() === m }"
-                @click="pickMin(m)"
-              >
-                {{ m }}
-              </button>
-            </div>
-          </div>
+          <footer class="s-tp__foot">
+            <button type="button" class="s-tp__act" @click="pickNow">{{ locale.common.now }}</button>
+            <button type="button" class="s-tp__ok" @click="open = false">{{ locale.common.ok }}</button>
+          </footer>
         </div>
-        <footer class="s-tp__foot">
-          <button type="button" class="s-tp__act" @click="pickNow">此刻</button>
-          <button type="button" class="s-tp__ok" @click="open = false">确定</button>
-        </footer>
-      </div>
-    </Transition>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 

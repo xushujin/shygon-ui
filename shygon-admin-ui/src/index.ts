@@ -25,13 +25,14 @@ import _SInputNumber from './components/SInputNumber.vue'
 import _SSlider from './components/SSlider.vue'
 import _SRate from './components/SRate.vue'
 import _SDatePicker from './components/SDatePicker.vue'
+import _SDateRangePicker from './components/SDateRangePicker.vue'
 import _STimePicker from './components/STimePicker.vue'
 import _SColorPicker from './components/SColorPicker.vue'
 import _SUpload from './components/SUpload.vue'
 import _SForm from './components/SForm.vue'
 import _SFormItem from './components/SFormItem.vue'
 
-// 数据展示与可视化 (22)
+// 数据展示与可视化 (23)
 import _SBadge from './components/SBadge.vue'
 import _STag from './components/STag.vue'
 import _SAvatar from './components/SAvatar.vue'
@@ -39,6 +40,7 @@ import _SProgress from './components/SProgress.vue'
 import _SCollapse from './components/SCollapse.vue'
 import _STree from './components/STree.vue'
 import _STable from './components/STable.vue'
+import _SVirtualList from './components/SVirtualList.vue'
 import _SImagePreview from './components/SImagePreview.vue'
 import _SDescriptions from './components/SDescriptions.vue'
 import _SStatistic from './components/SStatistic.vue'
@@ -103,6 +105,7 @@ export const SInputNumber = withInstall(_SInputNumber, 'SInputNumber')
 export const SSlider = withInstall(_SSlider, 'SSlider')
 export const SRate = withInstall(_SRate, 'SRate')
 export const SDatePicker = withInstall(_SDatePicker, 'SDatePicker')
+export const SDateRangePicker = withInstall(_SDateRangePicker, 'SDateRangePicker')
 export const STimePicker = withInstall(_STimePicker, 'STimePicker')
 export const SColorPicker = withInstall(_SColorPicker, 'SColorPicker')
 export const SUpload = withInstall(_SUpload, 'SUpload')
@@ -116,6 +119,7 @@ export const SProgress = withInstall(_SProgress, 'SProgress')
 export const SCollapse = withInstall(_SCollapse, 'SCollapse')
 export const STree = withInstall(_STree, 'STree')
 export const STable = withInstall(_STable, 'STable')
+export const SVirtualList = withInstall(_SVirtualList, 'SVirtualList')
 export const SImagePreview = withInstall(_SImagePreview, 'SImagePreview')
 export const SDescriptions = withInstall(_SDescriptions, 'SDescriptions')
 export const SStatistic = withInstall(_SStatistic, 'SStatistic')
@@ -227,6 +231,7 @@ const componentsList = {
   SSlider,
   SRate,
   SDatePicker,
+  SDateRangePicker,
   STimePicker,
   SColorPicker,
   SUpload,
@@ -239,6 +244,7 @@ const componentsList = {
   SCollapse,
   STree,
   STable,
+  SVirtualList,
   SImagePreview,
   SDescriptions,
   SStatistic,

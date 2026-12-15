@@ -1,14 +1,12 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    title?: string
-    description?: string
-  }>(),
-  {
-    title: '这里静悄悄的',
-    description: '稍后再回来看看，或点击下方新增一条记录。',
-  },
-)
+import { useMobileConfig } from '../composables/useMobileConfig'
+
+defineProps<{
+  title?: string
+  description?: string
+}>()
+
+const { locale } = useMobileConfig()
 </script>
 
 <template>
@@ -20,8 +18,8 @@ withDefaults(
       <circle cx="51" cy="18" r="9.5" fill="var(--sg-primary-soft)" />
       <path d="M51 13C53.4 14 54.8 16 54.8 18.3C54.8 20.6 53.2 22.4 51 23C48.8 22.4 47.2 20.6 47.2 18.3C47.2 16 48.6 14 51 13Z" stroke="var(--sg-primary-500)" stroke-width="1.5" />
     </svg>
-    <strong>{{ title }}</strong>
-    <p>{{ description }}</p>
+    <strong>{{ title ?? locale.common.emptyTitle }}</strong>
+    <p>{{ description ?? locale.common.emptyDesc }}</p>
     <div v-if="$slots.default" style="margin-top: 12px">
       <slot />
     </div>

@@ -22,11 +22,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint all workspaces (ESLint)
+        run: npm run lint
+
       - name: Type check all workspaces
         run: npm run typecheck
 
-      - name: Run unit tests (Vitest)
+      - name: Run unit & SSR tests (Vitest)
         run: npm test
 
-      - name: Build tokens, library bundles & demos
+      - name: Build tokens, library bundles (ESM/CJS/Subpath) & demos
         run: npm run build
+
+      - name: Consumer package smoke test (npm pack)
+        run: npm run smoke:pack
+
+      - name: Build VitePress documentation site
+        run: npm run docs:build

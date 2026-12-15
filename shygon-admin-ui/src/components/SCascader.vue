@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
+import { useFloating } from '../utils/floating'
 
 export interface CascaderNode {
   label: string
@@ -24,6 +25,9 @@ const props = withDefaults(
 const open = ref(false)
 const activePath = ref<string[]>([...model.value])
 const rootRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const { floatingStyle } = useFloating(triggerRef, panelRef, open, { placement: 'bottom-start' })
 
 const columns = computed(() => {
   const cols: CascaderNode[][] = [props.options]
@@ -69,7 +73,8 @@ const openPanel = () => {
 }
 
 const onDoc = (e: MouseEvent) => {
-  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+  const t = e.target as Node
+  if (open.value && rootRef.value && !rootRef.value.contains(t) && !panelRef.value?.contains(t)) {
     open.value = false
   }
 }
@@ -82,6 +87,7 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
   <div ref="rootRef" class="s-cas">
     <label v-if="label" class="s-cas__label">{{ label }}</label>
     <button
+      ref="triggerRef"
       type="button"
       class="s-cas__trigger sg-focusable"
       :class="{ 'is-open': open }"
@@ -102,29 +108,31 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
       </div>
     </button>
 
-    <Transition name="sg-modal">
-      <div v-if="open" class="s-cas__panel">
-        <div v-for="(col, colIdx) in columns" :key="colIdx" class="s-cas__col">
-          <button
-            v-for="node in col"
-            :key="node.value"
-            type="button"
-            class="s-cas__opt"
-            :class="{ 'is-active': activePath[colIdx] === node.value }"
-            @click="selectNode(colIdx, node)"
-          >
-            <span>{{ node.label }}</span>
-            <SIcon v-if="node.children?.length" name="chevron-right" :size="13" />
-            <SIcon
-              v-else-if="model[colIdx] === node.value"
-              name="check"
-              :size="14"
-              class="s-cas__check"
-            />
-          </button>
+    <Teleport to="body">
+      <Transition name="sg-modal">
+        <div v-if="open" ref="panelRef" class="s-cas__panel" :style="floatingStyle">
+          <div v-for="(col, colIdx) in columns" :key="colIdx" class="s-cas__col">
+            <button
+              v-for="node in col"
+              :key="node.value"
+              type="button"
+              class="s-cas__opt"
+              :class="{ 'is-active': activePath[colIdx] === node.value }"
+              @click="selectNode(colIdx, node)"
+            >
+              <span>{{ node.label }}</span>
+              <SIcon v-if="node.children?.length" name="chevron-right" :size="13" />
+              <SIcon
+                v-else-if="model[colIdx] === node.value"
+                name="check"
+                :size="14"
+                class="s-cas__check"
+              />
+            </button>
+          </div>
         </div>
-      </div>
-    </Transition>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
