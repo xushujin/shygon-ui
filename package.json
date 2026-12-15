@@ -4,6 +4,10 @@
   "private": true,
   "description": "Shygon UI — 暖茶森绿 × 清润亚麻 | 扁平化 2.0 跨端设计系统与 Vue 3 组件库 Monorepo",
   "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
   "workspaces": [
     "packages/*",
     "shygon-admin-ui",

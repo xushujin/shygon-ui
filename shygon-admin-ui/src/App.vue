@@ -7,6 +7,7 @@ import ComponentsView from '@/views/ComponentsView.vue'
 import DataTableView from '@/views/DataTableView.vue'
 import FormStudioView from '@/views/FormStudioView.vue'
 import TokensView from '@/views/TokensView.vue'
+import LoginView, { type AuthUser } from '@/views/LoginView.vue'
 import {
   SToastContainer,
   SNotificationContainer,
@@ -14,6 +15,8 @@ import {
   SBackTop,
   SThemeCustomizer,
   STour,
+  SModal,
+  SButton,
 } from '@/components'
 import type { CommandAction } from '@/components/SCommandPalette.vue'
 import type { WorkspaceTab } from '@/components/SPageTabs.vue'
@@ -120,6 +123,68 @@ watch(activeView, (next, prev) => {
 const cmdOpen = ref(false)
 const tuneOpen = ref(false)
 const tourOpen = ref(false)
+const logoutConfirmOpen = ref(false)
+
+const AUTH_KEY = 'shygon-admin-auth'
+const loadAuth = () => {
+  try {
+    const persisted = window.localStorage.getItem(AUTH_KEY)
+    if (persisted) {
+      const parsed = JSON.parse(persisted) as { exp: number }
+      if (parsed.exp > Date.now()) return true
+      window.localStorage.removeItem(AUTH_KEY)
+    }
+    return window.sessionStorage.getItem(AUTH_KEY) !== 'logged-out'
+  } catch {
+    return true
+  }
+}
+const isLoggedIn = ref(loadAuth())
+const currentUser = ref<AuthUser>({
+  name: '林栖',
+  role: '设计系统负责人',
+  email: 'linqi@shygon.design',
+  tone: 'tea',
+})
+
+const handleLoginSuccess = (user: AuthUser) => {
+  currentUser.value = user
+  isLoggedIn.value = true
+  try {
+    window.sessionStorage.setItem(AUTH_KEY, 'logged-in')
+    if (user.remember) {
+      window.localStorage.setItem(
+        AUTH_KEY,
+        JSON.stringify({ exp: Date.now() + 7 * 24 * 60 * 60 * 1000 }),
+      )
+    } else {
+      window.localStorage.removeItem(AUTH_KEY)
+    }
+  } catch {
+    // ignore
+  }
+  push({
+    title: user.provider ? `已通过${user.provider}授权登录` : `欢迎回来，${user.name}`,
+    description: `${user.role}${user.remember ? ' · 已开启 7 天免登录' : ' · 仅本次会话有效'}`,
+    tone: 'success',
+  })
+}
+
+const confirmLogout = () => {
+  logoutConfirmOpen.value = false
+  isLoggedIn.value = false
+  try {
+    window.sessionStorage.setItem(AUTH_KEY, 'logged-out')
+    window.localStorage.removeItem(AUTH_KEY)
+  } catch {
+    // ignore
+  }
+  push({
+    title: '已安全退出登录',
+    description: '您的主题偏好与菜单次序仍为您妥善保留。',
+    tone: 'info',
+  })
+}
 
 const { theme, toggleTheme } = useTheme()
 const { push } = useToast()
@@ -283,61 +348,93 @@ const commandActions = computed<CommandAction[]>(() => [
       })
     },
   },
+  {
+    id: 'logout',
+    label: '退出登录',
+    hint: '安全登出当前账号并返回登录页',
+    group: '账号安全',
+    icon: 'log-out',
+    run: () => (logoutConfirmOpen.value = true),
+  },
 ])
 </script>
 
 <template>
-  <AdminShell
-    :menu-groups="menuGroups"
-    :active-view="activeView"
-    :tabs="openedTabs"
-    @update:active-view="openView"
-    @open-command="cmdOpen = true"
-    @open-customizer="tuneOpen = true"
-    @start-tour="tourOpen = true"
-    @close-tab="closeTab"
-    @refresh-tab="refreshTab"
-    @close-others="closeOthers"
-    @close-right="closeRight"
-    @close-all="closeAll"
-    @reorder-tab="reorderTab"
-    @reorder-group="reorderGroup"
-    @reorder-child="reorderChild"
-  >
-    <Transition :name="pageTransition" mode="out-in">
-      <KeepAlive>
-        <DashboardView
-          v-if="activeView === 'dashboard'"
-          :key="`dashboard-${refreshSeed.dashboard ?? 0}`"
-          @navigate="openView"
-        />
-        <ChartsView
-          v-else-if="activeView === 'charts'"
-          :key="`charts-${refreshSeed.charts ?? 0}`"
-        />
-        <ComponentsView
-          v-else-if="activeView === 'components'"
-          :key="`components-${refreshSeed.components ?? 0}`"
-          @open-customizer="tuneOpen = true"
-          @start-tour="tourOpen = true"
-        />
-        <DataTableView
-          v-else-if="activeView === 'table'"
-          :key="`table-${refreshSeed.table ?? 0}`"
-        />
-        <FormStudioView
-          v-else-if="activeView === 'form'"
-          :key="`form-${refreshSeed.form ?? 0}`"
-        />
-        <TokensView v-else :key="`tokens-${refreshSeed.tokens ?? 0}`" />
-      </KeepAlive>
-    </Transition>
-  </AdminShell>
+  <Transition name="sg-page" mode="out-in">
+    <LoginView v-if="!isLoggedIn" key="login" @success="handleLoginSuccess" />
 
-  <SCommandPalette v-model="cmdOpen" :actions="commandActions" />
-  <SThemeCustomizer v-model="tuneOpen" />
-  <STour v-model="tourOpen" :steps="tourSteps" />
-  <SBackTop />
+    <div v-else key="workbench">
+      <AdminShell
+        :menu-groups="menuGroups"
+        :active-view="activeView"
+        :tabs="openedTabs"
+        :user="currentUser"
+        @update:active-view="openView"
+        @open-command="cmdOpen = true"
+        @open-customizer="tuneOpen = true"
+        @start-tour="tourOpen = true"
+        @logout="logoutConfirmOpen = true"
+        @close-tab="closeTab"
+        @refresh-tab="refreshTab"
+        @close-others="closeOthers"
+        @close-right="closeRight"
+        @close-all="closeAll"
+        @reorder-tab="reorderTab"
+        @reorder-group="reorderGroup"
+        @reorder-child="reorderChild"
+      >
+        <Transition :name="pageTransition" mode="out-in">
+          <KeepAlive>
+            <DashboardView
+              v-if="activeView === 'dashboard'"
+              :key="`dashboard-${refreshSeed.dashboard ?? 0}`"
+              @navigate="openView"
+            />
+            <ChartsView
+              v-else-if="activeView === 'charts'"
+              :key="`charts-${refreshSeed.charts ?? 0}`"
+            />
+            <ComponentsView
+              v-else-if="activeView === 'components'"
+              :key="`components-${refreshSeed.components ?? 0}`"
+              @open-customizer="tuneOpen = true"
+              @start-tour="tourOpen = true"
+            />
+            <DataTableView
+              v-else-if="activeView === 'table'"
+              :key="`table-${refreshSeed.table ?? 0}`"
+            />
+            <FormStudioView
+              v-else-if="activeView === 'form'"
+              :key="`form-${refreshSeed.form ?? 0}`"
+            />
+            <TokensView v-else :key="`tokens-${refreshSeed.tokens ?? 0}`" />
+          </KeepAlive>
+        </Transition>
+      </AdminShell>
+
+      <SCommandPalette v-model="cmdOpen" :actions="commandActions" />
+      <SThemeCustomizer v-model="tuneOpen" />
+      <STour v-model="tourOpen" :steps="tourSteps" />
+      <SBackTop />
+
+      <SModal
+        v-model="logoutConfirmOpen"
+        title="确认退出当前账号？"
+        :subtitle="`当前登录：${currentUser.name} (${currentUser.email})`"
+        width="420px"
+      >
+        <p style="margin: 0; line-height: 1.7">
+          退出后将安全返回 Shygon 登录页。您已调整的侧栏宽度、菜单顺序与主题偏好均会本地保留。
+        </p>
+        <template #footer>
+          <SButton variant="ghost" @click="logoutConfirmOpen = false">取消</SButton>
+          <SButton variant="danger" icon="log-out" @click="confirmLogout">确认退出</SButton>
+        </template>
+      </SModal>
+    </div>
+  </Transition>
+
   <SToastContainer />
   <SNotificationContainer />
 </template>

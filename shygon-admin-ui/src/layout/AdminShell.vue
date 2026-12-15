@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
-import { SIcon, SAvatar, SBadge, SPageTabs } from '@/components'
-import type { IconName } from '@/components/SIcon.vue'
-import type { WorkspaceTab } from '@/components/SPageTabs.vue'
-import { useTheme } from '@/composables/useTheme'
+import SIcon, { type IconName } from '../components/SIcon.vue'
+import SAvatar from '../components/SAvatar.vue'
+import SBadge from '../components/SBadge.vue'
+import SPageTabs, { type WorkspaceTab } from '../components/SPageTabs.vue'
+import { useTheme } from '../composables/useTheme'
 
 export interface NavLeaf {
   id: string
@@ -25,6 +26,7 @@ const props = defineProps<{
   menuGroups: NavMenuGroup[]
   activeView: string
   tabs: WorkspaceTab[]
+  user?: { name: string; role: string; tone?: 'tea' | 'amber' }
 }>()
 
 const emit = defineEmits<{
@@ -32,6 +34,7 @@ const emit = defineEmits<{
   openCommand: []
   openCustomizer: []
   startTour: []
+  logout: []
   closeTab: [id: string]
   refreshTab: [id: string]
   closeOthers: [id: string]
@@ -577,11 +580,21 @@ const activeCrumb = computed(() => {
 
       <div class="sidebar__footer">
         <div class="profile-chip">
-          <SAvatar name="林栖" tone="tea" size="sm" online />
+          <SAvatar :name="user?.name ?? '林栖'" :tone="user?.tone ?? 'tea'" size="sm" online />
           <div v-if="!collapsed" class="profile-chip__info">
-            <strong>林栖</strong>
-            <small>设计系统负责人</small>
+            <strong>{{ user?.name ?? '林栖' }}</strong>
+            <small>{{ user?.role ?? '设计系统负责人' }}</small>
           </div>
+          <button
+            v-if="!collapsed"
+            type="button"
+            class="logout-mini"
+            title="退出登录"
+            aria-label="退出登录"
+            @click="emit('logout')"
+          >
+            <SIcon name="log-out" :size="15" />
+          </button>
         </div>
       </div>
 
@@ -674,6 +687,16 @@ const activeCrumb = computed(() => {
           >
             <SIcon :name="theme === 'light' ? 'moon' : 'sun'" :size="16" />
             <span class="theme-pill__text">{{ theme === 'light' ? '晨露亚麻' : '暮林松烟' }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn logout-top"
+            title="退出登录"
+            aria-label="退出登录"
+            @click="emit('logout')"
+          >
+            <SIcon name="log-out" :size="15" />
           </button>
         </div>
       </header>
@@ -1115,9 +1138,32 @@ const activeCrumb = computed(() => {
   box-shadow: inset 0 1px 0 var(--sg-rim-light), var(--sg-shadow-xs);
 }
 .shell.is-collapsed .profile-chip { justify-content: center; padding: 7px; }
-.profile-chip__info { display: flex; flex-direction: column; min-width: 0; }
+.profile-chip__info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .profile-chip__info strong { font-size: 13px; line-height: 1.25; }
 .profile-chip__info small { font-size: 11px; color: var(--sg-text-tertiary); }
+
+.logout-mini {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sg-text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms, color 150ms;
+}
+.logout-mini:hover {
+  background: var(--sg-clay-soft);
+  color: var(--sg-clay-600);
+}
+.logout-top:hover {
+  color: var(--sg-clay-600);
+  border-color: var(--sg-clay-border);
+}
 
 /* Main Area */
 .shell__main { display: flex; flex-direction: column; min-width: 0; }

@@ -4,8 +4,8 @@ import SDrawer from './SDrawer.vue'
 import SSwitch from './SSwitch.vue'
 import SSegmented from './SSegmented.vue'
 import SButton from './SButton.vue'
-import { useTheme } from '@/composables/useTheme'
-import { useToast } from '@/composables/useToast'
+import { useTheme } from '../composables/useTheme'
+import { useToast } from '../composables/useToast'
 
 const open = defineModel<boolean>({ default: false })
 const { theme, setTheme } = useTheme()

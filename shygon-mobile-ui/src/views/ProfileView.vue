@@ -1,11 +1,29 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { SmCard, SmCellGroup, SmCell, SmSwitch, SmTag, SmIcon } from '@/components'
+import {
+  SmCard,
+  SmCellGroup,
+  SmCell,
+  SmSwitch,
+  SmTag,
+  SmIcon,
+  SmButton,
+  SmDialog,
+} from '@/components'
 import { useTheme } from '@/composables/useTheme'
 import { useMobileToast } from '@/composables/useMobileToast'
 
+defineProps<{
+  user?: { name: string; bio: string }
+}>()
+
+const emit = defineEmits<{
+  logout: []
+}>()
+
 const { theme, setTheme } = useTheme()
 const { show } = useMobileToast()
+const logoutDialogOpen = ref(false)
 
 const isDark = computed({
   get: () => theme.value === 'dark',
@@ -24,13 +42,13 @@ const quietMode = ref(false)
     <!-- Identity Card -->
     <SmCard variant="amber" padding="md" class="sg-stagger-in" style="--sg-index: 0">
       <div class="id-top">
-        <div class="id-avatar">林</div>
+        <div class="id-avatar">{{ (user?.name ?? '林栖').slice(0, 1) }}</div>
         <div class="id-meta">
           <div class="id-name-row">
-            <h2>林栖</h2>
+            <h2>{{ user?.name ?? '林栖' }}</h2>
             <SmTag tone="primary">Shygon Pro</SmTag>
           </div>
-          <p class="id-bio">Warm Tea Forest × Linen Sand</p>
+          <p class="id-bio">{{ user?.bio ?? 'Warm Tea Forest × Sage Linen' }}</p>
         </div>
       </div>
 
@@ -104,10 +122,24 @@ const quietMode = ref(false)
       />
     </SmCellGroup>
 
-    <div class="prof-foot sg-stagger-in" style="--sg-index: 3">
+    <div class="sg-stagger-in" style="--sg-index: 3">
+      <SmButton variant="danger" block icon="log-out" @click="logoutDialogOpen = true">
+        退出当前账号
+      </SmButton>
+    </div>
+
+    <div class="prof-foot sg-stagger-in" style="--sg-index: 4">
       <SmIcon name="leaf-seal" :size="16" />
       <span>Shygon Mobile UI · v1.0.0</span>
     </div>
+
+    <SmDialog
+      v-model="logoutDialogOpen"
+      title="确认退出登录？"
+      message="退出后将返回移动端登录页，您的主题偏好设置将为您保留。"
+      confirm-text="确认退出"
+      @confirm="emit('logout')"
+    />
   </div>
 </template>
 

@@ -1,0 +1,23 @@
+# Shygon UI
+
+> Warm Tea Forest × Sage Linen · Flat 2.0 cross-platform Vue 3 + TypeScript design system & component library (118 zero-dependency components: 62 Web Admin + SAdminShell, 56 Mobile H5).
+
+## For AI Coding Assistants
+
+Read the complete, self-contained AI integration specification first:
+- [AI Integration Guide (Single-File Context)](./docs/AI_GUIDE.md): Exact package exports, verified component whitelist, prop/v-model contracts, CSS token rules, and copy-paste golden templates for Web & Mobile.
+
+## Packages
+
+- `@shygon/tokens` (`packages/tokens`): Framework-agnostic CSS custom properties (Light "晨露亚麻" + Warm Dark "暮林松烟"), Flat 2.0 ceramic surface gradients, organic motion curves, and theme helpers.
+- `@shygon/admin-ui` (`shygon-admin-ui`): 62 Web Admin Vue 3 components + `SAdminShell` layout + 8 zero-dependency SVG charts + `useTheme` / `useToast` / `useNotification`.
+- `@shygon/mobile-ui` (`shygon-mobile-ui`): 56 Mobile H5 Vue 3 components + 8 touch SVG charts + gliding `SmTabBar` + `useTheme` / `useMobileToast`.
+
+## Documentation
+
+- [Quick Start](./docs/GETTING_STARTED.md): Installation, full/tree-shaking/per-component registration, Volar types, theming.
+- [Web Admin Component API](./docs/ADMIN_COMPONENTS.md): Props, slots, events, and composables for `@shygon/admin-ui`.
+- [Mobile Component API](./docs/MOBILE_COMPONENTS.md): Props, slots, events, and composables for `@shygon/mobile-ui`.
+- [Theming & Design Tokens](./docs/THEMING_AND_TOKENS.md): Complete light/dark CSS variables, Flat 2.0 surface recipes, motion curves.
+- [Architecture & Release](./docs/ARCHITECTURE.md): Monorepo structure, ESM/CJS/CSS/.d.ts build contracts, release checklist.
+- [Design System Manifesto](./DESIGN_SYSTEM.md): Visual principles and full 118-component inventory.

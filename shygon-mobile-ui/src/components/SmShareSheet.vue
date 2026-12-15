@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
-import { resolveOverlayTarget } from '@/utils/install'
+import { resolveOverlayTarget } from '../utils/install'
 
 const open = defineModel<boolean>({ default: false })
 const props = defineProps<{ teleport?: string | HTMLElement }>()

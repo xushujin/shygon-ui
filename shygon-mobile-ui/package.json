@@ -3,6 +3,21 @@
   "version": "1.0.0",
   "description": "Shygon Mobile UI — 暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 移动端 H5 组件库（56+ 组件）",
   "license": "MIT",
+  "keywords": [
+    "shygon-ui",
+    "vue3",
+    "typescript",
+    "mobile-ui",
+    "h5",
+    "component-library",
+    "flat-2.0"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"

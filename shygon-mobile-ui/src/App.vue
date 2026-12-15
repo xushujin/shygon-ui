@@ -6,9 +6,30 @@ import HomeView from '@/views/HomeView.vue'
 import ExploreView from '@/views/ExploreView.vue'
 import ComponentsView from '@/views/ComponentsView.vue'
 import ProfileView from '@/views/ProfileView.vue'
+import LoginView from '@/views/LoginView.vue'
 import { useTheme } from '@/composables/useTheme'
 import { useMobileToast } from '@/composables/useMobileToast'
 
+const AUTH_KEY = 'shygon-mobile-auth'
+const loadMobileAuth = () => {
+  try {
+    const persisted = window.localStorage.getItem(AUTH_KEY)
+    if (persisted) {
+      const parsed = JSON.parse(persisted) as { exp: number }
+      if (parsed.exp > Date.now()) return true
+      window.localStorage.removeItem(AUTH_KEY)
+    }
+    return window.sessionStorage.getItem(AUTH_KEY) !== 'logged-out'
+  } catch {
+    return true
+  }
+}
+
+const isLoggedIn = ref(loadMobileAuth())
+const mobileUser = ref({
+  name: '林栖',
+  bio: 'Warm Tea Forest × Sage Linen',
+})
 const activeTab = ref('home')
 const compCategory = ref('basic')
 const quickSheetOpen = ref(false)
@@ -84,6 +105,51 @@ const submitQuickNote = () => {
   show(quickNote.value.trim() ? `已记录灵感「${quickNote.value.trim()}」` : '已保存一条暖茶灵感草稿', 'forest')
   quickNote.value = ''
 }
+
+const handleMobileLogin = (user: {
+  name: string
+  bio: string
+  remember?: boolean
+  provider?: string
+}) => {
+  mobileUser.value = { name: user.name, bio: user.bio }
+  isLoggedIn.value = true
+  activeTab.value = 'home'
+  tabBarHidden.value = false
+  scrollTop.value = 0
+  if (viewportRef.value) viewportRef.value.scrollTop = 0
+  try {
+    window.sessionStorage.setItem(AUTH_KEY, 'logged-in')
+    if (user.remember) {
+      window.localStorage.setItem(
+        AUTH_KEY,
+        JSON.stringify({ exp: Date.now() + 7 * 24 * 60 * 60 * 1000 }),
+      )
+    } else {
+      window.localStorage.removeItem(AUTH_KEY)
+    }
+  } catch {
+    // ignore
+  }
+  show(
+    user.provider ? `已通过${user.provider}授权登录` : `欢迎回来，${user.name}`,
+    'forest',
+  )
+}
+
+const handleMobileLogout = () => {
+  isLoggedIn.value = false
+  tabBarHidden.value = false
+  scrollTop.value = 0
+  if (viewportRef.value) viewportRef.value.scrollTop = 0
+  try {
+    window.sessionStorage.setItem(AUTH_KEY, 'logged-out')
+    window.localStorage.removeItem(AUTH_KEY)
+  } catch {
+    // ignore
+  }
+  show('已安全退出登录', 'amber')
+}
 </script>
 
 <template>
@@ -121,6 +187,13 @@ const submitQuickNote = () => {
         <SmButton variant="secondary" @click="fullScreenMode = true">
           纯移动视口预览
         </SmButton>
+        <SmButton
+          :variant="isLoggedIn ? 'danger' : 'soft'"
+          :icon="isLoggedIn ? 'log-out' : 'sparkles'"
+          @click="isLoggedIn ? handleMobileLogout() : handleMobileLogin(mobileUser)"
+        >
+          {{ isLoggedIn ? '预览登录页（退出）' : '快捷进入首页' }}
+        </SmButton>
       </div>
     </aside>
 
@@ -143,10 +216,16 @@ const submitQuickNote = () => {
       </div>
 
       <!-- Scrollable App Viewport -->
-      <main ref="viewportRef" class="phone-viewport" @scroll.passive="onViewportScroll">
-        <Transition :name="pageTransition" mode="out-in">
+      <main
+        ref="viewportRef"
+        class="phone-viewport"
+        :class="{ 'is-auth': !isLoggedIn }"
+        @scroll.passive="onViewportScroll"
+      >
+        <Transition :name="isLoggedIn ? pageTransition : 'sg-page'" mode="out-in">
+          <LoginView v-if="!isLoggedIn" key="login" @success="handleMobileLogin" />
           <HomeView
-            v-if="activeTab === 'home'"
+            v-else-if="activeTab === 'home'"
             key="home"
             @open-quick-sheet="quickSheetOpen = true"
             @switch-tab="(t) => (activeTab = t)"
@@ -162,17 +241,23 @@ const submitQuickNote = () => {
             v-model:category="compCategory"
             @open-sheet="quickSheetOpen = true"
           />
-          <ProfileView v-else key="profile" />
+          <ProfileView
+            v-else
+            key="profile"
+            :user="mobileUser"
+            @logout="handleMobileLogout"
+          />
         </Transition>
       </main>
 
-      <!-- Floating Organic Tab Bar (auto-hides on scroll down) -->
-      <SmTabBar v-model="activeTab" :tabs="tabs" :hidden="tabBarHidden" />
+      <!-- Floating Organic Tab Bar (only shown when logged in; auto-hides while scrolling) -->
+      <SmTabBar v-if="isLoggedIn" v-model="activeTab" :tabs="tabs" :hidden="tabBarHidden" />
 
       <!-- Overlay Host for Sheets / ActionSheets / Dialogs -->
       <div id="sm-overlay-host" class="sm-overlay-host" />
 
       <SmBackTop
+        v-if="isLoggedIn"
         :visible="scrollTop > 80"
         :tab-bar-hidden="tabBarHidden"
         @launch="scrollToTop"
@@ -335,6 +420,9 @@ const submitQuickNote = () => {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+.phone-viewport.is-auth {
+  padding-bottom: 24px;
 }
 .phone-viewport::-webkit-scrollbar {
   display: none;

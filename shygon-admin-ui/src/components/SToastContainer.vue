@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast, type ToastTone } from '@/composables/useToast'
+import { useToast, type ToastTone } from '../composables/useToast'
 import SIcon, { type IconName } from './SIcon.vue'
 
 const { toasts, remove } = useToast()

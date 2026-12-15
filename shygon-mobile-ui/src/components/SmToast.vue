@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMobileToast } from '@/composables/useMobileToast'
+import { useMobileToast } from '../composables/useMobileToast'
 import SmIcon from './SmIcon.vue'
 
 const { state } = useMobileToast()

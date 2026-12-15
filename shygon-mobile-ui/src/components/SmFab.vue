@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
-import { resolveOverlayTarget } from '@/utils/install'
+import { resolveOverlayTarget } from '../utils/install'
 
 export interface FabAction {
   key: string

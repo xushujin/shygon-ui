@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNotification, type NotificationTone } from '@/composables/useNotification'
+import { useNotification, type NotificationTone } from '../composables/useNotification'
 import SIcon, { type IconName } from './SIcon.vue'
 
 const { items, close } = useNotification()

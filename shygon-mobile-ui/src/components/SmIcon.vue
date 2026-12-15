@@ -31,6 +31,9 @@ export type MobileIconName =
   | 'volume'
   | 'calendar'
   | 'share'
+  | 'log-out'
+  | 'lock'
+  | 'phone'
 
 withDefaults(
   defineProps<{
@@ -214,6 +217,21 @@ withDefaults(
     <template v-else-if="name === 'share'">
       <path d="M12 15V4.5M8 8.5L12 4.5L16 8.5" fill="none" />
       <path d="M5 13.5V18A1.5 1.5 0 0 0 6.5 19.5H17.5A1.5 1.5 0 0 0 19 18V13.5" fill="none" />
+    </template>
+
+    <template v-else-if="name === 'log-out'">
+      <path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V5.5A1.5 1.5 0 0 1 5.5 4H9" fill="none" />
+      <path d="M15.5 16.5L20 12L15.5 7.5M20 12H9.5" fill="none" />
+    </template>
+
+    <template v-else-if="name === 'lock'">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" />
+      <path d="M8.5 10.5V7.5A3.5 3.5 0 0 1 15.5 7.5V10.5" fill="none" />
+    </template>
+
+    <template v-else-if="name === 'phone'">
+      <rect x="6.5" y="3" width="11" height="18" rx="2.5" fill="none" />
+      <path d="M10.5 17.5H13.5" fill="none" />
     </template>
   </svg>
 </template>
