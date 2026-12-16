@@ -49,7 +49,7 @@ const createDefaultMenus = (): NavMenuGroup[] => [
     label: '设计系统',
     icon: 'palette',
     children: [
-      { id: 'components', label: '组件全景库', en: 'Components', icon: 'layers', badge: '66' },
+      { id: 'components', label: '组件全景库', en: 'Components', icon: 'layers', badge: '72' },
       { id: 'tokens', label: '设计规范板', en: 'Tokens', icon: 'palette' },
     ],
   },

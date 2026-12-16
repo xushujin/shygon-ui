@@ -139,8 +139,8 @@ const pct = computed(() => {
   opacity: 0;
   padding: 3px 8px;
   border-radius: 7px;
-  background: #1F3527;
-  color: #F6F2E8;
+  background: var(--sg-bg-inverse);
+  color: var(--sg-text-on-dark);
   font-size: 11px;
   font-weight: 650;
   white-space: nowrap;

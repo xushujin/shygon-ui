@@ -33,8 +33,8 @@ withDefaults(
   opacity: 0;
   padding: 6px 10px;
   border-radius: 9px;
-  background: #1E3225;
-  color: #F6F2E8;
+  background: var(--sg-bg-inverse);
+  color: var(--sg-text-on-dark);
   font-size: 12px;
   font-weight: 550;
   white-space: nowrap;

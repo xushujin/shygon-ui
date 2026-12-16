@@ -1,0 +1,21 @@
+name: Feature Request
+description: 提议新增组件、新属性或动效/视觉优化
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: 目标端别
+      options:
+        - "Web 管理端 (@shygon/admin-ui)"
+        - "移动端 H5 (@shygon/mobile-ui)"
+        - "跨端 Token / 基础设施"
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 使用场景与需求说明
+      placeholder: 描述希望解决的业务场景与期望的 Props / 交互形态
+    validations:
+      required: true

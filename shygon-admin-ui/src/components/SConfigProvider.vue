@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
-import { provideShygonConfig } from '../composables/useConfig'
+import type { ShygonLocale } from '@shygon/tokens'
+import { provideShygonConfig, resolveLocalePack, type LocaleCode } from '../composables/useConfig'
 import { setInitialZIndex } from '../utils/zIndex'
 
 const props = withDefaults(
   defineProps<{
-    locale?: ShygonLocale | 'zh-CN' | 'en-US'
+    locale?: ShygonLocale | LocaleCode
     size?: 'sm' | 'md' | 'lg'
     reducedMotion?: boolean
     dir?: 'ltr' | 'rtl'
@@ -20,19 +20,14 @@ const props = withDefaults(
   },
 )
 
-const resolveLocale = (val: ShygonLocale | 'zh-CN' | 'en-US'): ShygonLocale => {
-  if (typeof val === 'string') return val === 'en-US' ? enUS : zhCN
-  return val
-}
-
-const localeRef = ref<ShygonLocale>(resolveLocale(props.locale))
+const localeRef = ref<ShygonLocale>(resolveLocalePack(props.locale))
 const sizeRef = ref<'sm' | 'md' | 'lg'>(props.size)
 const motionRef = ref<boolean>(props.reducedMotion)
 
 watch(
   () => props.locale,
   (val) => {
-    localeRef.value = resolveLocale(val)
+    localeRef.value = resolveLocalePack(val)
   },
 )
 watch(

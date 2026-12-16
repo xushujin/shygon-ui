@@ -41,7 +41,7 @@ const { state } = useMobileToast()
   border: 1px solid rgba(255, 252, 244, 0.16);
 }
 
-.sm-toast--forest { background: #203C2A; }
+.sm-toast--forest { background: var(--sg-bg-inverse); }
 .sm-toast--amber { background: #8E5B24; }
 .sm-toast--clay { background: #96442D; }
 </style>

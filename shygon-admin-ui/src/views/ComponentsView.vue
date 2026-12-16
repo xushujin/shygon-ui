@@ -5,12 +5,14 @@ import {
   SButton,
   SDivider,
   SKbd,
+  SCopyText,
   SSplitter,
   SWatermark,
   SBadge,
   STag,
   SSwitch,
   SInput,
+  SAutoComplete,
   STextarea,
   SSelect,
   SCascader,
@@ -40,6 +42,7 @@ import {
   SCollapse,
   STree,
   SImagePreview,
+  SQRCode,
   SDescriptions,
   SStatistic,
   STimeline,
@@ -69,12 +72,21 @@ const { notify } = useNotification()
 const category = ref('all')
 const searchKw = ref('')
 const categoryTabs = [
-  { label: '全景展示', value: 'all', count: 66 },
-  { label: '基础与通用', value: 'general', count: 7 },
-  { label: '表单录入', value: 'form', count: 17 },
-  { label: '数据展示', value: 'display', count: 22 },
-  { label: '导航与主题', value: 'nav', count: 12 },
+  { label: '全景展示', value: 'all', count: 72 },
+  { label: '基础与通用', value: 'general', count: 8 },
+  { label: '表单录入', value: 'form', count: 19 },
+  { label: '数据展示', value: 'display', count: 24 },
+  { label: '导航与主题', value: 'nav', count: 13 },
   { label: '反馈浮层', value: 'feedback', count: 8 },
+]
+
+const acVal = ref('')
+const acOptions = [
+  { value: '@shygon/admin-ui', hint: 'Web 72 组件' },
+  { value: '@shygon/mobile-ui', hint: 'Mobile 62 组件' },
+  { value: '@shygon/tokens', hint: '双主题设计底座' },
+  { value: '@shygon/nuxt', hint: 'Nuxt 3 模块' },
+  { value: '@shygon/cli', hint: 'CLI 脚手架' },
 ]
 
 // SForm async validation playground
@@ -424,11 +436,10 @@ const timelineNodes = [
             <p class="copy" style="margin-top: 6px">常用于邮件列表、代码对照或双栏工作流。</p>
           </template>
         </SSplitter>
-        <SDivider dashed>快捷键胶囊 (SKbd)</SDivider>
-        <div class="row" style="gap: 16px; font-size: 12.5px; color: var(--sg-text-secondary)">
-          <span class="row" style="gap: 6px"><SKbd :keys="['⌘', 'K']" /> 唤起指令面板</span>
-          <span class="row" style="gap: 6px"><SKbd :keys="['⇧', '⌘', 'P']" /> 快捷操作</span>
-          <span class="row" style="gap: 6px"><SKbd :keys="['ESC']" size="sm" /> 关闭浮层</span>
+        <SDivider dashed>快捷键胶囊 (SKbd) 与一键复制 (SCopyText)</SDivider>
+        <div class="row" style="gap: 12px; font-size: 12.5px; color: var(--sg-text-secondary)">
+          <span class="row" style="gap: 6px"><SKbd :keys="['⌘', 'K']" /> 指令面板</span>
+          <SCopyText text="npm install @shygon/admin-ui vue" code @copy="push({ title: '安装命令已复制', tone: 'success' })" />
         </div>
       </SCard>
 
@@ -453,11 +464,12 @@ const timelineNodes = [
       </SCard>
 
       <SCard
-        v-if="show('form', 'select 下拉 单选 多选 搜索')"
-        title="SSelect · 单选 / 多选 / 可搜索下拉框"
-        subtitle="自定义暖瓷浮层、多选茶绿标签胶囊与搜索过滤"
+        v-if="show('form', 'select autocomplete 下拉 联想 单选 多选 搜索')"
+        title="SSelect & SAutoComplete · 下拉选择与智能联想"
+        subtitle="支持单选/多选/搜索、关键词高亮联想与防裁切视口定位"
       >
         <div class="stack">
+          <SAutoComplete v-model="acVal" :options="acOptions" label="包名智能联想 (SAutoComplete)" />
           <SSelect
             v-model="singleSel"
             :options="selectOptions"
@@ -663,11 +675,17 @@ const timelineNodes = [
       </SCard>
 
       <SCard
-        v-if="show('display', 'image preview 画廊 图片 大图 预览')"
-        title="SImagePreview · 画廊大图预览器"
-        subtitle="点击任意色卡海报开启暗林毛玻璃灯箱，支持缩放、旋转、键盘切换"
+        v-if="show('display', 'image preview qrcode 画廊 图片 大图 预览 二维码')"
+        title="SImagePreview & SQRCode · 画廊灯箱与原生二维码"
+        subtitle="点击色卡开启暗林灯箱；下方为原生零依赖 SVG 二维码（内置折叶印章）"
       >
-        <SImagePreview :items="galleryArtworks" />
+        <div class="stack">
+          <SImagePreview :items="galleryArtworks" />
+          <div class="row" style="justify-content: space-between; padding-top: 6px">
+            <SQRCode value="https://shygon.design" :size="108" caption="Shygon 官网" />
+            <SQRCode value="https://shygon.design/mobile" :size="108" color="var(--sg-amber-600)" caption="移动端预览" />
+          </div>
+        </div>
       </SCard>
 
       <SCard

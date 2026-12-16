@@ -77,7 +77,7 @@ const data = [
 
 ### 方式 C：单组件插件注册
 
-全部 118 个组件均通过 `withInstall` 包装，支持单独 `app.use(...)`：
+全部 134 个组件均通过 `withInstall` 包装，支持单独 `app.use(...)`：
 
 ```ts
 import { SButton, SModal, SDrawer } from '@shygon/admin-ui'

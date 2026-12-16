@@ -7,14 +7,14 @@ const MOBILE_COMPONENTS = new Set([
   'SmIcon', 'SmButton', 'SmCard', 'SmTag', 'SmBadge', 'SmDivider', 'SmGrid',
   'SmField', 'SmSearchBar', 'SmPasscodeInput', 'SmSignature', 'SmCascader',
   'SmSwitch', 'SmStepper', 'SmCheckbox', 'SmRadioGroup', 'SmRate', 'SmSlider',
-  'SmPicker', 'SmPickerGroup', 'SmCalendar', 'SmAreaChart', 'SmBarChart', 'SmDonutChart',
+  'SmPicker', 'SmPickerGroup', 'SmCalendar', 'SmUploader', 'SmTreeSelect', 'SmAreaChart', 'SmBarChart', 'SmDonutChart',
   'SmGaugeChart', 'SmRadarChart', 'SmHeatmapChart', 'SmFunnelChart',
   'SmSparkline', 'SmCarousel', 'SmPullRefresh', 'SmImagePreview', 'SmCountDown',
   'SmCell', 'SmCellGroup', 'SmProgressRing', 'SmLikeButton', 'SmSkeleton',
   'SmCollapse', 'SmSwipeCell', 'SmSteps', 'SmEmpty', 'SmNoticeBar', 'SmList',
   'SmNavBar', 'SmTabs', 'SmSegmented', 'SmTabBar', 'SmIndexBar', 'SmFab',
   'SmBackTop', 'SmConfigProvider', 'SmSheet', 'SmFloatingPanel',
-  'SmActionSheet', 'SmShareSheet', 'SmDialog', 'SmResult', 'SmToast',
+  'SmActionSheet', 'SmShareSheet', 'SmDialog', 'SmPopover', 'SmResult', 'SmToast',
 ])
 
 /**

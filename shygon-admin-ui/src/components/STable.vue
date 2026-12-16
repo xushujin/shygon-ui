@@ -25,6 +25,8 @@ const props = withDefaults(
     expandable?: boolean
     loading?: boolean
     striped?: boolean
+    showToolbar?: boolean
+    density?: 'compact' | 'default' | 'comfortable'
     emptyText?: string
   }>(),
   {
@@ -33,6 +35,8 @@ const props = withDefaults(
     expandable: false,
     loading: false,
     striped: false,
+    showToolbar: false,
+    density: 'default',
   },
 )
 
@@ -46,6 +50,21 @@ const { locale } = useShygonConfig()
 const sortKey = ref<string>('')
 const sortOrder = ref<'asc' | 'desc' | null>(null)
 const expandedKeys = ref<string[]>([])
+const activeDensity = ref<'compact' | 'default' | 'comfortable'>(props.density)
+const hiddenColKeys = ref<string[]>([])
+const colMenuOpen = ref(false)
+
+const visibleColumns = computed(() =>
+  props.columns.filter((c) => !hiddenColKeys.value.includes(c.key)),
+)
+
+const toggleColumn = (key: string) => {
+  if (hiddenColKeys.value.includes(key)) {
+    hiddenColKeys.value = hiddenColKeys.value.filter((k) => k !== key)
+  } else if (visibleColumns.value.length > 1) {
+    hiddenColKeys.value = [...hiddenColKeys.value, key]
+  }
+}
 
 const keyOf = (row: T, idx: number): string => String(row[props.rowKey] ?? idx)
 
@@ -104,14 +123,57 @@ const toggleExpand = (k: string) => {
 }
 
 const totalCols = computed(
-  () => props.columns.length + (props.selectable ? 1 : 0) + (props.expandable ? 1 : 0),
+  () => visibleColumns.value.length + (props.selectable ? 1 : 0) + (props.expandable ? 1 : 0),
 )
 </script>
 
 <template>
   <SSpin :spinning="loading" :tip="locale.common.loading">
+    <!-- Optional ProTable Density & Column Configurator Bar -->
+    <div v-if="showToolbar" class="s-tbl-probar">
+      <div class="s-tbl-probar__left">
+        <slot name="toolbar" />
+      </div>
+      <div class="s-tbl-probar__right">
+        <div class="s-tbl-dens" role="group" aria-label="表格密度">
+          <button
+            v-for="d in [
+              { id: 'compact' as const, label: '紧凑' },
+              { id: 'default' as const, label: '标准' },
+              { id: 'comfortable' as const, label: '舒展' },
+            ]"
+            :key="d.id"
+            type="button"
+            :class="{ 'is-on': activeDensity === d.id }"
+            @click="activeDensity = d.id"
+          >
+            {{ d.label }}
+          </button>
+        </div>
+
+        <div class="s-tbl-cols">
+          <button type="button" class="s-tbl-colbtn" @click="colMenuOpen = !colMenuOpen">
+            <SIcon name="sliders" :size="13" />
+            <span>列设置</span>
+          </button>
+          <Transition name="sg-modal">
+            <div v-if="colMenuOpen" class="s-tbl-colmenu">
+              <label v-for="col in columns" :key="col.key" class="s-tbl-colitem">
+                <input
+                  type="checkbox"
+                  :checked="!hiddenColKeys.includes(col.key)"
+                  @change="toggleColumn(col.key)"
+                />
+                <span>{{ col.title }}</span>
+              </label>
+            </div>
+          </Transition>
+        </div>
+      </div>
+    </div>
+
     <div class="s-tbl-wrap">
-      <table class="s-tbl" :class="{ 'is-striped': striped }">
+      <table class="s-tbl" :class="[`is-${activeDensity}`, { 'is-striped': striped }]">
         <thead>
           <tr>
             <th v-if="expandable" style="width: 38px" />
@@ -128,7 +190,7 @@ const totalCols = computed(
               </button>
             </th>
             <th
-              v-for="col in columns"
+              v-for="col in visibleColumns"
               :key="col.key"
               :style="{ width: col.width, textAlign: col.align ?? 'left' }"
               :class="{
@@ -189,7 +251,7 @@ const totalCols = computed(
                 </button>
               </td>
               <td
-                v-for="col in columns"
+                v-for="col in visibleColumns"
                 :key="col.key"
                 :style="{ textAlign: col.align ?? 'left' }"
                 :class="{
@@ -218,6 +280,90 @@ const totalCols = computed(
 </template>
 
 <style scoped>
+.s-tbl-probar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--sg-border-subtle);
+  background: var(--sg-bg-surface);
+}
+.s-tbl-probar__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.s-tbl-dens {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--sg-bg-inset);
+}
+.s-tbl-dens button {
+  border: none;
+  background: transparent;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-family: var(--sg-font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sg-text-secondary);
+  cursor: pointer;
+}
+.s-tbl-dens button.is-on {
+  background: var(--sg-bg-elevated);
+  color: var(--sg-primary-600);
+  box-shadow: var(--sg-shadow-xs);
+}
+.s-tbl-cols { position: relative; }
+.s-tbl-colbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--sg-border-default);
+  background: var(--sg-elevated-grad);
+  color: var(--sg-text-secondary);
+  font-family: var(--sg-font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s-tbl-colmenu {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 25;
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--sg-bg-elevated);
+  border: 1px solid var(--sg-border-default);
+  box-shadow: var(--sg-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.s-tbl-colitem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.s-tbl-colitem:hover { background: var(--sg-bg-subtle); }
+.s-tbl-colitem input { accent-color: var(--sg-primary-500); }
+
+.s-tbl.is-compact th,
+.s-tbl.is-compact td { padding: 5px 9px; font-size: 12px; }
+.s-tbl.is-comfortable th,
+.s-tbl.is-comfortable td { padding: 12px 14px; font-size: 13.5px; }
+
 .s-tbl-wrap {
   width: 100%;
   overflow-x: auto;

@@ -1,10 +1,20 @@
 import { inject, provide, ref, computed, type InjectionKey, type Ref } from 'vue'
-import { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
+import { zhCN, zhTW, enUS, jaJP, type ShygonLocale } from '@shygon/tokens'
+
+export type MobileLocaleCode = 'zh-CN' | 'zh-TW' | 'en-US' | 'ja-JP'
+
+export function resolveMobileLocale(lang: ShygonLocale | MobileLocaleCode): ShygonLocale {
+  if (typeof lang !== 'string') return lang
+  if (lang === 'en-US') return enUS
+  if (lang === 'zh-TW') return zhTW
+  if (lang === 'ja-JP') return jaJP
+  return zhCN
+}
 
 export interface MobileConfigContext {
   locale: Ref<ShygonLocale>
   reducedMotion: Ref<boolean>
-  setLocale: (lang: 'zh-CN' | 'en-US') => void
+  setLocale: (lang: MobileLocaleCode) => void
 }
 
 const MOBILE_CFG_KEY: InjectionKey<MobileConfigContext> = Symbol('shygon-mobile-config')
@@ -21,7 +31,7 @@ export function provideMobileConfig(opts?: {
     locale: loc,
     reducedMotion: rm,
     setLocale: (lang) => {
-      loc.value = lang === 'en-US' ? enUS : zhCN
+      loc.value = resolveMobileLocale(lang)
     },
   }
   provide(MOBILE_CFG_KEY, ctx)
@@ -32,9 +42,9 @@ export function useMobileConfig() {
   const injected = inject(MOBILE_CFG_KEY, null)
   const locale = computed(() => injected?.locale.value ?? globalLocale.value)
   const reducedMotion = computed(() => injected?.reducedMotion.value ?? globalReducedMotion.value)
-  const setLocale = (lang: 'zh-CN' | 'en-US') => {
+  const setLocale = (lang: MobileLocaleCode) => {
     if (injected) injected.setLocale(lang)
-    else globalLocale.value = lang === 'en-US' ? enUS : zhCN
+    else globalLocale.value = resolveMobileLocale(lang)
   }
   return { locale, reducedMotion, setLocale }
 }

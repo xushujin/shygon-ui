@@ -11,5 +11,5 @@ Shygon UI 原生为 AI 辅助开发优化，在仓库根目录提供 [`llms.txt`
 ## 核心约束速览
 
 1. 绝不硬编码 `#ffffff` / `#000000` 或冷灰/科技蓝，全部使用 `@shygon/tokens` 语义 CSS 变量；
-2. 仅使用白名单内 127 枚已验证组件（Web 68 + `SAdminShell`、Mobile 59）；
+2. 仅使用白名单内 134 枚已验证组件（Web 72 含 `SAdminShell`、Mobile 62）；
 3. 根组件挂载 `<SToastContainer />` / `<SNotificationContainer />` / `<SBackTop />`（Web）或 `<SmToast />`（Mobile）。

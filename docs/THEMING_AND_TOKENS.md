@@ -13,6 +13,7 @@ Shygon UI 通过语义 CSS Custom Properties 统一驱动 Web 端与移动端，
 | `--sg-bg-surface` | `#FCFCF9` | `#1F2823` | 核心卡片承载面 |
 | `--sg-bg-elevated` | `#FFFFFF` | `#27322C` | 弹窗、下拉菜单、浮层控件 |
 | `--sg-bg-inset` | `#E2E5DB` | `#0E1310` | 开关滑槽、分段底座、进度底轨 |
+| `--sg-bg-inverse` | `#1B3628` | `#283A30` | 深色反白浮层（Tooltip/批处理浮岛/移动端气泡与胶囊 Toast） |
 | `--sg-primary-500` | `#2F6E51` | `#4A9A71` | 核心品牌主色（暖茶森绿） |
 | `--sg-primary-600` | `#245840` | `#60B086` | 悬浮态 / 强调文字 |
 | `--sg-amber-500` | `#C4833F` | `#DFA05B` | 暖杉琥珀（亮点 / 提醒） |

@@ -21,6 +21,9 @@ import {
   SmPicker,
   SmPickerGroup,
   SmCalendar,
+  SmUploader,
+  SmTreeSelect,
+  SmPopover,
   SmAreaChart,
   SmBarChart,
   SmDonutChart,
@@ -150,6 +153,25 @@ const pickerOpen = ref(false)
 const pickerVal = ref('morning')
 const pickerGroupOpen = ref(false)
 const pickerGroupVal = ref(['2026年', '12月', '15日'])
+const treeSelectVal = ref('t1')
+const treeSelectGroups = [
+  {
+    id: 'tea',
+    label: '暖茶系列',
+    items: [
+      { id: 't1', label: '明前龙井', desc: '清润回甘' },
+      { id: 't2', label: '安吉白茶', desc: '鲜爽茶香' },
+    ],
+  },
+  {
+    id: 'wood',
+    label: '暖木系列',
+    items: [
+      { id: 'w1', label: '琥珀焦糖', desc: '温润木质' },
+      { id: 'w2', label: '温润陶土', desc: '大地暖调' },
+    ],
+  },
+]
 const pickerOpts = [
   { label: '晨露亚麻 (Light)', value: 'morning', description: '温和米沙底色，白天高清晰阅读' },
   { label: '暮林松烟 (Dark)', value: 'dusk', description: '深松木炭，柔和护眼低眩光' },
@@ -444,6 +466,16 @@ const carouselSlides = [
       </SmCard>
 
       <SmCard padding="md">
+        <h3 class="sec-h">SmUploader · 九宫格多图上传</h3>
+        <SmUploader :max-count="6" />
+      </SmCard>
+
+      <SmCard padding="md">
+        <h3 class="sec-h">SmTreeSelect · 双栏分类选择</h3>
+        <SmTreeSelect v-model="treeSelectVal" :groups="treeSelectGroups" />
+      </SmCard>
+
+      <SmCard padding="md">
         <h3 class="sec-h">SmSignature · 手写电子签名板</h3>
         <SmSignature @save="() => show('已生成手写茶墨签章', 'forest')" />
       </SmCard>
@@ -701,6 +733,21 @@ const carouselSlides = [
               分享面板
             </SmButton>
           </div>
+          <div class="between">
+            <span class="lbl">SmPopover · 深松气泡菜单</span>
+            <SmPopover
+              align="right"
+              :actions="[
+                { key: 'scan', label: '扫一扫', icon: 'compass' },
+                { key: 'note', label: '新建灵感', icon: 'feather' },
+                { key: 'share', label: '分享页面', icon: 'share' },
+              ]"
+              @select="(k) => show(`点击气泡菜单：${k}`, 'forest')"
+            >
+              <SmButton size="sm" variant="soft" icon="plus">打开气泡</SmButton>
+            </SmPopover>
+          </div>
+          <SmDivider />
           <div class="grid-2">
             <SmButton variant="soft" size="sm" block @click="dialogOpen = true">
               SmDialog 弹窗

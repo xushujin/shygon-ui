@@ -1,7 +1,7 @@
 {
   "name": "@shygon/admin-ui",
   "version": "1.0.0",
-  "description": "Shygon Admin UI — 暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 企业级中后台组件库（62+ 组件）",
+  "description": "Shygon Admin UI — 暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 企业级中后台组件库（72 组件）",
   "license": "MIT",
   "keywords": [
     "shygon-ui",
@@ -32,6 +32,7 @@
       "require": "./dist/shygon-admin-ui.cjs"
     },
     "./style.css": "./dist/style.css",
+    "./umd": "./dist/shygon-admin-ui.umd.js",
     "./es/*": "./dist/es/*",
     "./global": {
       "types": "./dist/types/global.d.ts"
@@ -53,7 +54,7 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@shygon/tokens": "*"
+    "@shygon/tokens": "^1.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",

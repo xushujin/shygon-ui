@@ -3,12 +3,13 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   title: 'Shygon UI',
-  description: '暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 跨端组件库（127 个组件）',
+  description: '暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 跨端组件库（134 个组件）',
   lang: 'zh-CN',
   themeConfig: {
     siteTitle: 'Shygon UI',
     nav: [
       { text: '快速上手', link: '/guide/getting-started' },
+      { text: '在线演练场', link: '/components/playground' },
       { text: 'Web 组件', link: '/components/admin' },
       { text: '移动端组件', link: '/components/mobile' },
       { text: 'AI 接入指南', link: '/guide/ai' },
@@ -24,6 +25,7 @@ export default defineConfig({
       {
         text: '交互式组件演练',
         items: [
+          { text: '在线 Props 调试台', link: '/components/playground' },
           { text: 'Web 管理端 (@shygon/admin-ui)', link: '/components/admin' },
           { text: '移动端 H5 (@shygon/mobile-ui)', link: '/components/mobile' },
         ],

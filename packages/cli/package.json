@@ -1,0 +1,14 @@
+{
+  "name": "@shygon/cli",
+  "version": "1.0.0",
+  "description": "Shygon UI interactive CLI for project initialization, theme scaffolding, and environment diagnostics",
+  "license": "MIT",
+  "keywords": ["shygon-ui", "cli", "vue3", "design-system"],
+  "engines": { "node": ">=18.0.0" },
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "bin": {
+    "shygon": "./bin/shygon.mjs"
+  },
+  "files": ["bin", "README.md"]
+}

@@ -7,9 +7,11 @@ declare module 'vue' {
     SCard: typeof ShygonAdmin.SCard
     SDivider: typeof ShygonAdmin.SDivider
     SKbd: typeof ShygonAdmin.SKbd
+    SCopyText: typeof ShygonAdmin.SCopyText
     SSplitter: typeof ShygonAdmin.SSplitter
     SWatermark: typeof ShygonAdmin.SWatermark
     SInput: typeof ShygonAdmin.SInput
+    SAutoComplete: typeof ShygonAdmin.SAutoComplete
     STextarea: typeof ShygonAdmin.STextarea
     SSelect: typeof ShygonAdmin.SSelect
     SCascader: typeof ShygonAdmin.SCascader
@@ -36,6 +38,7 @@ declare module 'vue' {
     STable: typeof ShygonAdmin.STable
     SVirtualList: typeof ShygonAdmin.SVirtualList
     SImagePreview: typeof ShygonAdmin.SImagePreview
+    SQRCode: typeof ShygonAdmin.SQRCode
     SDescriptions: typeof ShygonAdmin.SDescriptions
     SStatistic: typeof ShygonAdmin.SStatistic
     STimeline: typeof ShygonAdmin.STimeline

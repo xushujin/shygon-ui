@@ -1,5 +1,5 @@
 export interface ShygonLocale {
-  name: 'zh-CN' | 'en-US'
+  name: 'zh-CN' | 'zh-TW' | 'en-US' | 'ja-JP'
   common: {
     confirm: string
     cancel: string
@@ -109,5 +109,81 @@ export const enUS: ShygonLocale = {
     loadingText: 'Loading more…',
     finishedText: 'No more items',
     errorText: 'Failed to load, tap to retry',
+  },
+}
+
+export const zhTW: ShygonLocale = {
+  name: 'zh-TW',
+  common: {
+    confirm: '確認',
+    cancel: '取消',
+    ok: '確定',
+    reset: '重設',
+    clear: '清除',
+    today: '今天',
+    now: '此刻',
+    search: '搜尋…',
+    loading: '載入中…',
+    emptyTitle: '林間靜謐，暫無資料',
+    emptyDesc: '請嘗試調整篩選條件，或點擊下方按鈕建立第一筆記錄。',
+    noMatch: '無相符選項',
+  },
+  pagination: {
+    total: (n) => `共 ${n} 筆`,
+    prev: '上一頁',
+    next: '下一頁',
+  },
+  date: {
+    weeks: ['日', '一', '二', '三', '四', '五', '六'],
+    yearMonth: (y, m) => `${y} 年 ${m} 月`,
+    placeholder: '選擇日期 (YYYY-MM-DD)',
+  },
+  table: {
+    emptyText: '暫無表格資料',
+    selectAll: '全選',
+    selectedCount: (n) => `已選 ${n} 項`,
+  },
+  list: {
+    loadingText: '正在載入更多…',
+    finishedText: '已經到底了',
+    errorText: '載入失敗，輕觸重試',
+  },
+}
+
+export const jaJP: ShygonLocale = {
+  name: 'ja-JP',
+  common: {
+    confirm: '確認',
+    cancel: 'キャンセル',
+    ok: 'OK',
+    reset: 'リセット',
+    clear: 'クリア',
+    today: '今日',
+    now: '現在',
+    search: '検索…',
+    loading: '読み込み中…',
+    emptyTitle: 'データがありません',
+    emptyDesc: '条件を変更するか、新しく項目を作成してください。',
+    noMatch: '一致する項目がありません',
+  },
+  pagination: {
+    total: (n) => `全 ${n} 件`,
+    prev: '前へ',
+    next: '次へ',
+  },
+  date: {
+    weeks: ['日', '月', '火', '水', '木', '金', '土'],
+    yearMonth: (y, m) => `${y}年 ${m}月`,
+    placeholder: '日付を選択 (YYYY-MM-DD)',
+  },
+  table: {
+    emptyText: '表示するデータがありません',
+    selectAll: 'すべて選択',
+    selectedCount: (n) => `${n} 件選択中`,
+  },
+  list: {
+    loadingText: 'さらに読み込み中…',
+    finishedText: 'すべて表示しました',
+    errorText: '読み込み失敗・タップで再試行',
   },
 }

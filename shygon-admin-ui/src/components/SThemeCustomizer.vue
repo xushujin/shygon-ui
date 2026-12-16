@@ -31,6 +31,7 @@ const accents = [
     canvas: '#F3F4EE',
     subtle: '#EAECE4',
     inset: '#E2E5DB',
+    inverse: '#1B3628',
   },
   {
     id: 'terracotta',
@@ -45,6 +46,7 @@ const accents = [
     canvas: '#F7F3EE',
     subtle: '#EFEAE3',
     inset: '#E6DFD6',
+    inverse: '#3A231B',
   },
   {
     id: 'amber',
@@ -59,6 +61,7 @@ const accents = [
     canvas: '#F6F4ED',
     subtle: '#EEEBE1',
     inset: '#E5E0D4',
+    inverse: '#352819',
   },
   {
     id: 'mist',
@@ -73,6 +76,7 @@ const accents = [
     canvas: '#F1F5F5',
     subtle: '#E7EDED',
     inset: '#DDE5E6',
+    inverse: '#1A3136',
   },
 ]
 
@@ -88,6 +92,7 @@ const applyAccent = (id: string) => {
   root.setProperty('--sg-primary-gradient-hover', item.gradH)
   root.setProperty('--sg-primary-soft', item.soft)
   root.setProperty('--sg-primary-ring', item.ring)
+  root.setProperty('--sg-bg-inverse', item.inverse)
   if (theme.value === 'light') {
     root.setProperty('--sg-bg-canvas', item.canvas)
     root.setProperty('--sg-bg-subtle', item.subtle)
@@ -194,11 +199,14 @@ const resetAll = () => {
         <SSegmented
           :model-value="locale.name"
           :options="[
-            { label: '简体中文', value: 'zh-CN' },
-            { label: 'English', value: 'en-US' },
+            { label: '简中', value: 'zh-CN' },
+            { label: '繁中', value: 'zh-TW' },
+            { label: 'EN', value: 'en-US' },
+            { label: '日本語', value: 'ja-JP' },
           ]"
+          size="sm"
           block
-          @update:model-value="(v) => setLocale(v as 'zh-CN' | 'en-US')"
+          @update:model-value="(v) => setLocale(v as 'zh-CN' | 'zh-TW' | 'en-US' | 'ja-JP')"
         />
       </section>
 

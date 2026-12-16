@@ -2,9 +2,9 @@
 
 > **暖茶森绿 × 清润亚麻 · 扁平化 2.0（Flat 2.0）跨端设计系统与标准化 Vue 3 + TypeScript 开源组件库**
 
-Shygon UI 采用标准 Monorepo 工程化架构，包含框架无关的设计底座 `@shygon/tokens`，以及面向 Web 管理后台的 `@shygon/admin-ui`（**62 个组件 + `SAdminShell` 布局壳**）和面向移动端 H5 的 `@shygon/mobile-ui`（**56 个组件**），累计 **118 个零第三方 UI 依赖组件**。
+Shygon UI 采用标准 **5 包 Monorepo** 工程化架构，包含框架无关的设计底座 `@shygon/tokens`、Nuxt 3 模块 `@shygon/nuxt`、脚手架 `@shygon/cli`，以及面向 Web 管理后台的 `@shygon/admin-ui`（**72 个组件，含 `SAdminShell` 布局壳**）和面向移动端 H5 的 `@shygon/mobile-ui`（**62 个组件**），累计 **134 个零第三方 UI 依赖组件**。
 
-双端均支持 **ESM / CJS 双格式库构建、Tree-Shaking 按需引入、单组件 `app.use(Comp)` 插件注册、全量 `app.use(...)` 注册、完整 `.d.ts` 类型声明与 Volar 模板全局类型补全**。
+双端均支持 **ESM / CJS / UMD + `dist/es/` 组件级按需拆包、Tree-Shaking、`unplugin-vue-components` 自动引入、单组件 `app.use(Comp)` 注册、全量 `app.use(...)` 注册、4 国语言（简中/繁中/EN/日本語）、Vue SSR 认证、完整 `.d.ts` 与 Volar 全局类型补全**。
 
 ---
 
@@ -29,35 +29,20 @@ Shygon UI 采用标准 Monorepo 工程化架构，包含框架无关的设计底
 ```text
 shygon-ui/
 ├── packages/
-│   └── tokens/                 # @shygon/tokens — 设计变量、Flat 2.0 表面、动效曲线与主题工具
-│       ├── dist/               # TS 编译产物 (index.js + index.d.ts)
-│       └── src/                # tokens.css / surfaces.css / motion.css / all.css / index.ts
-├── shygon-admin-ui/            # @shygon/admin-ui — Web 管理后台组件库（62 组件 + SAdminShell）
-│   ├── dist/                   # 库构建产物 (shygon-admin-ui.mjs/.cjs + style.css + types/)
-│   ├── dist-demo/              # 交互式组件实验室构建产物
-│   ├── vite.lib.config.ts      # 标准库模式打包配置（Vue externalized）
-│   ├── tsconfig.lib.json       # .d.ts 类型声明输出配置
-│   └── src/
-│       ├── index.ts            # 库统一入口（withInstall + ShygonAdminUI + 公共类型）
-│       ├── global.d.ts         # Volar GlobalComponents 模板智能补全声明
-│       ├── utils/install.ts    # withInstall 插件包装工具
-│       ├── components/         # 62 个 S* 组件
-│       ├── composables/        # useTheme / useToast / useNotification
-│       ├── layout/             # AdminShell 布局壳
-│       └── views/              # 6 大演示页（概览 / 图表中心 / 组件全景库 / 表格 / 表单 / 规范）
-├── shygon-mobile-ui/           # @shygon/mobile-ui — 移动端 H5 组件库（56 组件）
-│   ├── dist/                   # 库构建产物 (shygon-mobile-ui.mjs/.cjs + style.css + types/)
-│   ├── dist-demo/              # 移动端真机展台演示站产物
-│   ├── vite.lib.config.ts      # 标准库模式打包配置（Vue externalized）
-│   ├── tsconfig.lib.json       # .d.ts 类型声明输出配置
-│   └── src/
-│       ├── index.ts            # 库统一入口（withInstall + ShygonMobileUI + 公共类型）
-│       ├── global.d.ts         # Volar GlobalComponents 模板智能补全声明
-│       ├── utils/install.ts    # withInstall + 弹层容器自适应解析（支持外部零配置挂载 body）
-│       ├── components/         # 56 个 Sm* 组件
-│       ├── composables/        # useTheme / useMobileToast
-│       └── views/              # 4 大演示页（首页 / 发现 / 组件与图表 / 我的）
-├── DESIGN_SYSTEM.md            # 设计语言规范与 118 个组件完整清单
+│   ├── tokens/                 # @shygon/tokens — 双主题变量、Flat 2.0 表面、动效曲线与 4 国语言包
+│   ├── nuxt/                   # @shygon/nuxt — Nuxt 3 官方集成模块（SSR 防闪烁）
+│   └── cli/                    # @shygon/cli — 零依赖初始化与环境诊断脚手架
+├── shygon-admin-ui/            # @shygon/admin-ui — Web 管理后台组件库（72 组件，含 SAdminShell）
+│   ├── dist/                   # 库构建产物 (.mjs/.cjs/.umd.js + style.css + es/ + types/)
+│   └── src/                    # 72 组件、Composables、confirmModal、Resolver 与 6 大演示页
+├── shygon-mobile-ui/           # @shygon/mobile-ui — 移动端 H5 组件库（62 组件）
+│   ├── dist/                   # 库构建产物 (.mjs/.cjs/.umd.js + style.css + es/ + types/)
+│   └── src/                    # 62 组件、Composables、confirmDialog、Resolver 与 4 大演示页
+├── docs-site/                  # VitePress 交互式文档站与在线 Props 演练场
+├── docs/                       # 快速上手、API 速查、主题字典、架构与 AI 接入指南
+├── tests/                      # Vitest + Vue Test Utils + Vue SSR 单元测试套件（26 用例）
+├── scripts/smoke-pack.mjs      # 真实 npm pack .tgz 消费端冒烟测试
+├── DESIGN_SYSTEM.md            # 设计语言规范与 134 个组件完整清单
 ├── CONTRIBUTING.md             # 贡献与组件开发规范
 ├── CHANGELOG.md                # 版本变更日志
 ├── LICENSE                     # MIT 开源协议

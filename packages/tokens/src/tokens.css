@@ -13,6 +13,7 @@
   --sg-bg-surface: #FCFCF9;         /* 核心承载面：暖瓷象牙白卡片 */
   --sg-bg-elevated: #FFFFFF;        /* 高阶浮层：通透暖瓷白 */
   --sg-bg-inset: #E2E5DB;           /* 凹槽底色：浅苔石槽（开关/分段/进度底） */
+  --sg-bg-inverse: #1B3628;         /* 深色反白浮层：气泡提示/批处理浮岛/深色胶囊 */
   --sg-bg-glass: rgba(252, 252, 249, 0.84);
   --sg-bg-overlay: rgba(22, 31, 26, 0.36);
 
@@ -158,6 +159,7 @@
   --sg-bg-surface: #1F2823;
   --sg-bg-elevated: #27322C;
   --sg-bg-inset: #0E1310;
+  --sg-bg-inverse: #283A30;
   --sg-bg-glass: rgba(31, 40, 35, 0.86);
   --sg-bg-overlay: rgba(7, 11, 9, 0.64);
 

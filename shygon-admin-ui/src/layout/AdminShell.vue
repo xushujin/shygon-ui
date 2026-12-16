@@ -1107,8 +1107,8 @@ const activeCrumb = computed(() => {
   transform: translateY(-50%);
   padding: 3px 8px;
   border-radius: 8px;
-  background: #1B3B2B;
-  color: #F4F7F3;
+  background: var(--sg-bg-inverse);
+  color: var(--sg-text-on-dark);
   font-family: var(--sg-font-mono);
   font-size: 11px;
   font-weight: 650;

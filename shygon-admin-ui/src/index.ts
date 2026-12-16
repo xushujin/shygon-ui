@@ -9,11 +9,13 @@ import _SButton from './components/SButton.vue'
 import _SCard from './components/SCard.vue'
 import _SDivider from './components/SDivider.vue'
 import _SKbd from './components/SKbd.vue'
+import _SCopyText from './components/SCopyText.vue'
 import _SSplitter from './components/SSplitter.vue'
 import _SWatermark from './components/SWatermark.vue'
 
-// 表单与数据录入 (15)
+// 表单与数据录入 (19)
 import _SInput from './components/SInput.vue'
+import _SAutoComplete from './components/SAutoComplete.vue'
 import _STextarea from './components/STextarea.vue'
 import _SSelect from './components/SSelect.vue'
 import _SCascader from './components/SCascader.vue'
@@ -42,6 +44,7 @@ import _STree from './components/STree.vue'
 import _STable from './components/STable.vue'
 import _SVirtualList from './components/SVirtualList.vue'
 import _SImagePreview from './components/SImagePreview.vue'
+import _SQRCode from './components/SQRCode.vue'
 import _SDescriptions from './components/SDescriptions.vue'
 import _SStatistic from './components/SStatistic.vue'
 import _STimeline from './components/STimeline.vue'
@@ -90,10 +93,12 @@ export const SButton = withInstall(_SButton, 'SButton')
 export const SCard = withInstall(_SCard, 'SCard')
 export const SDivider = withInstall(_SDivider, 'SDivider')
 export const SKbd = withInstall(_SKbd, 'SKbd')
+export const SCopyText = withInstall(_SCopyText, 'SCopyText')
 export const SSplitter = withInstall(_SSplitter, 'SSplitter')
 export const SWatermark = withInstall(_SWatermark, 'SWatermark')
 
 export const SInput = withInstall(_SInput, 'SInput')
+export const SAutoComplete = withInstall(_SAutoComplete, 'SAutoComplete')
 export const STextarea = withInstall(_STextarea, 'STextarea')
 export const SSelect = withInstall(_SSelect, 'SSelect')
 export const SCascader = withInstall(_SCascader, 'SCascader')
@@ -121,6 +126,7 @@ export const STree = withInstall(_STree, 'STree')
 export const STable = withInstall(_STable, 'STable')
 export const SVirtualList = withInstall(_SVirtualList, 'SVirtualList')
 export const SImagePreview = withInstall(_SImagePreview, 'SImagePreview')
+export const SQRCode = withInstall(_SQRCode, 'SQRCode')
 export const SDescriptions = withInstall(_SDescriptions, 'SDescriptions')
 export const SStatistic = withInstall(_SStatistic, 'SStatistic')
 export const STimeline = withInstall(_STimeline, 'STimeline')
@@ -170,7 +176,8 @@ export {
 export { useShygonConfig, setGlobalLocale, type ShygonConfigContext } from './composables/useConfig'
 export { confirmModal, type ConfirmModalOptions } from './composables/useConfirm'
 export { ShygonAdminResolver, type ShygonResolverOptions } from './resolver'
-export { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
+export { zhCN, zhTW, enUS, jaJP, type ShygonLocale } from '@shygon/tokens'
+export type { AutoCompleteOption } from './components/SAutoComplete.vue'
 export type { FormRule, FormRules } from './components/formContext'
 export type { TableColumn } from './components/STable.vue'
 
@@ -217,9 +224,11 @@ const componentsList = {
   SCard,
   SDivider,
   SKbd,
+  SCopyText,
   SSplitter,
   SWatermark,
   SInput,
+  SAutoComplete,
   STextarea,
   SSelect,
   SCascader,
@@ -246,6 +255,7 @@ const componentsList = {
   STable,
   SVirtualList,
   SImagePreview,
+  SQRCode,
   SDescriptions,
   SStatistic,
   STimeline,

@@ -17,8 +17,13 @@ export default defineConfig({
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
       name: 'ShygonMobileUI',
-      formats: ['es', 'cjs'],
-      fileName: (format) => (format === 'es' ? 'shygon-mobile-ui.mjs' : 'shygon-mobile-ui.cjs'),
+      formats: ['es', 'cjs', 'umd'],
+      fileName: (format) =>
+        format === 'es'
+          ? 'shygon-mobile-ui.mjs'
+          : format === 'cjs'
+            ? 'shygon-mobile-ui.cjs'
+            : 'shygon-mobile-ui.umd.js',
     },
     rollupOptions: {
       external: ['vue'],

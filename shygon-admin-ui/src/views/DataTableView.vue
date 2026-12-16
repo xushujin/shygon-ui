@@ -199,6 +199,7 @@ const batchArchive = async () => {
         selectable
         expandable
         striped
+        show-toolbar
         @row-click="openDetail"
       >
         <template #cell-name="{ row }">
@@ -361,8 +362,8 @@ const batchArchive = async () => {
   gap: 18px;
   padding: 10px 14px 10px 20px;
   border-radius: var(--sg-radius-pill);
-  background: #1B3B2B;
-  color: #F4F7F3;
+  background: var(--sg-bg-inverse);
+  color: var(--sg-text-on-dark);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 18px 36px -8px rgba(18, 37, 25, 0.55);
 }

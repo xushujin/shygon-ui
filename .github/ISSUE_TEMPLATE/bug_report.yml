@@ -1,0 +1,29 @@
+name: Bug Report
+description: 反馈组件缺陷、样式异常或类型问题
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: 所属包
+      options:
+        - "@shygon/admin-ui"
+        - "@shygon/mobile-ui"
+        - "@shygon/tokens"
+        - "@shygon/nuxt"
+        - "@shygon/cli"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: 请描述最小复现步骤与环境（Vue / Vite / 浏览器版本）
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为与实际表现
+    validations:
+      required: true

@@ -27,6 +27,8 @@ import _SmSlider from './components/SmSlider.vue'
 import _SmPicker from './components/SmPicker.vue'
 import _SmPickerGroup from './components/SmPickerGroup.vue'
 import _SmCalendar from './components/SmCalendar.vue'
+import _SmUploader from './components/SmUploader.vue'
+import _SmTreeSelect from './components/SmTreeSelect.vue'
 
 // 数据展示与图表 (22)
 import _SmAreaChart from './components/SmAreaChart.vue'
@@ -69,6 +71,7 @@ import _SmFloatingPanel from './components/SmFloatingPanel.vue'
 import _SmActionSheet from './components/SmActionSheet.vue'
 import _SmShareSheet from './components/SmShareSheet.vue'
 import _SmDialog from './components/SmDialog.vue'
+import _SmPopover from './components/SmPopover.vue'
 import _SmResult from './components/SmResult.vue'
 import _SmToast from './components/SmToast.vue'
 
@@ -94,6 +97,8 @@ export const SmSlider = withInstall(_SmSlider, 'SmSlider')
 export const SmPicker = withInstall(_SmPicker, 'SmPicker')
 export const SmPickerGroup = withInstall(_SmPickerGroup, 'SmPickerGroup')
 export const SmCalendar = withInstall(_SmCalendar, 'SmCalendar')
+export const SmUploader = withInstall(_SmUploader, 'SmUploader')
+export const SmTreeSelect = withInstall(_SmTreeSelect, 'SmTreeSelect')
 
 export const SmAreaChart = withInstall(_SmAreaChart, 'SmAreaChart')
 export const SmBarChart = withInstall(_SmBarChart, 'SmBarChart')
@@ -133,6 +138,7 @@ export const SmFloatingPanel = withInstall(_SmFloatingPanel, 'SmFloatingPanel')
 export const SmActionSheet = withInstall(_SmActionSheet, 'SmActionSheet')
 export const SmShareSheet = withInstall(_SmShareSheet, 'SmShareSheet')
 export const SmDialog = withInstall(_SmDialog, 'SmDialog')
+export const SmPopover = withInstall(_SmPopover, 'SmPopover')
 export const SmResult = withInstall(_SmResult, 'SmResult')
 export const SmToast = withInstall(_SmToast, 'SmToast')
 
@@ -146,7 +152,10 @@ export {
 export { useMobileConfig, type MobileConfigContext } from './composables/useMobileConfig'
 export { confirmDialog, type ConfirmDialogOptions } from './composables/useConfirmDialog'
 export { ShygonMobileResolver, type ShygonMobileResolverOptions } from './resolver'
-export { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
+export { zhCN, zhTW, enUS, jaJP, type ShygonLocale } from '@shygon/tokens'
+export type { UploadedImage } from './components/SmUploader.vue'
+export type { TreeSelectGroup } from './components/SmTreeSelect.vue'
+export type { MobilePopoverAction } from './components/SmPopover.vue'
 
 // Public Component Types
 export type { MobileIconName } from './components/SmIcon.vue'
@@ -204,6 +213,8 @@ const componentsList = {
   SmPicker,
   SmPickerGroup,
   SmCalendar,
+  SmUploader,
+  SmTreeSelect,
   SmAreaChart,
   SmBarChart,
   SmDonutChart,
@@ -240,6 +251,7 @@ const componentsList = {
   SmActionSheet,
   SmShareSheet,
   SmDialog,
+  SmPopover,
   SmResult,
   SmToast,
 }

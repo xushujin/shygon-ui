@@ -17,8 +17,13 @@ export default defineConfig({
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
       name: 'ShygonAdminUI',
-      formats: ['es', 'cjs'],
-      fileName: (format) => (format === 'es' ? 'shygon-admin-ui.mjs' : 'shygon-admin-ui.cjs'),
+      formats: ['es', 'cjs', 'umd'],
+      fileName: (format) =>
+        format === 'es'
+          ? 'shygon-admin-ui.mjs'
+          : format === 'cjs'
+            ? 'shygon-admin-ui.cjs'
+            : 'shygon-admin-ui.umd.js',
     },
     rollupOptions: {
       external: ['vue'],

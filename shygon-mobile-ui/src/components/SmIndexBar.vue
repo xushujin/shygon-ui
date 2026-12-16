@@ -149,8 +149,8 @@ const jumpTo = (letter: string) => {
   width: 46px;
   height: 46px;
   border-radius: 15px;
-  background: #203C2A;
-  color: #F7F3EA;
+  background: var(--sg-bg-inverse);
+  color: var(--sg-text-on-dark);
   font-size: 20px;
   font-weight: 750;
   display: flex;

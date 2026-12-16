@@ -26,16 +26,20 @@ try {
     'packages/tokens/dist/index.d.ts',
     'shygon-admin-ui/dist/shygon-admin-ui.mjs',
     'shygon-admin-ui/dist/shygon-admin-ui.cjs',
+    'shygon-admin-ui/dist/shygon-admin-ui.umd.js',
     'shygon-admin-ui/dist/style.css',
     'shygon-admin-ui/dist/es/index.mjs',
     'shygon-admin-ui/dist/types/index.d.ts',
     'shygon-admin-ui/dist/types/global.d.ts',
     'shygon-mobile-ui/dist/shygon-mobile-ui.mjs',
     'shygon-mobile-ui/dist/shygon-mobile-ui.cjs',
+    'shygon-mobile-ui/dist/shygon-mobile-ui.umd.js',
     'shygon-mobile-ui/dist/style.css',
     'shygon-mobile-ui/dist/es/index.mjs',
     'shygon-mobile-ui/dist/types/index.d.ts',
     'shygon-mobile-ui/dist/types/global.d.ts',
+    'packages/nuxt/dist/index.js',
+    'packages/nuxt/dist/index.d.ts',
   ]
   for (const rel of checks) {
     if (!existsSync(join(root, rel))) {
@@ -71,11 +75,11 @@ import * as tokens from '${join(appDir, 'pkg-tokens/dist/index.js')}'
 import * as admin from '${join(appDir, 'pkg-admin/dist/shygon-admin-ui.mjs')}'
 import * as mobile from '${join(appDir, 'pkg-mobile/dist/shygon-mobile-ui.mjs')}'
 
-if (!tokens.zhCN || !tokens.enUS) throw new Error('Missing tokens locales')
-for (const k of ['SButton', 'SForm', 'STable', 'SVirtualList', 'SDateRangePicker', 'SConfigProvider', 'confirmModal', 'ShygonAdminResolver', 'ShygonAdminUI']) {
+if (!tokens.zhCN || !tokens.zhTW || !tokens.enUS || !tokens.jaJP) throw new Error('Missing tokens locales')
+for (const k of ['SButton', 'SForm', 'STable', 'SVirtualList', 'SDateRangePicker', 'SAutoComplete', 'SCopyText', 'SQRCode', 'SConfigProvider', 'confirmModal', 'ShygonAdminResolver', 'ShygonAdminUI']) {
   if (!admin[k]) throw new Error('Missing admin export: ' + k)
 }
-for (const k of ['SmButton', 'SmTabBar', 'SmList', 'SmPickerGroup', 'SmConfigProvider', 'confirmDialog', 'ShygonMobileResolver', 'ShygonMobileUI']) {
+for (const k of ['SmButton', 'SmTabBar', 'SmList', 'SmPickerGroup', 'SmUploader', 'SmTreeSelect', 'SmPopover', 'SmConfigProvider', 'confirmDialog', 'ShygonMobileResolver', 'ShygonMobileUI']) {
   if (!mobile[k]) throw new Error('Missing mobile export: ' + k)
 }
 console.log('   Verified ESM exports: tokens + admin (' + Object.keys(admin).length + ' exports) + mobile (' + Object.keys(mobile).length + ' exports)')

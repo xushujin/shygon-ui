@@ -4,12 +4,12 @@ export interface ShygonResolverOptions {
 }
 
 const ADMIN_COMPONENTS = new Set([
-  'SIcon', 'SButton', 'SCard', 'SDivider', 'SKbd', 'SSplitter', 'SWatermark',
-  'SInput', 'STextarea', 'SSelect', 'SCascader', 'STransfer', 'SCheckbox',
+  'SIcon', 'SButton', 'SCard', 'SDivider', 'SKbd', 'SCopyText', 'SSplitter', 'SWatermark',
+  'SInput', 'SAutoComplete', 'STextarea', 'SSelect', 'SCascader', 'STransfer', 'SCheckbox',
   'SRadioGroup', 'SSwitch', 'SInputNumber', 'SSlider', 'SRate', 'SDatePicker',
   'SDateRangePicker', 'STimePicker', 'SColorPicker', 'SUpload', 'SForm', 'SFormItem',
   'SBadge', 'STag', 'SAvatar', 'SProgress', 'SCollapse', 'STree', 'STable', 'SVirtualList',
-  'SImagePreview', 'SDescriptions', 'SStatistic', 'STimeline', 'SEmpty',
+  'SImagePreview', 'SQRCode', 'SDescriptions', 'SStatistic', 'STimeline', 'SEmpty',
   'SSkeleton', 'STooltip', 'SSparkline', 'SChartArea', 'SBarChart',
   'SDonutChart', 'SRadarChart', 'SHeatmapChart', 'SFunnelChart', 'SGaugeChart',
   'SSegmented', 'STabs', 'SPageTabs', 'SBreadcrumb', 'SSteps', 'SDropdown',

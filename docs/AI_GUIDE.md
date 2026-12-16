@@ -9,9 +9,11 @@
 
 1. **Framework**: Vue `>= 3.4` (`<script setup lang="ts">`) + TypeScript `>= 5.0`. Zero third-party UI or chart library dependencies.
 2. **Packages**:
-   - `@shygon/tokens` — Shared CSS custom properties & theme manager (`applyTheme`, `getInitialTheme`).
-   - `@shygon/admin-ui` — Web Admin UI (**62 `S*` components + `SAdminShell`**). Import CSS via `import '@shygon/admin-ui/style.css'`.
-   - `@shygon/mobile-ui` — Mobile H5 UI (**56 `Sm*` components**). Import CSS via `import '@shygon/mobile-ui/style.css'`.
+   - `@shygon/tokens` — Shared CSS custom properties, 4 locales (`zhCN`/`zhTW`/`enUS`/`jaJP`), & theme manager (`applyTheme`, `getInitialTheme`).
+   - `@shygon/admin-ui` — Web Admin UI (**72 components including `SAdminShell`**). Import CSS via `import '@shygon/admin-ui/style.css'`.
+   - `@shygon/mobile-ui` — Mobile H5 UI (**62 `Sm*` components**). Import CSS via `import '@shygon/mobile-ui/style.css'`.
+   - `@shygon/nuxt` — Official Nuxt 3 integration module (`modules: ['@shygon/nuxt']`).
+   - `@shygon/cli` — CLI (`npx @shygon/cli init` / `doctor`).
    - Note: Both `@shygon/admin-ui/style.css` and `@shygon/mobile-ui/style.css` already bundle `@shygon/tokens/all.css`. Do NOT import raw component `.vue` paths from `node_modules`.
 3. **Color & Surface Discipline (NEVER Violate)**:
    - **NEVER** hardcode `#ffffff`, `#000000`, cold Tailwind grays (`#f8fafc`, `#1e293b`), or generic tech-blue (`#3b82f6`).
@@ -73,21 +75,21 @@ Tree-shaking named import (`import { SButton, SCard } from '@shygon/admin-ui'`) 
 
 ## 3. Verified Export Whitelist & Key Contracts — `@shygon/admin-ui`
 
-### Components (66 + `SAdminShell`)
-- **General (7)**: `SIcon`, `SButton`, `SCard`, `SDivider`, `SKbd`, `SSplitter`, `SWatermark`
-- **Form (17)**: `SForm`, `SFormItem`, `SInput`, `STextarea`, `SSelect`, `SCascader`, `STransfer`, `SCheckbox`, `SRadioGroup`, `SSwitch`, `SInputNumber`, `SSlider`, `SRate`, `SDatePicker`, `STimePicker`, `SColorPicker`, `SUpload`
-- **Data Display & Charts (22)**: `STable`, `SBadge`, `STag`, `SAvatar`, `SProgress`, `SCollapse`, `STree`, `SImagePreview`, `SDescriptions`, `SStatistic`, `STimeline`, `SEmpty`, `SSkeleton`, `STooltip`, `SSparkline`, `SChartArea`, `SBarChart`, `SDonutChart`, `SRadarChart`, `SHeatmapChart`, `SFunnelChart`, `SGaugeChart`
-- **Navigation, Tabs & Theme (12 + Layout)**: `SConfigProvider`, `SAdminShell`, `SPageTabs`, `SSegmented`, `STabs`, `SBreadcrumb`, `SSteps`, `SDropdown`, `SPagination`, `SBackTop`, `STour`, `SCommandPalette`, `SThemeCustomizer`
+### Components (72 including `SAdminShell`)
+- **General (8)**: `SIcon`, `SButton`, `SCard`, `SDivider`, `SKbd`, `SCopyText`, `SSplitter`, `SWatermark`
+- **Form (19)**: `SForm`, `SFormItem`, `SInput`, `SAutoComplete`, `STextarea`, `SSelect`, `SCascader`, `STransfer`, `SCheckbox`, `SRadioGroup`, `SSwitch`, `SInputNumber`, `SSlider`, `SRate`, `SDatePicker`, `SDateRangePicker`, `STimePicker`, `SColorPicker`, `SUpload`
+- **Data Display & Charts (24)**: `STable`, `SVirtualList`, `SQRCode`, `SBadge`, `STag`, `SAvatar`, `SProgress`, `SCollapse`, `STree`, `SImagePreview`, `SDescriptions`, `SStatistic`, `STimeline`, `SEmpty`, `SSkeleton`, `STooltip`, `SSparkline`, `SChartArea`, `SBarChart`, `SDonutChart`, `SRadarChart`, `SHeatmapChart`, `SFunnelChart`, `SGaugeChart`
+- **Navigation, Tabs & Theme (13)**: `SAdminShell`, `SConfigProvider`, `SPageTabs`, `SSegmented`, `STabs`, `SBreadcrumb`, `SSteps`, `SDropdown`, `SPagination`, `SBackTop`, `STour`, `SCommandPalette`, `SThemeCustomizer`
 - **Feedback (8)**: `SAlert`, `SModal`, `SDrawer`, `SPopconfirm`, `SResult`, `SSpin`, `SToastContainer`, `SNotificationContainer`
 
 ### Composables, Imperative APIs & Auto-Import Resolver
 - `useTheme()` → `{ theme: Ref<'light' | 'dark'>, setTheme(t), toggleTheme() }`
-- `useShygonConfig()` → `{ locale, size, reducedMotion, setLocale('zh-CN' | 'en-US') }`
+- `useShygonConfig()` → `{ locale, size, reducedMotion, setLocale('zh-CN' | 'zh-TW' | 'en-US' | 'ja-JP') }`
 - `useToast()` → `{ toasts, push({ title, description?, tone?: 'primary'|'success'|'warning'|'danger'|'info', duration? }), remove(id) }`
 - `useNotification()` → `{ items, notify({ title, message, tone?: 'primary'|'success'|'warning'|'danger', actionLabel?, onAction?, duration? }), close(id) }`
 - `confirmModal({ title, content, danger?, confirmText?, cancelText?, onOk?: () => Promise<void> | void })` → `Promise<boolean>`
 - `ShygonAdminResolver({ importStyle?: boolean })` — Official `unplugin-vue-components` resolver
-- `zhCN` / `enUS` — Built-in locale packs for `<SConfigProvider>`
+- `zhCN` / `zhTW` / `enUS` / `jaJP` — Built-in 4-language locale packs for `<SConfigProvider>`
 
 ### High-Frequency Prop / `v-model` Signatures
 ```ts
@@ -142,16 +144,16 @@ Tree-shaking named import (`import { SButton, SCard } from '@shygon/admin-ui'`) 
 
 ## 4. Verified Export Whitelist & Key Contracts — `@shygon/mobile-ui`
 
-### Components (58)
+### Components (62)
 - **Basic (7)**: `SmIcon`, `SmButton`, `SmCard`, `SmTag`, `SmBadge`, `SmDivider`, `SmGrid`
-- **Form (13)**: `SmField`, `SmSearchBar`, `SmPasscodeInput`, `SmSignature`, `SmCascader`, `SmSwitch`, `SmStepper`, `SmCheckbox`, `SmRadioGroup`, `SmRate`, `SmSlider`, `SmPicker`, `SmCalendar`
+- **Form (16)**: `SmField`, `SmSearchBar`, `SmPasscodeInput`, `SmSignature`, `SmCascader`, `SmUploader`, `SmTreeSelect`, `SmSwitch`, `SmStepper`, `SmCheckbox`, `SmRadioGroup`, `SmRate`, `SmSlider`, `SmPicker`, `SmPickerGroup`, `SmCalendar`
 - **Display & Charts (23)**: `SmList`, `SmAreaChart`, `SmBarChart`, `SmDonutChart`, `SmGaugeChart`, `SmRadarChart`, `SmHeatmapChart`, `SmFunnelChart`, `SmSparkline`, `SmCarousel`, `SmPullRefresh`, `SmImagePreview`, `SmCountDown`, `SmCell`, `SmCellGroup`, `SmProgressRing`, `SmLikeButton`, `SmSkeleton`, `SmCollapse`, `SmSwipeCell`, `SmSteps`, `SmEmpty`, `SmNoticeBar`
 - **Navigation & Config (8)**: `SmConfigProvider`, `SmNavBar`, `SmTabs`, `SmSegmented`, `SmTabBar`, `SmIndexBar`, `SmFab`, `SmBackTop`
-- **Feedback (7)**: `SmSheet`, `SmFloatingPanel`, `SmActionSheet`, `SmShareSheet`, `SmDialog`, `SmResult`, `SmToast`
+- **Feedback (8)**: `SmSheet`, `SmFloatingPanel`, `SmActionSheet`, `SmShareSheet`, `SmDialog`, `SmPopover`, `SmResult`, `SmToast`
 
 ### Composables, Imperative APIs & Auto-Import Resolver
 - `useTheme()` → `{ theme, setTheme, toggleTheme }`
-- `useMobileConfig()` → `{ locale, reducedMotion, setLocale('zh-CN' | 'en-US') }`
+- `useMobileConfig()` → `{ locale, reducedMotion, setLocale('zh-CN' | 'zh-TW' | 'en-US' | 'ja-JP') }`
 - `useMobileToast()` → `{ state, show(message: string, tone?: 'forest'|'amber'|'clay', duration?: number) }`
 - `confirmDialog({ title, message, confirmText?, cancelText?, onOk?: () => Promise<void> | void })` → `Promise<boolean>`
 - `ShygonMobileResolver({ importStyle?: boolean })` — Official `unplugin-vue-components` resolver

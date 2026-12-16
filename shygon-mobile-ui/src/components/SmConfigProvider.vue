@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { zhCN, enUS, type ShygonLocale } from '@shygon/tokens'
-import { provideMobileConfig } from '../composables/useMobileConfig'
+import type { ShygonLocale } from '@shygon/tokens'
+import {
+  provideMobileConfig,
+  resolveMobileLocale,
+  type MobileLocaleCode,
+} from '../composables/useMobileConfig'
 
 const props = withDefaults(
   defineProps<{
-    locale?: ShygonLocale | 'zh-CN' | 'en-US'
+    locale?: ShygonLocale | MobileLocaleCode
     reducedMotion?: boolean
   }>(),
   {
@@ -14,15 +18,12 @@ const props = withDefaults(
   },
 )
 
-const resolveLocale = (val: ShygonLocale | 'zh-CN' | 'en-US'): ShygonLocale =>
-  typeof val === 'string' ? (val === 'en-US' ? enUS : zhCN) : val
-
-const localeRef = ref<ShygonLocale>(resolveLocale(props.locale))
+const localeRef = ref<ShygonLocale>(resolveMobileLocale(props.locale))
 const motionRef = ref(props.reducedMotion)
 
 watch(
   () => props.locale,
-  (val) => (localeRef.value = resolveLocale(val)),
+  (val) => (localeRef.value = resolveMobileLocale(val)),
 )
 watch(
   () => props.reducedMotion,

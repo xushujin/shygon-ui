@@ -23,6 +23,8 @@ declare module 'vue' {
     SmPicker: typeof ShygonMobile.SmPicker
     SmPickerGroup: typeof ShygonMobile.SmPickerGroup
     SmCalendar: typeof ShygonMobile.SmCalendar
+    SmUploader: typeof ShygonMobile.SmUploader
+    SmTreeSelect: typeof ShygonMobile.SmTreeSelect
     SmAreaChart: typeof ShygonMobile.SmAreaChart
     SmBarChart: typeof ShygonMobile.SmBarChart
     SmDonutChart: typeof ShygonMobile.SmDonutChart
@@ -59,6 +61,7 @@ declare module 'vue' {
     SmActionSheet: typeof ShygonMobile.SmActionSheet
     SmShareSheet: typeof ShygonMobile.SmShareSheet
     SmDialog: typeof ShygonMobile.SmDialog
+    SmPopover: typeof ShygonMobile.SmPopover
     SmResult: typeof ShygonMobile.SmResult
     SmToast: typeof ShygonMobile.SmToast
   }

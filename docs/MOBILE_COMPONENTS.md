@@ -1,6 +1,6 @@
 # `@shygon/mobile-ui` 组件 API 速查手册
 
-> 共 **56 个移动端 H5 组件 + 2 个 Composable**，全量遵循 Flat 2.0 统一暖瓷质感、44px+ 拇指触控热区与全面屏安全区适配。
+> 共 **62 个移动端 H5 组件 + 3 个 Composable + `confirmDialog` + `ShygonMobileResolver`**，全量遵循 Flat 2.0 统一暖瓷质感、拇指触控热区与全面屏安全区适配。
 
 ## 一、基础与布局（7）
 
@@ -14,10 +14,13 @@
 | `SmDivider` | 移动端细分割线 | `dashed` |
 | `SmGrid` | 3/4 列触感方圆宫格导航 | `items: GridTile[]`, `columns` (`3`/`4`), `@select` |
 
-## 二、表单与手势录入（13）
+## 二、表单与手势录入（16）
 
 | 组件 | 说明 | 核心 Props / v-model |
 | :--- | :--- | :--- |
+| `SmUploader` | 九宫格多图上传与实时预览删除 | `v-model: UploadedImage[]`, `maxCount` |
+| `SmTreeSelect` | 左右双栏分类选择器 | `v-model: string`, `groups: TreeSelectGroup[]`, `height` |
+| `SmPickerGroup` | 多列联动组合滚轮选择器 | `v-model:open`, `v-model: string[]`, `columns: PickerColumn[]`, `title` |
 | `SmField` | 凹槽暖光输入框（支持微震校验） | `v-model`, `label`, `placeholder`, `clearable`, `maxlength`, `error` |
 | `SmSearchBar` | 胶囊搜索栏（聚焦展示取消按钮） | `v-model`, `placeholder`, `showCancel`, `@search`/`@cancel` |
 | `SmPasscodeInput` | 6 位验证码框 + 自研安全数字键盘 | `v-model`, `length`, `masked`, `teleport`, `@complete` |
@@ -32,10 +35,11 @@
 | `SmPicker` | 底部弹出列表选择器 | `v-model:open`, `v-model: string`, `options: PickerOption[]`, `title` |
 | `SmCalendar` | 底部弹出区间选择日历 | `v-model:open`, `v-model: [string, string]` |
 
-## 三、数据展示与 8 套触控图表（22）
+## 三、数据展示与 8 套触控图表（23）
 
 | 组件 | 说明 | 核心 Props / 交互 |
 | :--- | :--- | :--- |
+| `SmList` | `IntersectionObserver` 触底上拉加载更多列表 | `v-model:loading`, `v-model:error`, `finished`, `@load` |
 | `SmAreaChart` | 触控滑动面积图（按住曲线左右滑动读数） | `data: MobileChartPoint[]`, `title`, `unit` |
 | `SmBarChart` | 凹槽圆角柱状图（点击单柱高亮） | `data: MobileBarDatum[]`, `unit` |
 | `SmDonutChart` | 交互环形占比图（点击圆环/图例联动） | `data: MobileDonutSlice[]`, `centerLabel` |
@@ -58,10 +62,12 @@
 | `SmEmpty` | 茶芽插画空状态 | `title`, `description` |
 | `SmNoticeBar` | 可关闭温暖通告栏 | `text`, `tone` (`amber`/`primary`), `closable` |
 
-## 四、导航、反馈与弹层（14）& Composables（2）
+## 四、导航、配置、反馈与弹层（16）& Composables
 
 | 组件 | 说明 | 核心 Props / 特性 |
 | :--- | :--- | :--- |
+| `SmConfigProvider` | 移动端 4 语言与减弱动效全局上下文 | `locale` (`zh-CN`/`zh-TW`/`en-US`/`ja-JP`), `reducedMotion` |
+| `SmPopover` | 深松色气泡快捷操作菜单 | `actions: MobilePopoverAction[]`, `align`, `@select` |
 | `SmNavBar` | 毛玻璃吸顶导航栏 | `title`, `showBack`, `rightText`, `@back`/`@right` |
 | `SmTabs` | 凹槽暖瓷滑动分类标签栏 | `v-model`, `items: MobileTabOption[]` |
 | `SmSegmented` | 弹簧滑动分段控制器 | `v-model`, `options: MobileSegment[]` |
