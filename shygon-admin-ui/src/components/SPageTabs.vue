@@ -67,9 +67,9 @@ const isGliding = ref(false)
 const arrivedId = ref(props.activeId)
 const arrivalKey = ref<Record<string, number>>({})
 
-const menuOpen = ref(false)
-const ctxMenu = ref<{ x: number; y: number; tabId: string } | null>(null)
-const menuRef = ref<HTMLElement | null>(null)
+const floatingMenu = ref<{ x: number; y: number; tabId: string; source: 'ctx' | 'btn' } | null>(null)
+const batchBtnRef = ref<HTMLElement | null>(null)
+const floatPanelRef = ref<HTMLElement | null>(null)
 
 let glideTimer: number | null = null
 let arriveTimer: number | null = null
@@ -116,30 +116,47 @@ watch(
 
 watch(() => props.tabs.map((t) => t.id).join(','), syncPill)
 
+const openMenuAt = (rect: DOMRect, tabId: string, source: 'ctx' | 'btn') => {
+  const menuW = 128
+  const menuH = 190
+  const preferX = source === 'btn' ? rect.right - menuW : rect.left
+  const x = Math.max(10, Math.min(preferX, window.innerWidth - menuW - 10))
+  // Always anchor cleanly below the tab / button so neither is ever covered
+  const y = Math.min(rect.bottom + 8, window.innerHeight - menuH - 10)
+  floatingMenu.value = { x, y, tabId, source }
+}
+
 const onContextMenu = (e: MouseEvent, tab: WorkspaceTab) => {
   e.preventDefault()
-  const menuW = 204
-  const menuH = 240
   const tabRect = (e.currentTarget as HTMLElement).getBoundingClientRect()
-  const x = Math.max(10, Math.min(tabRect.left, window.innerWidth - menuW - 10))
-  // Always anchor cleanly below the tab so the right-clicked tab is never covered
-  const y = Math.min(tabRect.bottom + 8, window.innerHeight - menuH - 10)
-  ctxMenu.value = { x, y, tabId: tab.id }
-  menuOpen.value = false
+  openMenuAt(tabRect, tab.id, 'ctx')
+}
+
+const toggleBatchMenu = () => {
+  if (floatingMenu.value?.source === 'btn') {
+    floatingMenu.value = null
+    return
+  }
+  const rect = batchBtnRef.value?.getBoundingClientRect()
+  if (rect) openMenuAt(rect, props.activeId, 'btn')
 }
 
 const onKeyDown = (e: KeyboardEvent) => {
   if (e.key === 'Escape') {
-    ctxMenu.value = null
-    menuOpen.value = false
+    floatingMenu.value = null
   }
 }
 
 const closeMenus = (e: MouseEvent) => {
-  ctxMenu.value = null
-  if (menuOpen.value && menuRef.value && !menuRef.value.contains(e.target as Node)) {
-    menuOpen.value = false
-  }
+  const t = e.target as Node
+  if (batchBtnRef.value?.contains(t)) return
+  if (floatPanelRef.value?.contains(t)) return
+  floatingMenu.value = null
+}
+
+const runMenuAction = (fn: () => void) => {
+  fn()
+  floatingMenu.value = null
 }
 
 let ro: ResizeObserver | null = null
@@ -231,7 +248,7 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
     </div>
 
     <!-- Right Quick Controls -->
-    <div ref="menuRef" class="s-ptabs__ops">
+    <div class="s-ptabs__ops">
       <button
         type="button"
         class="s-ptabs__op"
@@ -242,92 +259,76 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
         <SIcon name="refresh" :size="14" />
       </button>
 
-      <div class="s-ptabs__dd">
-        <button
-          type="button"
-          class="s-ptabs__op"
-          title="标签批量操作"
-          aria-label="标签操作菜单"
-          @click.stop="menuOpen = !menuOpen"
-        >
-          <SIcon name="chevron-down" :size="14" />
-        </button>
-
-        <Transition name="sg-modal">
-          <div v-if="menuOpen" class="s-ptabs__float s-ptabs__menu" role="menu">
-            <div class="s-ptabs__float-head">
-              <span class="s-ptabs__float-dot" />
-              <span>{{ targetTab(activeId)?.label ?? '标签操作' }}</span>
-            </div>
-            <button type="button" class="s-ptabs__act" @click="(menuOpen = false), emit('refresh', activeId)">
-              <span class="s-ptabs__tile is-primary"><SIcon name="refresh" :size="13" /></span>
-              <span>刷新当前页</span>
-            </button>
-            <button
-              v-if="!targetTab(activeId)?.affix"
-              type="button"
-              class="s-ptabs__act"
-              @click="(menuOpen = false), emit('close', activeId)"
-            >
-              <span class="s-ptabs__tile is-neutral"><SIcon name="x" :size="13" /></span>
-              <span>关闭当前标签</span>
-            </button>
-            <button type="button" class="s-ptabs__act" @click="(menuOpen = false), emit('closeOthers', activeId)">
-              <span class="s-ptabs__tile is-mist"><SIcon name="layers" :size="13" /></span>
-              <span>关闭其他标签</span>
-            </button>
-            <button type="button" class="s-ptabs__act" @click="(menuOpen = false), emit('closeRight', activeId)">
-              <span class="s-ptabs__tile is-amber"><SIcon name="chevron-right" :size="13" /></span>
-              <span>关闭右侧标签</span>
-            </button>
-            <div class="s-ptabs__sep" />
-            <button type="button" class="s-ptabs__act is-danger" @click="(menuOpen = false), emit('closeAll')">
-              <span class="s-ptabs__tile is-clay"><SIcon name="trash" :size="13" /></span>
-              <span>关闭全部（保留首页）</span>
-            </button>
-          </div>
-        </Transition>
-      </div>
+      <button
+        ref="batchBtnRef"
+        type="button"
+        class="s-ptabs__op"
+        title="标签批量操作"
+        aria-label="标签操作菜单"
+        @click.stop="toggleBatchMenu"
+      >
+        <SIcon name="chevron-down" :size="14" />
+      </button>
     </div>
 
-    <!-- Mobile-Inspired Frosted Floating Context Menu -->
+    <!-- Single Unified Fully-Transparent Floating Pill Stack (shared by right-click & batch button) -->
     <Teleport to="body">
       <Transition name="sg-modal">
         <div
-          v-if="ctxMenu"
-          class="s-ptabs__float s-ptabs__ctx"
-          :style="{ left: `${ctxMenu.x}px`, top: `${ctxMenu.y}px` }"
+          v-if="floatingMenu"
+          :key="`${floatingMenu.source}-${floatingMenu.tabId}`"
+          ref="floatPanelRef"
+          class="s-ptabs__float"
+          :style="{ left: `${floatingMenu.x}px`, top: `${floatingMenu.y}px` }"
           role="menu"
         >
-          <div class="s-ptabs__float-head">
-            <span class="s-ptabs__float-dot" />
-            <span>{{ targetTab(ctxMenu.tabId)?.label }}</span>
-          </div>
-          <button type="button" class="s-ptabs__act" @click="emit('refresh', ctxMenu.tabId)">
+          <button
+            type="button"
+            class="s-ptabs__pill"
+            style="--pill-i: 0"
+            @click="runMenuAction(() => emit('refresh', floatingMenu!.tabId))"
+          >
             <span class="s-ptabs__tile is-primary"><SIcon name="refresh" :size="13" /></span>
-            <span>刷新此标签</span>
+            <span>刷新</span>
           </button>
           <button
-            v-if="!targetTab(ctxMenu.tabId)?.affix"
+            v-if="floatingMenu.source === 'ctx' && !targetTab(floatingMenu.tabId)?.affix"
             type="button"
-            class="s-ptabs__act"
-            @click="emit('close', ctxMenu.tabId)"
+            class="s-ptabs__pill"
+            style="--pill-i: 1"
+            @click="runMenuAction(() => emit('close', floatingMenu!.tabId))"
           >
             <span class="s-ptabs__tile is-neutral"><SIcon name="x" :size="13" /></span>
-            <span>关闭此标签</span>
+            <span>关闭当前</span>
           </button>
-          <button type="button" class="s-ptabs__act" @click="emit('closeOthers', ctxMenu.tabId)">
+          <button
+            type="button"
+            class="s-ptabs__pill"
+            style="--pill-i: 2"
+            @click="runMenuAction(() => emit('closeOthers', floatingMenu!.tabId))"
+          >
             <span class="s-ptabs__tile is-mist"><SIcon name="layers" :size="13" /></span>
-            <span>关闭其他标签</span>
+            <span>关闭其他</span>
           </button>
-          <button type="button" class="s-ptabs__act" @click="emit('closeRight', ctxMenu.tabId)">
+          <button
+            v-if="floatingMenu.source === 'btn'"
+            type="button"
+            class="s-ptabs__pill"
+            style="--pill-i: 3"
+            @click="runMenuAction(() => emit('closeRight', floatingMenu!.tabId))"
+          >
             <span class="s-ptabs__tile is-amber"><SIcon name="chevron-right" :size="13" /></span>
-            <span>关闭右侧标签</span>
+            <span>关闭右侧</span>
           </button>
-          <div class="s-ptabs__sep" />
-          <button type="button" class="s-ptabs__act is-danger" @click="emit('closeAll')">
+          <button
+            v-if="floatingMenu.source === 'btn'"
+            type="button"
+            class="s-ptabs__pill is-danger"
+            style="--pill-i: 4"
+            @click="runMenuAction(() => emit('closeAll'))"
+          >
             <span class="s-ptabs__tile is-clay"><SIcon name="trash" :size="13" /></span>
-            <span>全部关闭</span>
+            <span>关闭全部</span>
           </button>
         </div>
       </Transition>
@@ -538,109 +539,85 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 .s-ptabs__op:hover { color: var(--sg-primary-600); }
 .s-ptabs__op:active { transform: scale(0.9) rotate(45deg); }
 
-.s-ptabs__dd { position: relative; }
-
-/* Translucent Frosted Glass Floating Menu */
+/* 100% Transparent Floating Container — Individual Tactile Action Pills */
 .s-ptabs__float {
-  min-width: 196px;
-  padding: 7px;
-  border-radius: 16px;
-  background: rgba(252, 252, 249, 0.46);
-  backdrop-filter: blur(24px) saturate(1.45);
-  -webkit-backdrop-filter: blur(24px) saturate(1.45);
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    0 18px 42px -10px rgba(24, 38, 30, 0.20),
-    0 2px 8px rgba(24, 38, 30, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-:global([data-theme="dark"]) .s-ptabs__float {
-  background: rgba(24, 32, 27, 0.48);
-  border-color: rgba(240, 250, 244, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(240, 250, 244, 0.14),
-    0 20px 44px -10px rgba(0, 0, 0, 0.55);
-}
-
-.s-ptabs__menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: var(--sg-z-dropdown);
-}
-
-.s-ptabs__ctx {
   position: fixed;
   z-index: var(--sg-z-modal);
-}
-
-.s-ptabs__float-head {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 9px 7px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--sg-text-tertiary);
-  border-bottom: 1px solid var(--sg-border-subtle);
-  margin-bottom: 2px;
-}
-
-.s-ptabs__float-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--sg-primary-500);
-}
-
-.s-ptabs__act {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  padding: 6px 8px;
-  border-radius: 10px;
-  border: 1px solid transparent;
+  width: 128px;
+  padding: 0;
   background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.s-ptabs__pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--sg-border-default);
+  background: var(--sg-bg-glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   color: var(--sg-text-primary);
   font-family: var(--sg-font-sans);
   font-size: 12.5px;
   font-weight: 600;
-  text-align: left;
+  white-space: nowrap;
   cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 var(--sg-rim-light),
+    0 8px 20px -6px rgba(24, 38, 30, 0.22),
+    0 2px 5px rgba(24, 38, 30, 0.08);
+  animation: s-pill-cascade 260ms var(--sg-ease-spring) calc(var(--pill-i, 0) * 32ms) both;
   transition:
-    background-color 140ms,
-    border-color 140ms,
-    transform 150ms var(--sg-ease-spring);
+    transform 160ms var(--sg-ease-spring),
+    border-color 150ms,
+    box-shadow 160ms;
 }
-.s-ptabs__act:hover {
-  background: rgba(255, 255, 255, 0.55);
-  border-color: rgba(255, 255, 255, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--sg-shadow-xs);
+
+.s-ptabs__pill:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  border-color: var(--sg-primary-300);
+  box-shadow:
+    inset 0 1px 0 var(--sg-rim-light),
+    0 12px 24px -6px rgba(24, 38, 30, 0.26);
 }
-:global([data-theme="dark"]) .s-ptabs__act:hover {
-  background: rgba(240, 250, 244, 0.10);
-  border-color: rgba(240, 250, 244, 0.14);
+
+.s-ptabs__pill:active {
+  transform: scale(0.95);
 }
-.s-ptabs__act:active {
-  transform: scale(0.97);
-}
-.s-ptabs__act.is-danger {
+
+.s-ptabs__pill.is-danger {
   color: var(--sg-clay-600);
 }
-.s-ptabs__act.is-danger:hover {
-  background: var(--sg-clay-grad);
+.s-ptabs__pill.is-danger:hover {
   border-color: var(--sg-clay-border);
+  background: var(--sg-clay-grad);
+}
+
+@keyframes s-pill-cascade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .s-ptabs__tile {
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -652,12 +629,6 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 .s-ptabs__tile.is-mist { background: var(--sg-mist-soft); color: var(--sg-mist-600); }
 .s-ptabs__tile.is-amber { background: var(--sg-amber-grad); color: var(--sg-amber-600); }
 .s-ptabs__tile.is-clay { background: var(--sg-clay-grad); color: var(--sg-clay-600); }
-
-.s-ptabs__sep {
-  height: 1px;
-  margin: 3px 6px;
-  background: var(--sg-border-subtle);
-}
 
 .ptab-enter-active,
 .ptab-leave-active {

@@ -15,6 +15,9 @@
   --sg-bg-inset: #E2E5DB;           /* 凹槽底色：浅苔石槽（开关/分段/进度底） */
   --sg-bg-inverse: #1B3628;         /* 深色反白浮层：气泡提示/批处理浮岛/深色胶囊 */
   --sg-bg-glass: rgba(252, 252, 249, 0.84);
+  --sg-float-glass-bg: rgba(243, 244, 238, 0.28);
+  --sg-float-glass-border: rgba(255, 255, 255, 0.72);
+  --sg-float-glass-hover: rgba(255, 255, 255, 0.56);
   --sg-bg-overlay: rgba(22, 31, 26, 0.36);
 
   /* ── Primary Brand: 暖茶森绿 (Refined Tea-Pine Forest) ─────────────────── */
@@ -163,6 +166,9 @@
   --sg-bg-inset: #0E1310;
   --sg-bg-inverse: #283A30;
   --sg-bg-glass: rgba(31, 40, 35, 0.86);
+  --sg-float-glass-bg: rgba(18, 25, 21, 0.38);
+  --sg-float-glass-border: rgba(240, 250, 244, 0.16);
+  --sg-float-glass-hover: rgba(240, 250, 244, 0.10);
   --sg-bg-overlay: rgba(7, 11, 9, 0.64);
 
   --sg-primary-50: rgba(79, 160, 118, 0.12);
