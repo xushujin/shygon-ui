@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 import { useScrollLock } from '../utils/scrollLock'
 
 export interface ActionSheetItem {
@@ -20,7 +19,7 @@ const props = defineProps<{
   teleport?: string | HTMLElement
 }>()
 
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
 
 const emit = defineEmits<{ select: [key: string] }>()
 
@@ -63,7 +62,7 @@ const pick = (key: string) => {
 
 <style scoped>
 .sm-as-mask {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: auto;
   z-index: 75;

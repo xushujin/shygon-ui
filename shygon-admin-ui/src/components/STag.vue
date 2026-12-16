@@ -74,7 +74,7 @@ const emit = defineEmits<{
 .s-tag--md { font-size: 12.5px; padding: 6px 10px; }
 .s-tag.is-round { border-radius: var(--sg-radius-pill); }
 
-.s-tag--primary { background: var(--sg-primary-soft); color: var(--sg-primary-600); border-color: rgba(60, 115, 81, 0.16); }
+.s-tag--primary { background: var(--sg-primary-soft); color: var(--sg-primary-600); border-color: var(--sg-primary-border); }
 .s-tag--moss { background: var(--sg-moss-soft); color: var(--sg-moss-600); border-color: var(--sg-moss-border); }
 .s-tag--amber { background: var(--sg-amber-soft); color: var(--sg-amber-600); border-color: var(--sg-amber-border); }
 .s-tag--clay { background: var(--sg-clay-soft); color: var(--sg-clay-600); border-color: var(--sg-clay-border); }

@@ -68,7 +68,7 @@ const handleClose = () => {
   box-shadow: inset 0 1px 0 var(--sg-rim-light);
 }
 
-.s-alert--primary { background: var(--sg-primary-50); border-color: rgba(60, 115, 81, 0.2); }
+.s-alert--primary { background: var(--sg-primary-50); border-color: var(--sg-primary-border); }
 .s-alert--primary .s-alert__icon { color: var(--sg-primary-500); }
 
 .s-alert--moss { background: var(--sg-moss-soft); border-color: var(--sg-moss-border); }

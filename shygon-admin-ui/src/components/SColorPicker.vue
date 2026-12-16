@@ -3,7 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import SIcon from './SIcon.vue'
 import { useFloating } from '../utils/floating'
 
-const model = defineModel<string>({ default: '#3C7351' })
+const model = defineModel<string>({ default: '#2F6E51' })
 
 defineProps<{ label?: string }>()
 
@@ -14,15 +14,15 @@ const panelRef = ref<HTMLElement | null>(null)
 const { floatingStyle } = useFloating(triggerRef, panelRef, open, { placement: 'bottom-start' })
 
 const presets = [
-  { name: '暖茶森绿', hex: '#3C7351' },
-  { name: '幽林深苔', hex: '#2F5D40' },
-  { name: '嫩苔青', hex: '#5C8A4E' },
-  { name: '暖杉琥珀', hex: '#C68642' },
-  { name: '温润陶土', hex: '#C2654A' },
-  { name: '远山青', hex: '#4E7A82' },
-  { name: '亚麻浅沙', hex: '#F5F1E8' },
-  { name: '松烟暖墨', hex: '#21251E' },
-  { name: '焦糖暖木', hex: '#9D6234' },
+  { name: '暖茶森绿', hex: '#2F6E51' },
+  { name: '幽林深苔', hex: '#245840' },
+  { name: '嫩苔青', hex: '#52874A' },
+  { name: '暖杉琥珀', hex: '#C4833F' },
+  { name: '温润陶土', hex: '#C26148' },
+  { name: '远山青', hex: '#457780' },
+  { name: '清润亚麻', hex: '#F3F4EE' },
+  { name: '松烟暖墨', hex: '#1B2520' },
+  { name: '赤陶暖橙', hex: '#C46445' },
   { name: '雾霭紫檀', hex: '#7C6478' },
 ]
 

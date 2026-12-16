@@ -8,7 +8,13 @@ export interface MobileFunnelStage {
 
 const props = defineProps<{ stages: MobileFunnelStage[] }>()
 const maxVal = computed(() => Math.max(...props.stages.map((s) => s.value), 1))
-const palette = ['#245840', '#2F6E51', '#559876', '#C4833F', '#457780']
+const palette = [
+  'var(--sg-primary-700)',
+  'var(--sg-primary-500)',
+  'var(--sg-primary-400)',
+  'var(--sg-amber-500)',
+  'var(--sg-mist-500)',
+]
 </script>
 
 <template>

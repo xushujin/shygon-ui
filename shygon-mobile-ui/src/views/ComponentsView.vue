@@ -279,18 +279,18 @@ const indexGroups = [
 ]
 
 const mobilePosters = [
-  { id: 'p1', title: '暖茶森绿', bg: 'linear-gradient(145deg, #3C7351, #1F412C)', accent: '#DFC08E', code: '#3C7351' },
-  { id: 'p2', title: '暖杉琥珀', bg: 'linear-gradient(145deg, #C68642, #7C4E1F)', accent: '#FBEFD9', code: '#C68642' },
-  { id: 'p3', title: '远山青雾', bg: 'linear-gradient(145deg, #4E7A82, #29464C)', accent: '#DCEFF2', code: '#4E7A82' },
+  { id: 'p1', title: '暖茶森绿', bg: 'var(--sg-forest-grad)', accent: '#DFC08E', code: '#2F6E51' },
+  { id: 'p2', title: '暖杉琥珀', bg: 'linear-gradient(145deg, #C4833F, #7C4E1F)', accent: '#FBEFD9', code: '#C4833F' },
+  { id: 'p3', title: '远山青雾', bg: 'linear-gradient(145deg, #457780, #26454B)', accent: '#DCEFF2', code: '#457780' },
 ]
 
 const carouselSlides = [
   {
     id: 'c1',
     tag: 'Flat 2.0 · 轮播',
-    title: '晨露亚麻 · 手势滑动轮播',
+    title: '清润亚麻 · 手势滑动轮播',
     subtitle: '支持左右拖拽切换与底部动态变形胶囊指示器',
-    bg: 'linear-gradient(145deg, #3C7351 0%, #1F412C 100%)',
+    bg: 'var(--sg-forest-grad)',
     accent: '#DFC08E',
   },
   {
@@ -298,15 +298,15 @@ const carouselSlides = [
     tag: '温暖情绪',
     title: '暖杉琥珀 · 东方纸感温度',
     subtitle: '以木质焦糖色调中和工具界面的冷硬感',
-    bg: 'linear-gradient(145deg, #C68642 0%, #7F4E1E 100%)',
+    bg: 'linear-gradient(145deg, #C4833F 0%, #7F4E1E 100%)',
     accent: '#FBEFD9',
   },
   {
     id: 'c3',
     tag: '跨端一体',
     title: '远山青雾 · 双端语义共享',
-    subtitle: 'Web 42 组件与 Mobile 36 组件共用 @shygon/tokens',
-    bg: 'linear-gradient(145deg, #4E7A82 0%, #2B4A50 100%)',
+    subtitle: 'Web 72 组件与 Mobile 62 组件共用 @shygon/tokens',
+    bg: 'linear-gradient(145deg, #457780 0%, #26454B 100%)',
     accent: '#DCEFF2',
   },
 ]

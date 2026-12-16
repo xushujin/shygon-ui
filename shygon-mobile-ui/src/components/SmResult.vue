@@ -57,11 +57,11 @@ const iconFor = (): MobileIconName =>
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 14px -4px rgba(45, 39, 27, 0.28);
 }
 .sm-res__halo.is-success { background: var(--sg-moss-soft); border: 1px solid var(--sg-moss-border); }
-.sm-res__halo.is-success .sm-res__core { background: linear-gradient(180deg, #6B9B5C 0%, #517C44 100%); }
+.sm-res__halo.is-success .sm-res__core { background: var(--sg-moss-500); }
 .sm-res__halo.is-warning { background: var(--sg-amber-soft); border: 1px solid var(--sg-amber-border); }
-.sm-res__halo.is-warning .sm-res__core { background: linear-gradient(180deg, #D5944E 0%, #B87735 100%); }
+.sm-res__halo.is-warning .sm-res__core { background: var(--sg-amber-500); }
 .sm-res__halo.is-danger { background: var(--sg-clay-soft); border: 1px solid var(--sg-clay-border); }
-.sm-res__halo.is-danger .sm-res__core { background: linear-gradient(180deg, #D07358 0%, #B3583E 100%); }
+.sm-res__halo.is-danger .sm-res__core { background: var(--sg-clay-500); }
 
 .sm-res h4 { margin: 0; font-size: 15.5px; font-weight: 700; }
 .sm-res p { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: var(--sg-text-secondary); }

@@ -90,7 +90,7 @@ const maxVal = computed(() => Math.max(...props.data.map((d) => d.value), 1))
 .sm-bar__fill {
   width: 100%;
   border-radius: 7px;
-  background: linear-gradient(180deg, #87BD9F 0%, #63A07F 100%);
+  background: linear-gradient(180deg, var(--sg-primary-300) 0%, var(--sg-primary-400) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
   transition:
     height 480ms var(--sg-ease-out-expo),

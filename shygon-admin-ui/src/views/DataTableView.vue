@@ -384,7 +384,7 @@ const batchArchive = async () => {
   font-weight: 600;
   cursor: pointer;
 }
-.batch-btn--primary { background: #4A9A71; border-color: transparent; }
+.batch-btn--primary { background: var(--sg-primary-500); border-color: transparent; }
 .detail-body { display: flex; flex-direction: column; gap: 16px; }
 .detail-pill-row { display: flex; align-items: center; justify-content: space-between; }
 .detail-time { font-size: 12px; color: var(--sg-text-tertiary); }

@@ -433,6 +433,8 @@ const handleMobileLogout = () => {
   inset: 0;
   z-index: 70;
   pointer-events: none;
+  /* Establish a containing block for position:fixed teleported overlays */
+  transform: translateZ(0);
 }
 
 /* Direction-aware mobile page transitions synced with SmTabBar */

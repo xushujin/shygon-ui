@@ -100,7 +100,7 @@ const emit = defineEmits<{ click: [e: MouseEvent] }>()
 .sm-btn--soft {
   background: var(--sg-soft-grad);
   color: var(--sg-primary-600);
-  border-color: rgba(60, 115, 81, 0.18);
+  border-color: var(--sg-primary-border);
   box-shadow:
     inset 0 1px 0 var(--sg-rim-tint),
     var(--sg-shadow-xs);

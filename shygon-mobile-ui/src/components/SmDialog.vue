@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import SmButton from './SmButton.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 import { useScrollLock } from '../utils/scrollLock'
 
 const open = defineModel<boolean>({ default: false })
@@ -22,7 +21,7 @@ const props = withDefaults(
   },
 )
 
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
 
 const emit = defineEmits<{ confirm: []; cancel: [] }>()
 </script>
@@ -63,7 +62,7 @@ const emit = defineEmits<{ confirm: []; cancel: [] }>()
 
 <style scoped>
 .sm-dlg-mask {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: auto;
   z-index: 80;

@@ -92,12 +92,12 @@ const clamped = computed(() => Math.min(100, Math.max(0, props.value)))
   background: linear-gradient(90deg, var(--sg-primary-500), var(--sg-primary-400));
 }
 .s-progress__fill--amber {
-  background: linear-gradient(90deg, var(--sg-amber-500), #DFA15C);
+  background: linear-gradient(90deg, var(--sg-amber-600), var(--sg-amber-500));
 }
 .s-progress__fill--moss {
-  background: linear-gradient(90deg, var(--sg-moss-500), #7EAE6D);
+  background: linear-gradient(90deg, var(--sg-moss-600), var(--sg-moss-500));
 }
 .s-progress__fill--clay {
-  background: linear-gradient(90deg, var(--sg-clay-500), #D98268);
+  background: linear-gradient(90deg, var(--sg-clay-600), var(--sg-clay-500));
 }
 </style>

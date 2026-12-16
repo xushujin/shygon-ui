@@ -177,7 +177,7 @@ const hugeRows = Array.from({ length: 10000 }, (_, i) => ({
   group: i % 3 === 0 ? '暖茶森绿' : i % 3 === 1 ? '暖杉琥珀' : '远山青雾',
 }))
 const timeVal = ref('09:30')
-const pickedColor = ref('#3C7351')
+const pickedColor = ref('#2F6E51')
 const statUsers = ref(12840)
 const isSpinning = ref(false)
 const wmText = ref('Shygon Studio · 林栖')
@@ -304,27 +304,27 @@ const treeData = [
 const galleryArtworks = [
   {
     id: 'g1',
-    title: '晨露亚麻 · Morning Linen',
-    subtitle: '以温润亚麻浅沙与 1px 顶部天光描边构建低疲劳纸感表面。',
-    bg: 'linear-gradient(145deg, #3C7351 0%, #1F412C 100%)',
+    title: '晨露亚麻 · Sage Linen',
+    subtitle: '以清润亚麻与 1px 顶部天光描边构建低疲劳纸感表面。',
+    bg: 'var(--sg-forest-grad)',
     accent: '#DFC08E',
-    code: '#3C7351',
+    code: '#2F6E51',
   },
   {
     id: 'g2',
     title: '暖杉琥珀 · Cedar Amber',
     subtitle: '焦糖木质琥珀调点亮视觉情绪，与森绿形成温暖东方张力。',
-    bg: 'linear-gradient(145deg, #C68642 0%, #7C4E1F 100%)',
+    bg: 'linear-gradient(145deg, #C4833F 0%, #7C4E1F 100%)',
     accent: '#FBEFD9',
-    code: '#C68642',
+    code: '#C4833F',
   },
   {
     id: 'g3',
     title: '远山青雾 · Mountain Mist',
     subtitle: '克制优雅的远山青灰，为辅助指标与数据层次留出呼吸感。',
-    bg: 'linear-gradient(145deg, #4E7A82 0%, #2A474D 100%)',
+    bg: 'linear-gradient(145deg, #457780 0%, #26454B 100%)',
     accent: '#DCEFF2',
-    code: '#4E7A82',
+    code: '#457780',
   },
 ]
 

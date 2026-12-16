@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import SmIcon from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 
 const open = defineModel<boolean>({ default: false })
 const props = defineProps<{ teleport?: string | HTMLElement }>()
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
 const anchors = [120, 310, 520]
 const height = ref(310)
 const dragging = ref(false)
@@ -86,7 +86,7 @@ const cycleAnchor = () => {
 
 <style scoped>
 .sm-fp {
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;

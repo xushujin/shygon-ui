@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import SmIcon from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 
 export interface MobilePoster {
   id: string
@@ -12,9 +12,9 @@ export interface MobilePoster {
 }
 
 const props = defineProps<{ items: MobilePoster[]; teleport?: string | HTMLElement }>()
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
 
 const open = ref(false)
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
 const idx = ref(0)
 const zoomed = ref(false)
 
@@ -105,7 +105,7 @@ const prev = () => {
 .sm-ip-thumb strong { font-size: 11.5px; }
 
 .sm-ip-mask {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: auto;
   z-index: 90;

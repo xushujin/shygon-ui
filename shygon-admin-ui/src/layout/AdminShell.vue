@@ -793,7 +793,7 @@ const activeCrumb = computed(() => {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -1px 0 rgba(18, 37, 25, 0.22),
-    0 6px 16px -4px rgba(60, 115, 81, 0.45);
+    var(--sg-shadow-primary);
   transition-property: top, left, width, height, box-shadow;
   transition-timing-function: cubic-bezier(0.32, 1.18, 0.36, 1);
   pointer-events: none;
@@ -803,8 +803,8 @@ const activeCrumb = computed(() => {
 .nav__slider.is-gliding {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 8px 22px -3px rgba(60, 115, 81, 0.56),
-    0 0 16px rgba(138, 196, 154, 0.38);
+    var(--sg-shadow-primary-hover),
+    0 0 16px var(--sg-primary-glow);
 }
 
 .nav-group {
@@ -825,7 +825,7 @@ const activeCrumb = computed(() => {
   height: 2.5px;
   border-radius: 999px;
   background: var(--sg-primary-500);
-  box-shadow: 0 0 8px rgba(60, 115, 81, 0.55);
+  box-shadow: 0 0 8px var(--sg-primary-glow);
   z-index: 5;
   pointer-events: none;
 }
@@ -886,7 +886,7 @@ const activeCrumb = computed(() => {
   padding: 0;
 }
 .nav__parent:hover {
-  background: rgba(60, 115, 81, 0.06);
+  background: var(--sg-primary-soft);
   color: var(--sg-text-primary);
 }
 .nav__parent.is-active { color: var(--sg-primary-600); }
@@ -948,7 +948,7 @@ const activeCrumb = computed(() => {
 }
 
 .nav__child:hover:not(.is-active) {
-  background: rgba(60, 115, 81, 0.07);
+  background: var(--sg-primary-soft);
   color: var(--sg-text-primary);
 }
 .nav__child.is-active { color: #FCFBF7; font-weight: 650; }
@@ -993,8 +993,8 @@ const activeCrumb = computed(() => {
   z-index: 1;
 }
 .nav__ripple.is-inner {
-  background: radial-gradient(circle, rgba(220, 246, 226, 0.65) 0%, transparent 72%);
-  border: 1.5px solid rgba(190, 232, 200, 0.9);
+  background: radial-gradient(circle, var(--sg-primary-glow) 0%, transparent 72%);
+  border: 1.5px solid var(--sg-primary-200);
   animation: s-nav-wave-in 660ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .nav__ripple.is-outer {

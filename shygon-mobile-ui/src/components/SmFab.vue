@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 
 export interface FabAction {
   key: string
@@ -10,10 +10,9 @@ export interface FabAction {
 }
 
 const props = defineProps<{ actions: FabAction[]; teleport?: string | HTMLElement }>()
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
-const emit = defineEmits<{ select: [key: string] }>()
-
 const open = ref(false)
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
+const emit = defineEmits<{ select: [key: string] }>()
 
 const pick = (key: string) => {
   open.value = false
@@ -61,7 +60,7 @@ const pick = (key: string) => {
 
 <style scoped>
 .sm-fab-layer {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 62;
@@ -99,7 +98,7 @@ const pick = (key: string) => {
   cursor: pointer;
   box-shadow:
     inset 0 1px 0 var(--sg-rim-primary),
-    0 12px 24px -6px rgba(60, 115, 81, 0.52);
+    var(--sg-shadow-primary-hover);
   transition: transform 300ms var(--sg-ease-spring), border-radius 240ms;
 }
 .sm-fab-main:active { transform: scale(0.92); }

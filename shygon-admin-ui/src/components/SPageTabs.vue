@@ -118,8 +118,21 @@ watch(() => props.tabs.map((t) => t.id).join(','), syncPill)
 
 const onContextMenu = (e: MouseEvent, tab: WorkspaceTab) => {
   e.preventDefault()
-  ctxMenu.value = { x: e.clientX, y: e.clientY, tabId: tab.id }
+  const menuW = 204
+  const menuH = 240
+  const tabRect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  const x = Math.max(10, Math.min(tabRect.left, window.innerWidth - menuW - 10))
+  // Always anchor cleanly below the tab so the right-clicked tab is never covered
+  const y = Math.min(tabRect.bottom + 8, window.innerHeight - menuH - 10)
+  ctxMenu.value = { x, y, tabId: tab.id }
   menuOpen.value = false
+}
+
+const onKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') {
+    ctxMenu.value = null
+    menuOpen.value = false
+  }
 }
 
 const closeMenus = (e: MouseEvent) => {
@@ -132,6 +145,7 @@ const closeMenus = (e: MouseEvent) => {
 let ro: ResizeObserver | null = null
 onMounted(() => {
   document.addEventListener('click', closeMenus)
+  window.addEventListener('keydown', onKeyDown)
   syncPill()
   if (scrollRef.value && typeof ResizeObserver !== 'undefined') {
     ro = new ResizeObserver(syncPill)
@@ -140,6 +154,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   document.removeEventListener('click', closeMenus)
+  window.removeEventListener('keydown', onKeyDown)
   ro?.disconnect()
   if (glideTimer) window.clearTimeout(glideTimer)
   if (arriveTimer) window.clearTimeout(arriveTimer)
@@ -239,59 +254,80 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
         </button>
 
         <Transition name="sg-modal">
-          <div v-if="menuOpen" class="s-ptabs__menu">
-            <button type="button" @click="(menuOpen = false), emit('refresh', activeId)">
-              <SIcon name="refresh" :size="13" />刷新当前页
+          <div v-if="menuOpen" class="s-ptabs__float s-ptabs__menu" role="menu">
+            <div class="s-ptabs__float-head">
+              <span class="s-ptabs__float-dot" />
+              <span>{{ targetTab(activeId)?.label ?? '标签操作' }}</span>
+            </div>
+            <button type="button" class="s-ptabs__act" @click="(menuOpen = false), emit('refresh', activeId)">
+              <span class="s-ptabs__tile is-primary"><SIcon name="refresh" :size="13" /></span>
+              <span>刷新当前页</span>
             </button>
             <button
               v-if="!targetTab(activeId)?.affix"
               type="button"
+              class="s-ptabs__act"
               @click="(menuOpen = false), emit('close', activeId)"
             >
-              <SIcon name="x" :size="13" />关闭当前标签
+              <span class="s-ptabs__tile is-neutral"><SIcon name="x" :size="13" /></span>
+              <span>关闭当前标签</span>
             </button>
-            <button type="button" @click="(menuOpen = false), emit('closeOthers', activeId)">
-              <SIcon name="layers" :size="13" />关闭其他标签
+            <button type="button" class="s-ptabs__act" @click="(menuOpen = false), emit('closeOthers', activeId)">
+              <span class="s-ptabs__tile is-mist"><SIcon name="layers" :size="13" /></span>
+              <span>关闭其他标签</span>
             </button>
-            <button type="button" @click="(menuOpen = false), emit('closeRight', activeId)">
-              <SIcon name="chevron-right" :size="13" />关闭右侧标签
+            <button type="button" class="s-ptabs__act" @click="(menuOpen = false), emit('closeRight', activeId)">
+              <span class="s-ptabs__tile is-amber"><SIcon name="chevron-right" :size="13" /></span>
+              <span>关闭右侧标签</span>
             </button>
             <div class="s-ptabs__sep" />
-            <button type="button" class="is-danger" @click="(menuOpen = false), emit('closeAll')">
-              <SIcon name="trash" :size="13" />关闭全部（保留首页）
+            <button type="button" class="s-ptabs__act is-danger" @click="(menuOpen = false), emit('closeAll')">
+              <span class="s-ptabs__tile is-clay"><SIcon name="trash" :size="13" /></span>
+              <span>关闭全部（保留首页）</span>
             </button>
           </div>
         </Transition>
       </div>
     </div>
 
-    <!-- Right-click Context Menu -->
+    <!-- Mobile-Inspired Frosted Floating Context Menu -->
     <Teleport to="body">
-      <Transition name="sg-fade">
+      <Transition name="sg-modal">
         <div
           v-if="ctxMenu"
-          class="s-ptabs__ctx"
+          class="s-ptabs__float s-ptabs__ctx"
           :style="{ left: `${ctxMenu.x}px`, top: `${ctxMenu.y}px` }"
+          role="menu"
         >
-          <button type="button" @click="emit('refresh', ctxMenu.tabId)">
-            <SIcon name="refresh" :size="13" />刷新此标签
+          <div class="s-ptabs__float-head">
+            <span class="s-ptabs__float-dot" />
+            <span>{{ targetTab(ctxMenu.tabId)?.label }}</span>
+          </div>
+          <button type="button" class="s-ptabs__act" @click="emit('refresh', ctxMenu.tabId)">
+            <span class="s-ptabs__tile is-primary"><SIcon name="refresh" :size="13" /></span>
+            <span>刷新此标签</span>
           </button>
           <button
             v-if="!targetTab(ctxMenu.tabId)?.affix"
             type="button"
+            class="s-ptabs__act"
             @click="emit('close', ctxMenu.tabId)"
           >
-            <SIcon name="x" :size="13" />关闭此标签
+            <span class="s-ptabs__tile is-neutral"><SIcon name="x" :size="13" /></span>
+            <span>关闭此标签</span>
           </button>
-          <button type="button" @click="emit('closeOthers', ctxMenu.tabId)">
-            <SIcon name="layers" :size="13" />关闭其他标签
+          <button type="button" class="s-ptabs__act" @click="emit('closeOthers', ctxMenu.tabId)">
+            <span class="s-ptabs__tile is-mist"><SIcon name="layers" :size="13" /></span>
+            <span>关闭其他标签</span>
           </button>
-          <button type="button" @click="emit('closeRight', ctxMenu.tabId)">
-            <SIcon name="chevron-right" :size="13" />关闭右侧标签
+          <button type="button" class="s-ptabs__act" @click="emit('closeRight', ctxMenu.tabId)">
+            <span class="s-ptabs__tile is-amber"><SIcon name="chevron-right" :size="13" /></span>
+            <span>关闭右侧标签</span>
           </button>
           <div class="s-ptabs__sep" />
-          <button type="button" class="is-danger" @click="emit('closeAll')">
-            <SIcon name="trash" :size="13" />全部关闭
+          <button type="button" class="s-ptabs__act is-danger" @click="emit('closeAll')">
+            <span class="s-ptabs__tile is-clay"><SIcon name="trash" :size="13" /></span>
+            <span>全部关闭</span>
           </button>
         </div>
       </Transition>
@@ -340,7 +376,7 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -1px 0 rgba(18, 37, 25, 0.22),
-    0 5px 14px -3px rgba(60, 115, 81, 0.44);
+    var(--sg-shadow-primary);
   transition-property: transform, width, box-shadow;
   transition-timing-function: cubic-bezier(0.32, 1.18, 0.36, 1);
   pointer-events: none;
@@ -350,8 +386,8 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 .s-ptabs__slider.is-gliding {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 7px 20px -2px rgba(60, 115, 81, 0.54),
-    0 0 14px rgba(138, 196, 154, 0.38);
+    var(--sg-shadow-primary-hover),
+    0 0 14px var(--sg-primary-glow);
 }
 
 .s-ptab {
@@ -375,7 +411,7 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 }
 
 .s-ptab:hover:not(.is-active) {
-  background: rgba(60, 115, 81, 0.08);
+  background: var(--sg-primary-soft);
   color: var(--sg-text-primary);
 }
 
@@ -433,8 +469,8 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 }
 
 .s-ptab__ripple.is-inner {
-  background: radial-gradient(circle, rgba(220, 245, 226, 0.65) 0%, transparent 72%);
-  border: 1.5px solid rgba(190, 232, 200, 0.9);
+  background: radial-gradient(circle, var(--sg-primary-glow) 0%, transparent 72%);
+  border: 1.5px solid var(--sg-primary-200);
   animation: s-ptab-wave-in 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -504,59 +540,118 @@ const targetTab = (id: string) => props.tabs.find((t) => t.id === id)
 
 .s-ptabs__dd { position: relative; }
 
-.s-ptabs__menu,
-.s-ptabs__ctx {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: var(--sg-z-dropdown);
-  min-width: 164px;
-  padding: 6px;
-  border-radius: var(--sg-radius-lg);
-  background: var(--sg-bg-elevated);
-  border: 1px solid var(--sg-border-default);
-  box-shadow: inset 0 1px 0 var(--sg-rim-light), var(--sg-shadow-lg);
+/* Translucent Frosted Glass Floating Menu */
+.s-ptabs__float {
+  min-width: 196px;
+  padding: 7px;
+  border-radius: 16px;
+  background: rgba(252, 252, 249, 0.46);
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 18px 42px -10px rgba(24, 38, 30, 0.20),
+    0 2px 8px rgba(24, 38, 30, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+}
+
+:global([data-theme="dark"]) .s-ptabs__float {
+  background: rgba(24, 32, 27, 0.48);
+  border-color: rgba(240, 250, 244, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 250, 244, 0.14),
+    0 20px 44px -10px rgba(0, 0, 0, 0.55);
+}
+
+.s-ptabs__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--sg-z-dropdown);
 }
 
 .s-ptabs__ctx {
   position: fixed;
-  right: auto;
   z-index: var(--sg-z-modal);
 }
 
-.s-ptabs__menu button,
-.s-ptabs__ctx button {
+.s-ptabs__float-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  padding: 5px 9px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sg-text-tertiary);
+  border-bottom: 1px solid var(--sg-border-subtle);
+  margin-bottom: 2px;
+}
+
+.s-ptabs__float-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sg-primary-500);
+}
+
+.s-ptabs__act {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: none;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--sg-text-primary);
   font-family: var(--sg-font-sans);
   font-size: 12.5px;
-  font-weight: 550;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color 140ms,
+    border-color 140ms,
+    transform 150ms var(--sg-ease-spring);
 }
-.s-ptabs__menu button:hover,
-.s-ptabs__ctx button:hover {
-  background: var(--sg-primary-soft);
-  color: var(--sg-primary-600);
+.s-ptabs__act:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--sg-shadow-xs);
 }
-.s-ptabs__menu button.is-danger,
-.s-ptabs__ctx button.is-danger {
-  color: var(--sg-clay-500);
+:global([data-theme="dark"]) .s-ptabs__act:hover {
+  background: rgba(240, 250, 244, 0.10);
+  border-color: rgba(240, 250, 244, 0.14);
 }
-.s-ptabs__menu button.is-danger:hover,
-.s-ptabs__ctx button.is-danger:hover {
-  background: var(--sg-clay-soft);
+.s-ptabs__act:active {
+  transform: scale(0.97);
 }
+.s-ptabs__act.is-danger {
+  color: var(--sg-clay-600);
+}
+.s-ptabs__act.is-danger:hover {
+  background: var(--sg-clay-grad);
+  border-color: var(--sg-clay-border);
+}
+
+.s-ptabs__tile {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 var(--sg-rim-tint);
+}
+.s-ptabs__tile.is-primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); }
+.s-ptabs__tile.is-neutral { background: var(--sg-bg-subtle); color: var(--sg-text-secondary); }
+.s-ptabs__tile.is-mist { background: var(--sg-mist-soft); color: var(--sg-mist-600); }
+.s-ptabs__tile.is-amber { background: var(--sg-amber-grad); color: var(--sg-amber-600); }
+.s-ptabs__tile.is-clay { background: var(--sg-clay-grad); color: var(--sg-clay-600); }
 
 .s-ptabs__sep {
   height: 1px;

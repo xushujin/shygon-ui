@@ -33,7 +33,9 @@
   --sg-primary-gradient-hover: linear-gradient(180deg, #327255 0%, #23573F 100%);
   --sg-primary-soft: rgba(47, 110, 81, 0.10);
   --sg-primary-soft-hover: rgba(47, 110, 81, 0.16);
+  --sg-primary-border: rgba(47, 110, 81, 0.20);
   --sg-primary-ring: rgba(47, 110, 81, 0.22);
+  --sg-primary-glow: rgba(85, 152, 118, 0.40);
 
   /* ── Warm Secondary Accents (暖木琥珀 / 陶土 / 嫩苔 / 远山青) ─────────── */
   --sg-amber-500: #C4833F;          /* 暖杉琥珀 */
@@ -178,7 +180,9 @@
   --sg-primary-gradient-hover: linear-gradient(180deg, #62B48A 0%, #499770 100%);
   --sg-primary-soft: rgba(74, 154, 113, 0.16);
   --sg-primary-soft-hover: rgba(74, 154, 113, 0.24);
+  --sg-primary-border: rgba(74, 154, 113, 0.28);
   --sg-primary-ring: rgba(74, 154, 113, 0.34);
+  --sg-primary-glow: rgba(96, 176, 134, 0.42);
 
   --sg-amber-500: #DFA05B;
   --sg-amber-600: #EBB273;

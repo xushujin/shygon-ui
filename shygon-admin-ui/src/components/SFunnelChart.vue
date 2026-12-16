@@ -11,7 +11,13 @@ const props = defineProps<{ stages: FunnelStage[] }>()
 
 const maxVal = computed(() => Math.max(...props.stages.map((s) => s.value), 1))
 
-const palette = ['#2B573C', '#3C7351', '#5E956E', '#C68642', '#4E7A82']
+const palette = [
+  'var(--sg-primary-700)',
+  'var(--sg-primary-500)',
+  'var(--sg-primary-400)',
+  'var(--sg-amber-500)',
+  'var(--sg-mist-500)',
+]
 </script>
 
 <template>

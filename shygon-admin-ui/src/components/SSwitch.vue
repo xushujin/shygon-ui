@@ -81,7 +81,7 @@ const toggle = (disabled: boolean) => {
   background: var(--sg-primary-500);
   box-shadow:
     inset 0 1px 2px rgba(18, 37, 25, 0.25),
-    0 2px 8px -2px rgba(60, 115, 81, 0.35);
+    var(--sg-shadow-primary);
 }
 
 .s-switch__thumb {

@@ -47,7 +47,7 @@ withDefaults(
 .s-badge--primary {
   background: var(--sg-primary-soft);
   color: var(--sg-primary-600);
-  border-color: rgba(60, 115, 81, 0.16);
+  border-color: var(--sg-primary-border);
 }
 
 .s-badge--moss {

@@ -365,7 +365,7 @@ const saveForm = () => {
   border: 1px solid rgba(128, 128, 128, 0.14);
 }
 .preview-pill.is-on {
-  border-color: rgba(60, 115, 81, 0.35);
+  border-color: var(--sg-primary-border);
 }
 
 @media (max-width: 980px) {

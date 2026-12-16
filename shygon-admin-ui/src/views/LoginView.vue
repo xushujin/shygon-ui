@@ -445,10 +445,10 @@ onUnmounted(() => {
 .login__brand {
   padding: 36px 34px;
   background:
-    radial-gradient(120% 100% at 90% 5%, rgba(154, 214, 180, 0.25) 0%, transparent 56%),
+    radial-gradient(120% 100% at 90% 5%, rgba(255, 255, 255, 0.16) 0%, transparent 56%),
     radial-gradient(80% 80% at 10% 95%, rgba(196, 131, 63, 0.20) 0%, transparent 60%),
-    linear-gradient(155deg, #2C6449 0%, #193E2D 100%);
-  color: #F4F7F3;
+    var(--sg-forest-grad);
+  color: var(--sg-text-on-dark);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

@@ -301,8 +301,7 @@ onUnmounted(() => {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.30),
     inset 0 -1px 0 rgba(18, 37, 25, 0.24),
-    0 8px 20px -4px rgba(60, 115, 81, 0.48),
-    0 2px 6px rgba(60, 115, 81, 0.24);
+    var(--sg-shadow-primary);
   transition-property: transform, width, box-shadow;
   transition-timing-function: cubic-bezier(0.32, 1.18, 0.36, 1);
   pointer-events: none;
@@ -312,15 +311,15 @@ onUnmounted(() => {
 .sm-dock__pill.is-gliding {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 10px 26px -3px rgba(60, 115, 81, 0.58),
-    0 0 16px rgba(138, 196, 154, 0.42);
+    var(--sg-shadow-primary-hover),
+    0 0 16px var(--sg-primary-glow);
 }
 
 .sm-dock__pill.is-dragging {
   transition-property: box-shadow;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 12px 26px -4px rgba(60, 115, 81, 0.56);
+    var(--sg-shadow-primary-hover);
 }
 
 .sm-dock__item {
@@ -396,17 +395,17 @@ onUnmounted(() => {
 .sm-dock__ripple--inner {
   background: radial-gradient(
     circle,
-    rgba(198, 232, 206, 0.55) 0%,
-    rgba(60, 115, 81, 0.34) 55%,
+    var(--sg-primary-glow) 0%,
+    var(--sg-primary-soft) 55%,
     transparent 75%
   );
-  border: 2px solid rgba(132, 198, 152, 0.85);
+  border: 2px solid var(--sg-primary-200);
   animation: sm-halo-wave-inner 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .sm-dock__ripple--outer {
-  border: 1.5px solid rgba(223, 178, 114, 0.72);
-  box-shadow: 0 0 14px rgba(94, 149, 110, 0.45);
+  border: 1.5px solid var(--sg-amber-border);
+  box-shadow: 0 0 14px var(--sg-primary-glow);
   animation: sm-halo-wave-outer 820ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
 }
 

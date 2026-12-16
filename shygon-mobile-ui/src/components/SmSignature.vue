@@ -23,7 +23,11 @@ const initCanvas = () => {
   ctx.lineWidth = 2.6
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  ctx.strokeStyle = '#244A33'
+  const ink =
+    typeof window !== 'undefined'
+      ? getComputedStyle(document.documentElement).getPropertyValue('--sg-primary-600').trim()
+      : ''
+  ctx.strokeStyle = ink || '#245840'
 }
 
 const getPt = (e: PointerEvent) => {

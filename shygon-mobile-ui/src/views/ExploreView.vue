@@ -17,23 +17,23 @@ const cats = [
 const stories = [
   {
     id: 's1',
-    title: '晨露亚麻 · 纸感画布',
+    title: '清润亚麻 · 纸感画布',
     sub: '比纯白温柔 10 倍的阅读底色',
-    bg: 'linear-gradient(145deg, #3D7351 0%, #244832 100%)',
+    bg: 'var(--sg-forest-grad)',
     accent: '#E3C08A',
   },
   {
     id: 's2',
     title: '暖杉琥珀 · 情绪点缀',
     sub: '木质焦糖色调平衡森系理性',
-    bg: 'linear-gradient(145deg, #B57636 0%, #7F4E1E 100%)',
+    bg: 'linear-gradient(145deg, #C4833F 0%, #7F4E1E 100%)',
     accent: '#F7E7CF',
   },
   {
     id: 's3',
     title: '远山青雾 · 静谧留白',
     sub: '恰到好处的低饱和信息层级',
-    bg: 'linear-gradient(145deg, #4B7880 0%, #2D4E55 100%)',
+    bg: 'linear-gradient(145deg, #457780 0%, #26454B 100%)',
     accent: '#DCEFF2',
   },
 ]

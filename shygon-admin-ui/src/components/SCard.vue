@@ -65,13 +65,13 @@ withDefaults(
 
 .s-card--forest {
   background:
-    radial-gradient(120% 100% at 92% 0%, rgba(146, 206, 173, 0.24) 0%, transparent 55%),
-    linear-gradient(155deg, #2B6248 0%, #1B4230 100%);
-  color: #F4F7F3;
+    radial-gradient(120% 100% at 92% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 55%),
+    var(--sg-forest-grad);
+  color: var(--sg-text-on-dark);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 14px 32px -10px rgba(20, 52, 37, 0.42);
+    var(--sg-shadow-md);
 }
 
 .s-card--amber {

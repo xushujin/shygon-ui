@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import SmIcon from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 import { useScrollLock } from '../utils/scrollLock'
 
 const open = defineModel<boolean>({ default: false })
@@ -13,7 +13,7 @@ const props = defineProps<{
   teleport?: string | HTMLElement
 }>()
 
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
 
 const dragY = ref(0)
 let startY = 0
@@ -83,7 +83,7 @@ const onPointerUp = () => {
 
 <style scoped>
 .sm-sheet-mask {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: auto;
   z-index: 70;

@@ -123,15 +123,15 @@ const hovered = ref<HeatCell | null>(null)
 }
 
 .lv-0 { background: var(--sg-bg-inset); }
-.lv-1 { background: #CFE3D3; }
-.lv-2 { background: #8EBA9A; }
-.lv-3 { background: #4E8A63; }
-.lv-4 { background: #265036; }
+.lv-1 { background: var(--sg-primary-100); }
+.lv-2 { background: var(--sg-primary-300); }
+.lv-3 { background: var(--sg-primary-500); }
+.lv-4 { background: var(--sg-primary-700); }
 
-[data-theme="dark"] .lv-1 { background: #213628; }
-[data-theme="dark"] .lv-2 { background: #2E523B; }
-[data-theme="dark"] .lv-3 { background: #467F5A; }
-[data-theme="dark"] .lv-4 { background: #6CB283; }
+[data-theme="dark"] .lv-1 { background: var(--sg-primary-50); }
+[data-theme="dark"] .lv-2 { background: var(--sg-primary-200); }
+[data-theme="dark"] .lv-3 { background: var(--sg-primary-500); }
+[data-theme="dark"] .lv-4 { background: var(--sg-primary-300); }
 
 .s-hm__foot {
   display: flex;

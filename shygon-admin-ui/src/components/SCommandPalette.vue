@@ -214,7 +214,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
 
 .s-cmd__item.is-active {
   background: var(--sg-primary-soft);
-  border-color: rgba(60, 115, 81, 0.16);
+  border-color: var(--sg-primary-border);
 }
 
 .s-cmd__item-icon {

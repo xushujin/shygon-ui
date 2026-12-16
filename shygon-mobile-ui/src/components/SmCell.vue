@@ -83,7 +83,7 @@ const emit = defineEmits<{ click: [] }>()
   flex-shrink: 0;
   box-shadow: inset 0 1px 0 var(--sg-rim-tint), var(--sg-shadow-xs);
 }
-.sm-cell__icon--primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); border-color: rgba(60, 115, 81, 0.18); }
+.sm-cell__icon--primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); border-color: var(--sg-primary-border); }
 .sm-cell__icon--amber { background: var(--sg-amber-grad); color: var(--sg-amber-600); border-color: var(--sg-amber-border); }
 .sm-cell__icon--clay { background: var(--sg-clay-grad); color: var(--sg-clay-600); border-color: var(--sg-clay-border); }
 .sm-cell__icon--mist { background: var(--sg-mist-soft); color: var(--sg-mist-600); border-color: var(--sg-mist-border); }

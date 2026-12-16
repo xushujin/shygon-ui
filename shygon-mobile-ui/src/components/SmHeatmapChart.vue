@@ -81,14 +81,14 @@ const selected = ref<MobileHeatCell>(grid[weeks - 1][6])
   z-index: 2;
 }
 .lv-0 { background: var(--sg-bg-inset); }
-.lv-1 { background: #CBE2D4; }
-.lv-2 { background: #87BD9F; }
-.lv-3 { background: #478968; }
-.lv-4 { background: #21523A; }
-[data-theme="dark"] .lv-1 { background: #1E3428; }
-[data-theme="dark"] .lv-2 { background: #2A4E3B; }
-[data-theme="dark"] .lv-3 { background: #3E7B5C; }
-[data-theme="dark"] .lv-4 { background: #62B48A; }
+.lv-1 { background: var(--sg-primary-100); }
+.lv-2 { background: var(--sg-primary-300); }
+.lv-3 { background: var(--sg-primary-500); }
+.lv-4 { background: var(--sg-primary-700); }
+[data-theme="dark"] .lv-1 { background: var(--sg-primary-50); }
+[data-theme="dark"] .lv-2 { background: var(--sg-primary-200); }
+[data-theme="dark"] .lv-3 { background: var(--sg-primary-500); }
+[data-theme="dark"] .lv-4 { background: var(--sg-primary-300); }
 
 .sm-hm__foot {
   display: flex;

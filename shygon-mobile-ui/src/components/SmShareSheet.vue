@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import SmIcon, { type MobileIconName } from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 import { useScrollLock } from '../utils/scrollLock'
 
 const open = defineModel<boolean>({ default: false })
 useScrollLock(open)
 const props = defineProps<{ teleport?: string | HTMLElement }>()
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
+const teleportTarget = useOverlayTarget(() => props.teleport, open)
 const emit = defineEmits<{ select: [name: string] }>()
 
 const channels: { name: string; icon: MobileIconName; tone: string }[] = [
@@ -55,7 +54,7 @@ const pick = (name: string) => {
 
 <style scoped>
 .sm-sh-mask {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: auto;
   z-index: 78;
@@ -117,7 +116,7 @@ const pick = (name: string) => {
   justify-content: center;
   box-shadow: inset 0 1px 0 var(--sg-rim-tint), var(--sg-shadow-xs);
 }
-.sm-sh__tile.is-primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); border-color: rgba(60, 115, 81, 0.18); }
+.sm-sh__tile.is-primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); border-color: var(--sg-primary-border); }
 .sm-sh__tile.is-amber { background: var(--sg-amber-grad); color: var(--sg-amber-600); border-color: var(--sg-amber-border); }
 .sm-sh__tile.is-mist { background: var(--sg-mist-soft); color: var(--sg-mist-600); border-color: var(--sg-mist-border); }
 .sm-sh__tile.is-moss { background: var(--sg-moss-soft); color: var(--sg-moss-600); border-color: var(--sg-moss-border); }

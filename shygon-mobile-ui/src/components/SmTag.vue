@@ -26,7 +26,7 @@ withDefaults(
   line-height: 1;
   box-shadow: inset 0 1px 0 var(--sg-rim-tint);
 }
-.sm-tag--primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); border-color: rgba(60, 115, 81, 0.18); }
+.sm-tag--primary { background: var(--sg-soft-grad); color: var(--sg-primary-600); border-color: var(--sg-primary-border); }
 .sm-tag--amber { background: var(--sg-amber-grad); color: var(--sg-amber-600); border-color: var(--sg-amber-border); }
 .sm-tag--clay { background: var(--sg-clay-grad); color: var(--sg-clay-600); border-color: var(--sg-clay-border); }
 .sm-tag--moss { background: var(--sg-moss-soft); color: var(--sg-moss-600); border-color: var(--sg-moss-border); }

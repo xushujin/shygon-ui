@@ -42,13 +42,13 @@ withDefaults(
 
 .sm-card--forest {
   background:
-    radial-gradient(110% 100% at 90% 0%, rgba(150, 212, 178, 0.25) 0%, transparent 58%),
-    linear-gradient(155deg, #2D654A 0%, #1B4230 100%);
-  color: #F4F7F3;
+    radial-gradient(110% 100% at 90% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 58%),
+    var(--sg-forest-grad);
+  color: var(--sg-text-on-dark);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 14px 30px -10px rgba(20, 52, 37, 0.44);
+    var(--sg-shadow-md);
 }
 
 .sm-card--amber {

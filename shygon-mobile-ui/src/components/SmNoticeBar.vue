@@ -48,7 +48,7 @@ const visible = ref(true)
 }
 .sm-notice--primary {
   background: var(--sg-soft-grad);
-  border-color: rgba(60, 115, 81, 0.2);
+  border-color: var(--sg-primary-border);
   color: var(--sg-primary-600);
 }
 .sm-notice__text {

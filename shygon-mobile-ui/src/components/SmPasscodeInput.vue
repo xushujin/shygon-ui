@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import SmIcon from './SmIcon.vue'
-import { resolveOverlayTarget } from '../utils/install'
+import { useOverlayTarget } from '../utils/install'
 
 const code = defineModel<string>({ default: '' })
 
@@ -17,10 +17,9 @@ const props = withDefaults(
   },
 )
 
-const teleportTarget = computed(() => resolveOverlayTarget(props.teleport))
-
 const emit = defineEmits<{ complete: [val: string] }>()
 const keyboardOpen = ref(false)
+const teleportTarget = useOverlayTarget(() => props.teleport, keyboardOpen)
 const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del']
 
 const tapKey = (k: string) => {
@@ -136,7 +135,7 @@ const tapKey = (k: string) => {
 }
 
 .sm-kb-mask {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: auto;
   z-index: 82;
