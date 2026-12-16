@@ -1,6 +1,6 @@
 # `@shygon/admin-ui` 组件 API 速查手册
 
-> 共 **72 个核心组件（含 `SAdminShell` 布局壳）+ 4 个 Composable + `confirmModal` + `ShygonAdminResolver`**，全部支持 `withInstall` 与完整 TypeScript 推导。
+> 共 **72 个导出组件（含 `SAdminShell` 布局壳与 `STreeNode` 树递归节点）+ 4 个 Composable + `confirmModal` + `ShygonAdminResolver`**，全部支持 `withInstall` 与完整 TypeScript 推导。
 
 ## 一、基础与通用（8）
 
@@ -24,7 +24,7 @@
 | `SAutoComplete` | 智能联想自动补全输入框（关键词高亮） | `v-model`, `options`, `label`, `placeholder`, `@select` |
 | `STextarea` | 多行文本输入（支持字数统计） | `v-model`, `label`, `rows`, `maxlength`, `showCount`, `error` |
 | `SSelect` | 单选 / 多选标签 / 可搜索下拉框 | `v-model: string \| string[]`, `options: SelectOption[]`, `searchable`, `multiple` |
-| `SCascader` | 多级级联选择器 | `v-model: string[]`, `options: CascaderNode[]`, `label`, `placeholder` |
+| `SCascader` | 多级级联选择器（支持 10+ 级超深路径：搜索直达/面包屑跳回/三栏滑移/首尾折叠） | `v-model: string[]`, `options: CascaderNode[]`, `searchable`, `maxDisplayLevels`, `showAllLevels`, `maxVisibleCols`, `checkStrictly` |
 | `STransfer` | 双向搜索穿梭框 | `v-model: string[]`, `data: TransferItem[]`, `leftTitle`, `rightTitle` |
 | `SCheckbox` | 复选框（含半选 `indeterminate`） | `v-model: boolean`, `label`, `indeterminate`, `disabled` |
 | `SRadioGroup` | 圆点单选组 / 卡片式单选组 | `v-model: string`, `options: RadioOption[]`, `variant` (`default`/`card`), `direction` |

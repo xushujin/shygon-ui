@@ -9,6 +9,7 @@ import SFormItem from '../shygon-admin-ui/src/components/SFormItem.vue'
 import SInput from '../shygon-admin-ui/src/components/SInput.vue'
 import STable from '../shygon-admin-ui/src/components/STable.vue'
 import SSelect from '../shygon-admin-ui/src/components/SSelect.vue'
+import SCascader, { type CascaderNode } from '../shygon-admin-ui/src/components/SCascader.vue'
 import SConfigProvider from '../shygon-admin-ui/src/components/SConfigProvider.vue'
 import SPagination from '../shygon-admin-ui/src/components/SPagination.vue'
 import { confirmModal } from '../shygon-admin-ui/src/composables/useConfirm'
@@ -197,6 +198,46 @@ describe('@shygon/admin-ui core components', () => {
     const result = await promise
     expect(result).toBe(true)
     expect(onOk).toHaveBeenCalledTimes(1)
+  })
+
+  it('SCascader handles 10-level deep hierarchy with middle-ellipsis, breadcrumb and full-path search', async () => {
+    // Build a 10-level nested tree L1 -> L2 -> ... -> L10
+    const buildDeep = (depth: number): CascaderNode => {
+      if (depth === 10) return { label: '第10级终点', value: 'v10' }
+      return { label: `第${depth}级`, value: `v${depth}`, children: [buildDeep(depth + 1)] }
+    }
+    const options = [buildDeep(1)]
+    const full10 = Array.from({ length: 10 }, (_, i) => `v${i + 1}`)
+
+    const wrapper = mount(SCascader, {
+      props: {
+        options,
+        modelValue: full10,
+      },
+      attachTo: document.body,
+    })
+
+    // Trigger should smart-collapse middle segments and show depth pill
+    expect(wrapper.find('.s-cas__val').text()).toBe('第1级 / … / 第9级 / 第10级终点')
+    expect(wrapper.find('.s-cas__depth-pill').text()).toBe('10级')
+    expect(wrapper.find('.s-cas__trigger').attributes('title')).toContain('第5级')
+
+    // Open panel & search directly for level 10 leaf
+    await wrapper.find('.s-cas__trigger').trigger('click')
+    await nextTick()
+    const input = document.body.querySelector('.s-cas__search-input') as HTMLInputElement
+    expect(input).toBeTruthy()
+    input.value = '第10级终点'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+
+    const resBtn = document.body.querySelector('.s-cas__res-item') as HTMLButtonElement
+    expect(resBtn).toBeTruthy()
+    expect(resBtn.textContent).toContain('10级')
+    resBtn.click()
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([full10])
+    wrapper.unmount()
   })
 
   it('ShygonAdminResolver resolves known components and ShygonAdminUI registers with custom prefix', () => {

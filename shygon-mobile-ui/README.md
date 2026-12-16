@@ -1,6 +1,6 @@
 # @shygon/mobile-ui
 
-> Shygon UI 移动端 H5 Vue 3 + TypeScript 组件库（56 个核心组件，含 8 套触控图表、手写签章、安全数字键盘与丝滑底栏）
+> Shygon UI 移动端 H5 Vue 3 + TypeScript 组件库（62 个核心组件，含 8 套触控图表、手写签章、安全数字键盘、丝滑底栏、`confirmDialog` 与 `ShygonMobileResolver`）
 
 ## 安装
 
@@ -44,10 +44,12 @@ const { show } = useMobileToast()
 
 ### 3. 弹层容器说明
 
-`SmSheet`、`SmActionSheet`、`SmShareSheet`、`SmDialog`、`SmFloatingPanel`、`SmFab`、`SmPasscodeInput`、`SmImagePreview` 默认挂载至 `#sm-overlay-host`。在你的应用根容器中加入：
+`SmSheet`、`SmActionSheet`、`SmShareSheet`、`SmDialog`、`SmFloatingPanel`、`SmFab`、`SmPasscodeInput`、`SmImagePreview` 在外部项目中**默认自动降级挂载至 `body`**，零配置即可使用。
+
+若你在桌面端使用模拟手机框预览，希望弹层严格约束在手机框内部，只需在手机壳容器内放置带 `transform: translateZ(0)` 的挂载宿主（或通过 `teleport` 属性自定义挂载目标）：
 
 ```html
-<div id="sm-overlay-host" style="position: fixed; inset: 0; z-index: 70; pointer-events: none;" />
+<div id="sm-overlay-host" style="position: absolute; inset: 0; z-index: 70; pointer-events: none; transform: translateZ(0);" />
 ```
 
 ### 4. Volar / IDE 全局模板类型提示
@@ -66,6 +68,6 @@ const { show } = useMobileToast()
 
 ```bash
 npm run dev        # 启动移动端展台与组件预览 (http://localhost:5174)
-npm run build:lib  # 产出 ESM/CJS 库包、style.css 与全套 .d.ts 类型声明
+npm run build:lib  # 产出 ESM/CJS/UMD、dist/es/ 按需拆包、style.css 与全套 .d.ts/global.d.ts
 npm run build:demo # 构建演示站 (dist-demo/)
 ```

@@ -14,10 +14,12 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--sg-bg-canvas);
   color: var(--sg-text-primary);
   font-family: var(--sg-font-sans);

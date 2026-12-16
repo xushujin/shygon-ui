@@ -421,7 +421,7 @@ const totalCols = computed(
 }
 
 .s-tbl.is-striped .s-tbl__row:nth-child(even) {
-  background: rgba(29, 46, 37, 0.02);
+  background: var(--sg-table-stripe);
 }
 
 .s-tbl__row {

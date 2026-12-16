@@ -25,7 +25,7 @@
 | `SmSearchBar` | 胶囊搜索栏（聚焦展示取消按钮） | `v-model`, `placeholder`, `showCancel`, `@search`/`@cancel` |
 | `SmPasscodeInput` | 6 位验证码框 + 自研安全数字键盘 | `v-model`, `length`, `masked`, `teleport`, `@complete` |
 | `SmSignature` | Retina `<canvas>` 手写茶墨签名板 | `@save(dataUrl: string)` |
-| `SmCascader` | 底部多级级联钻取面板 | `v-model:open`, `v-model: string[]`, `options: MobileCasNode[]`, `title` |
+| `SmCascader` | 底部多级级联钻取面板（支持 10+ 级横向滑动标签与全路径搜索直达） | `v-model:open`, `v-model: string[]`, `options: MobileCasNode[]`, `title`, `searchable` |
 | `SmSwitch` | 按压横向拉伸弹性开关 | `v-model: boolean`, `disabled` |
 | `SmStepper` | 凹槽阻尼步进器 | `v-model: number`, `min`, `max`, `step` |
 | `SmCheckbox` | 圆形/方圆复选框（弹簧对勾） | `v-model: boolean`, `label`, `round` |

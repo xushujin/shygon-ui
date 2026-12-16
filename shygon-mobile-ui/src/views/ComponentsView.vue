@@ -262,6 +262,62 @@ const mobileCasOptions = [
       },
     ],
   },
+  {
+    label: '全球组织(10级)',
+    value: 'global',
+    children: [
+      {
+        label: '亚太区',
+        value: 'apac',
+        children: [
+          {
+            label: '中国大区',
+            value: 'cn',
+            children: [
+              {
+                label: '华东片区',
+                value: 'east',
+                children: [
+                  {
+                    label: '浙江省',
+                    value: 'zj',
+                    children: [
+                      {
+                        label: '杭州市',
+                        value: 'hz',
+                        children: [
+                          {
+                            label: '西湖区',
+                            value: 'xihu',
+                            children: [
+                              {
+                                label: '文三路园',
+                                value: 'ws',
+                                children: [
+                                  {
+                                    label: 'A座研发楼',
+                                    value: 'ba',
+                                    children: [
+                                      { label: '10层设计实验室', value: 'f10' },
+                                      { label: '9层动效工坊', value: 'f9' },
+                                    ],
+                                  },
+                                ],
+                              },
+                            ],
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 const gridTiles = [
@@ -664,8 +720,8 @@ const carouselSlides = [
         <SmSteps
           :steps="[
             { title: '已同步 @shygon/tokens v1.0', time: '刚刚', active: true },
-            { title: '移动端 32 个组件完成视觉走查', time: '今天 09:30' },
-            { title: 'Web 端 38 个组件构建通过', time: '昨天 18:10' },
+            { title: '移动端 62 个组件完成视觉走查', time: '今天 09:30' },
+            { title: 'Web 端 72 个组件构建通过', time: '昨天 18:10' },
           ]"
         />
       </SmCard>

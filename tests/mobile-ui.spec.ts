@@ -6,6 +6,7 @@ import SmSwitch from '../shygon-mobile-ui/src/components/SmSwitch.vue'
 import SmStepper from '../shygon-mobile-ui/src/components/SmStepper.vue'
 import SmTabBar from '../shygon-mobile-ui/src/components/SmTabBar.vue'
 import SmList from '../shygon-mobile-ui/src/components/SmList.vue'
+import SmCascader, { type MobileCasNode } from '../shygon-mobile-ui/src/components/SmCascader.vue'
 import SmConfigProvider from '../shygon-mobile-ui/src/components/SmConfigProvider.vue'
 import { confirmDialog } from '../shygon-mobile-ui/src/composables/useConfirmDialog'
 import { ShygonMobileResolver } from '../shygon-mobile-ui/src/resolver'
@@ -104,5 +105,36 @@ describe('@shygon/mobile-ui core components', () => {
     app.use(ShygonMobileUI)
     expect(app.component('SmTabBar')).toBeTruthy()
     expect(app.component('SmList')).toBeTruthy()
+  })
+
+  it('SmCascader handles 10-level deep hierarchy with full-path search jump', async () => {
+    const buildDeep = (depth: number): MobileCasNode => {
+      if (depth === 10) return { label: '第10级移动终点', value: 'm10' }
+      return { label: `第${depth}级`, value: `m${depth}`, children: [buildDeep(depth + 1)] }
+    }
+    const wrapper = mount(SmCascader, {
+      props: {
+        open: true,
+        modelValue: [],
+        options: [buildDeep(1)],
+      },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const input = document.body.querySelector('.sm-cas__search-input') as HTMLInputElement
+    expect(input).toBeTruthy()
+    input.value = '第10级移动终点'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+
+    const res = document.body.querySelector('.sm-cas__row--res') as HTMLButtonElement
+    expect(res).toBeTruthy()
+    expect(res.textContent).toContain('10级')
+    res.click()
+    await nextTick()
+    const emitted = wrapper.emitted('update:modelValue')?.[0]?.[0] as string[]
+    expect(emitted).toHaveLength(10)
+    expect(emitted[9]).toBe('第10级移动终点')
+    wrapper.unmount()
   })
 })

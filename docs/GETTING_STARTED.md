@@ -84,6 +84,23 @@ import { SButton, SModal, SDrawer } from '@shygon/admin-ui'
 app.use(SButton).use(SModal).use(SDrawer)
 ```
 
+### 方式 D：`unplugin-vue-components` 自动按需引入
+
+```ts
+// vite.config.ts
+import Components from 'unplugin-vue-components/vite'
+import { ShygonAdminResolver } from '@shygon/admin-ui' // 或 ShygonMobileResolver from '@shygon/mobile-ui'
+
+export default {
+  plugins: [Components({ resolvers: [ShygonAdminResolver()] })],
+}
+```
+
+### 方式 E：Nuxt 3 与 CLI 脚手架
+
+- Nuxt 3 项目可安装 `@shygon/nuxt`，在 `nuxt.config.ts` 中启用 `modules: ['@shygon/nuxt']` 获得自动样式注入与 SSR 防闪烁。
+- 使用 `npx @shygon/cli init --target admin`（或 `mobile`）与 `npx @shygon/cli doctor` 快速初始化并体检接入环境。
+
 ---
 
 ## 三、开启 Volar / IDE 模板智能补全

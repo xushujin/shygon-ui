@@ -1,6 +1,6 @@
 # AI 编程助手接入规范
 
-Shygon UI 原生为 AI 辅助开发优化，在仓库根目录提供 [`llms.txt`](https://github.com) 与单文件上下文规范 `docs/AI_GUIDE.md`。
+Shygon UI 原生为 AI 辅助开发优化，在仓库根目录提供 `llms.txt` 与单文件上下文规范 `docs/AI_GUIDE.md`。
 
 ## 快速用法
 

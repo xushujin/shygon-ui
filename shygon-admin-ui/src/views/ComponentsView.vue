@@ -192,8 +192,8 @@ const barData = [
 ]
 
 const donutData = [
-  { label: 'Web 管理端', value: 57, color: 'var(--sg-primary-500)' },
-  { label: 'Mobile H5', value: 48, color: 'var(--sg-amber-500)' },
+  { label: 'Web 管理端', value: 72, color: 'var(--sg-primary-500)' },
+  { label: 'Mobile H5', value: 62, color: 'var(--sg-amber-500)' },
   { label: '共享 Token 组', value: 18, color: 'var(--sg-mist-500)' },
 ]
 
@@ -222,6 +222,18 @@ const drawerOpen = ref(false)
 
 // Advanced components state
 const cascaderVal = ref<string[]>(['design', 'tokens', 'color'])
+const deep10Path = [
+  'global',
+  'apac',
+  'cn',
+  'east',
+  'zj',
+  'hz',
+  'xihu',
+  'wensan',
+  'bldg-a',
+  'f10-lab',
+]
 const cascaderOptions = [
   {
     label: '设计体系',
@@ -260,6 +272,81 @@ const cascaderOptions = [
       },
     ],
   },
+  {
+    label: '全球组织架构 (10级)',
+    value: 'global',
+    children: [
+      {
+        label: '亚太区',
+        value: 'apac',
+        children: [
+          {
+            label: '中国大区',
+            value: 'cn',
+            children: [
+              {
+                label: '华东片区',
+                value: 'east',
+                children: [
+                  {
+                    label: '浙江省',
+                    value: 'zj',
+                    children: [
+                      {
+                        label: '杭州市',
+                        value: 'hz',
+                        children: [
+                          {
+                            label: '西湖区',
+                            value: 'xihu',
+                            children: [
+                              {
+                                label: '文三路园区',
+                                value: 'wensan',
+                                children: [
+                                  {
+                                    label: 'A座研发楼',
+                                    value: 'bldg-a',
+                                    children: [
+                                      { label: '10层设计系统实验室', value: 'f10-lab' },
+                                      { label: '9层交互动效工坊', value: 'f9-motion' },
+                                    ],
+                                  },
+                                  {
+                                    label: 'B座体验中心',
+                                    value: 'bldg-b',
+                                    children: [
+                                      { label: '3层用户研究舱', value: 'f3-uxr' },
+                                    ],
+                                  },
+                                ],
+                              },
+                            ],
+                          },
+                          {
+                            label: '余杭区',
+                            value: 'yuhang',
+                            children: [
+                              { label: '未来科技城园', value: 'future' },
+                            ],
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                label: '华南片区',
+                value: 'south',
+                children: [{ label: '深圳湾研发中心', value: 'sz' }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 const transferTargets = ref<string[]>(['t1', 't3'])
@@ -287,7 +374,7 @@ const treeData = [
       },
       {
         id: 'n-1-2',
-        label: 'shygon-admin-ui (Web 42 组件)',
+        label: 'shygon-admin-ui (Web 72 组件)',
         children: [
           { id: 'n-1-2-1', label: 'components/STree.vue' },
           { id: 'n-1-2-2', label: 'components/SCascader.vue' },
@@ -295,7 +382,7 @@ const treeData = [
       },
       {
         id: 'n-1-3',
-        label: 'shygon-mobile-ui (Mobile 36 组件)',
+        label: 'shygon-mobile-ui (Mobile 62 组件)',
       },
     ],
   },
@@ -350,7 +437,7 @@ const collapseItems = [
 ]
 
 const timelineNodes = [
-  { title: '设计系统 v1.0 正式发布', time: '今天 10:30', description: 'Web 38 个组件 + Mobile 30 个组件全量通过类型与构建检查。', tone: 'primary' as const, pulse: true },
+  { title: '设计系统 v1.0 正式发布', time: '今天 10:30', description: 'Web 72 个组件 + Mobile 62 个组件全量通过类型与构建检查。', tone: 'primary' as const, pulse: true },
   { title: '完成双端弹簧动效曲线校准', time: '昨天 17:15', description: '统一 SSwitch、SmSheet 与滑动胶囊的回弹阻尼参数。', tone: 'amber' as const },
   { title: '确定「暖茶森绿 × 亚麻浅沙」主色盘', time: '12 月 10 日', description: '通过 WCAG AA 文本与控件对比度校验。', tone: 'moss' as const },
 ]
@@ -586,11 +673,21 @@ const timelineNodes = [
       </SCard>
 
       <SCard
-        v-if="show('form', 'cascader 级联 多级')"
-        title="SCascader · 多级级联选择器"
-        subtitle="支持多列分栏展开、路径面包屑显示与一键清空"
+        v-if="show('form', 'cascader 级联 多级 十级')"
+        title="SCascader · 多级级联选择器（支持 10+ 级超深路径）"
+        subtitle="内置全路径关键词直达搜索、顶部交互面包屑跳回、三栏自动滑移视窗与首尾智能折叠"
       >
-        <SCascader v-model="cascaderVal" :options="cascaderOptions" label="模块归属路径" />
+        <div class="stack">
+          <SCascader v-model="cascaderVal" :options="cascaderOptions" label="模块 / 组织归属路径" />
+          <div class="row">
+            <SButton size="sm" variant="soft" @click="cascaderVal = ['design', 'tokens', 'color']">
+              切回 3 级示例
+            </SButton>
+            <SButton size="sm" variant="amber" icon="layers" @click="cascaderVal = [...deep10Path]">
+              一键体验 10 级超深路径
+            </SButton>
+          </div>
+        </div>
       </SCard>
 
       <SCard
@@ -706,7 +803,7 @@ const timelineNodes = [
           <SDescriptions
             :items="[
               { label: '设计语言', value: '扁平化 2.0 · 暖茶森绿' },
-              { label: '双端规模', value: 'Web 50 + Mobile 42' },
+              { label: '双端规模', value: 'Web 72 + Mobile 62（共 134 枚）' },
               { label: '共享底座', value: '@shygon/tokens (CSS Vars + TS)' },
               { label: '主题适配', value: '晨露亚麻 / 暮林松烟' },
             ]"
@@ -853,7 +950,7 @@ const timelineNodes = [
             <SResult
               status="success"
               title="Shygon UI v1.0 全量发布成功"
-              subtitle="全部 50 枚 Web 组件与 42 枚 Mobile 组件已完成双主题校准与类型检查。"
+              subtitle="全部 72 枚 Web 组件与 62 枚 Mobile 组件已完成双主题校准与类型检查。"
             >
               <SButton size="sm" variant="primary" @click="push({ title: '已进入生产仪表盘', tone: 'success' })">
                 前往查看
@@ -873,7 +970,7 @@ const timelineNodes = [
       >
         <div class="stack">
           <SAlert tone="primary" title="晨露亚麻主题已激活" description="所有组件已自动应用 1px 暖光内沿与柔和阴影。" closable />
-          <SAlert tone="moss" title="构建与类型检查全部通过" description="38 个 Web 组件与 30 个 Mobile 组件零警告。" />
+          <SAlert tone="moss" title="构建与类型检查全部通过" description="72 个 Web 组件与 62 个 Mobile 组件零警告。" />
           <SAlert tone="amber" title="温馨提示：建议开启 2.4% 亚麻纸纹" />
           <SAlert tone="clay" title="删除操作不可撤销，请提前做好快照备份" closable />
         </div>
@@ -982,6 +1079,10 @@ const timelineNodes = [
 }
 .studio__tabs {
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.studio__tabs::-webkit-scrollbar {
+  display: none;
 }
 .studio__grid {
   display: grid;

@@ -190,13 +190,19 @@ const activePoint = computed(() =>
         {{ p.label }}
       </text>
 
-      <!-- Hit zones -->
+      <!-- Hit zones (clamped strictly inside chart plot area) -->
       <rect
         v-for="(p, i) in points"
         :key="`hit-${p.label}`"
-        :x="p.x - innerW / points.length / 2"
+        :x="Math.max(pad.left, p.x - innerW / points.length / 2)"
         :y="pad.top"
-        :width="innerW / points.length"
+        :width="
+          Math.max(
+            0,
+            Math.min(pad.left + innerW, p.x + innerW / points.length / 2) -
+              Math.max(pad.left, p.x - innerW / points.length / 2),
+          )
+        "
         :height="innerH"
         fill="transparent"
         style="cursor: pointer"

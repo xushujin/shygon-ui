@@ -299,7 +299,7 @@ const tourSteps = [
   {
     selector: '[data-tour="tune"]',
     title: '实时设计系统调音台',
-    description: '实时切换 4 套温暖主色、3 档同心圆角与 2.4% 亚麻纸纹，全部 62 枚组件瞬时联动。',
+    description: '实时切换 4 套温暖主色、3 档同心圆角与 2.4% 亚麻纸纹，全部 72 枚 Web 组件瞬时联动。',
   },
   {
     selector: '[data-tour="theme"]',

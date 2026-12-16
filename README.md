@@ -40,7 +40,7 @@ shygon-ui/
 │   └── src/                    # 62 组件、Composables、confirmDialog、Resolver 与 4 大演示页
 ├── docs-site/                  # VitePress 交互式文档站与在线 Props 演练场
 ├── docs/                       # 快速上手、API 速查、主题字典、架构与 AI 接入指南
-├── tests/                      # Vitest + Vue Test Utils + Vue SSR 单元测试套件（26 用例）
+├── tests/                      # Vitest + Vue Test Utils + Vue SSR 单元测试套件（28 用例）
 ├── scripts/smoke-pack.mjs      # 真实 npm pack .tgz 消费端冒烟测试
 ├── DESIGN_SYSTEM.md            # 设计语言规范与 134 个组件完整清单
 ├── CONTRIBUTING.md             # 贡献与组件开发规范
@@ -156,8 +156,8 @@ npm run docs:build
 
 - **[AI 编程助手接入指南 (`docs/AI_GUIDE.md`)](./docs/AI_GUIDE.md)** & **[`llms.txt`](./llms.txt)** — 专为 Claude Code / Cursor / Copilot 编写的单文件上下文规范，直接投喂给 AI 即可零幻觉快速接入
 - **[快速上手指南 (`docs/GETTING_STARTED.md`)](./docs/GETTING_STARTED.md)** — 安装、三种引入方式、Volar 补全与主题切换
-- **[Web 管理端组件 API 手册 (`docs/ADMIN_COMPONENTS.md`)](./docs/ADMIN_COMPONENTS.md)** — 62 个 `S*` 组件 + `SAdminShell` + 3 个 Composable 速查
-- **[移动端组件 API 手册 (`docs/MOBILE_COMPONENTS.md`)](./docs/MOBILE_COMPONENTS.md)** — 56 个 `Sm*` 组件 + 8 套触控图表与手势弹层速查
+- **[Web 管理端组件 API 手册 (`docs/ADMIN_COMPONENTS.md`)](./docs/ADMIN_COMPONENTS.md)** — 72 个导出组件（含 `SAdminShell` 与 `STreeNode`）+ 4 个 Composable + `confirmModal` + `ShygonAdminResolver` 速查
+- **[移动端组件 API 手册 (`docs/MOBILE_COMPONENTS.md`)](./docs/MOBILE_COMPONENTS.md)** — 62 个 `Sm*` 组件 + 8 套触控图表、手势弹层、3 个 Composable + `confirmDialog` + `ShygonMobileResolver` 速查
 - **[主题与设计变量字典 (`docs/THEMING_AND_TOKENS.md`)](./docs/THEMING_AND_TOKENS.md)** — 双主题色板对照、Flat 2.0 配方与自定义品牌色
 - **[工程架构与发布规范 (`docs/ARCHITECTURE.md`)](./docs/ARCHITECTURE.md)** — Monorepo 分层、库构建产物规范与发版清单
 - **[设计系统规范 (`DESIGN_SYSTEM.md`)](./DESIGN_SYSTEM.md)** · **[贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)** · **[变更日志 (`CHANGELOG.md`)](./CHANGELOG.md)** · **[MIT 协议 (`LICENSE`)](./LICENSE)**

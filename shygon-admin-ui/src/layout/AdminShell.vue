@@ -716,6 +716,7 @@ const activeCrumb = computed(() => {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  overflow-x: clip;
   display: grid;
   grid-template-columns: var(--sidebar-w, 262px) minmax(0, 1fr);
   transition: grid-template-columns 280ms var(--sg-ease-out-expo);
@@ -1156,7 +1157,7 @@ const activeCrumb = computed(() => {
 }
 
 /* Main Area */
-.shell__main { display: flex; flex-direction: column; min-width: 0; }
+.shell__main { display: flex; flex-direction: column; min-width: 0; overflow-x: clip; }
 
 .topbar {
   position: sticky;
@@ -1253,6 +1254,7 @@ const activeCrumb = computed(() => {
   max-width: 100%;
   margin: 0 auto;
   padding: 10px 12px 24px;
+  overflow-x: clip;
 }
 
 .mobile-only { display: none; }

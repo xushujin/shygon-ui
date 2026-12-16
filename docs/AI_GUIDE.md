@@ -111,7 +111,7 @@ Tree-shaking named import (`import { SButton, SCard } from '@shygon/admin-ui'`) 
 // v-model: string ('YYYY-MM-DD' | 'HH:mm' | '#RRGGBB')
 
 // SCascader / STransfer
-// SCascader: v-model: string[]; options: { label: string; value: string; children?: CascaderNode[] }[]
+// SCascader: v-model: string[]; options: { label: string; value: string; disabled?: boolean; children?: CascaderNode[] }[]; searchable?: boolean; maxDisplayLevels?: number; showAllLevels?: boolean; maxVisibleCols?: number; checkStrictly?: boolean
 // STransfer: v-model: string[]; data: { key: string; label: string; tag?: string }[]
 
 // STree

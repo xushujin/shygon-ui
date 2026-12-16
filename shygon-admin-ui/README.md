@@ -1,6 +1,6 @@
 # @shygon/admin-ui
 
-> Shygon UI 企业级 Web 管理后台 Vue 3 + TypeScript 组件库（62 个核心组件 + `SAdminShell` 布局壳）
+> Shygon UI 企业级 Web 管理后台 Vue 3 + TypeScript 组件库（72 个导出组件，含 `SAdminShell` 布局壳、8 套 SVG 图表、4 个 Composable、`confirmModal` 与 `ShygonAdminResolver`）
 
 ## 安装
 
@@ -65,6 +65,6 @@ app.use(SButton).use(SModal)
 
 ```bash
 npm run dev        # 启动交互式演示与组件实验室 (http://localhost:5173)
-npm run build:lib  # 产出 ESM/CJS 库包、style.css 与全套 .d.ts 类型声明
+npm run build:lib  # 产出 ESM/CJS/UMD、dist/es/ 按需拆包、style.css 与全套 .d.ts/global.d.ts
 npm run build:demo # 构建演示站 (dist-demo/)
 ```

@@ -23,7 +23,7 @@ applyTheme(theme) // 'light' | 'dark'
 
 ## 导出清单
 
-- `@shygon/tokens`：TypeScript 色板、动效定义与主题管理工具
+- `@shygon/tokens`：TypeScript 色板（`SHYGON_PALETTE`）、动效定义（`SHYGON_MOTION`）、主题管理工具（`applyTheme` / `getInitialTheme`）与 4 国语言包（`zhCN` / `zhTW` / `enUS` / `jaJP` / `SHYGON_LOCALES` / `getLocale`）
 - `@shygon/tokens/all.css`：一次性引入全部 CSS 变量、表面与动效
 - `@shygon/tokens/tokens.css`：亮/暖暗双主题 CSS Custom Properties
 - `@shygon/tokens/surfaces.css`：Flat 2.0 表面质感、纸纹噪点与聚焦环

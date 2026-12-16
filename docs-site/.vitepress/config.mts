@@ -5,6 +5,10 @@ export default defineConfig({
   title: 'Shygon UI',
   description: '暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 跨端组件库（134 个组件）',
   lang: 'zh-CN',
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'alternate icon', href: '/favicon.ico' }],
+  ],
   themeConfig: {
     siteTitle: 'Shygon UI',
     nav: [
