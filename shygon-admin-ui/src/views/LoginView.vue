@@ -199,7 +199,7 @@ onUnmounted(() => {
 
         <div class="login__stats">
           <div class="login__stat">
-            <strong class="sg-num">62+</strong>
+            <strong class="sg-num">72</strong>
             <span>Web 管理组件</span>
           </div>
           <div class="login__stat">

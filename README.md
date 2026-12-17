@@ -1,10 +1,40 @@
 # Shygon UI
 
-> **暖茶森绿 × 清润亚麻 · 扁平化 2.0（Flat 2.0）跨端设计系统与标准化 Vue 3 + TypeScript 开源组件库**
+<p align="center">
+  <strong>暖茶森绿 × 清润亚麻 · 扁平化 2.0（Flat 2.0）跨端设计系统与标准化 Vue 3 + TypeScript 开源组件库</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Vue-3.5%2B-2F6E51?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3.5+" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-2F6E51?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Components-134%20(Web%2072%20%2B%20Mobile%2062)-C4833F?style=flat-square" alt="134 Components" />
+  <img src="https://img.shields.io/badge/Zero%20UI%20Deps-Flat%202.0-457780?style=flat-square" alt="Flat 2.0" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-52874A?style=flat-square" alt="MIT License" /></a>
+</p>
 
 Shygon UI 采用标准 **5 包 Monorepo** 工程化架构，包含框架无关的设计底座 `@shygon/tokens`、Nuxt 3 模块 `@shygon/nuxt`、脚手架 `@shygon/cli`，以及面向 Web 管理后台的 `@shygon/admin-ui`（**72 个组件，含 `SAdminShell` 布局壳**）和面向移动端 H5 的 `@shygon/mobile-ui`（**62 个组件**），累计 **134 个零第三方 UI 依赖组件**。
 
 双端均支持 **ESM / CJS / UMD + `dist/es/` 组件级按需拆包、Tree-Shaking、`unplugin-vue-components` 自动引入、单组件 `app.use(Comp)` 注册、全量 `app.use(...)` 注册、4 国语言（简中/繁中/EN/日本語）、Vue SSR 认证、完整 `.d.ts` 与 Volar 全局类型补全**。
+
+---
+
+## 视觉效果图展示
+
+### Web 管理端（`@shygon/admin-ui` · 晨露亚麻 Light / 暮林松烟 Dark）
+
+| 暖意概览工作台（晨露亚麻 Light） | 数据图表中心 · 8 套零依赖 SVG 图表（暮林松烟 Dark） |
+| :---: | :---: |
+| <img src="./docs/assets/web-dashboard-light.png" alt="Shygon Admin UI 暖意概览（浅色模式）" width="100%" /> | <img src="./docs/assets/web-charts-dark.png" alt="Shygon Admin UI 数据图表中心（暗色模式）" width="100%" /> |
+
+| 组件全景库 · 72 枚扁平化 2.0 控件 | 品牌登录页 · 账号 / 验证码 / 第三方授权 |
+| :---: | :---: |
+| <img src="./docs/assets/web-components-light.png" alt="Shygon Admin UI 组件全景库" width="100%" /> | <img src="./docs/assets/web-login-light.png" alt="Shygon Admin UI 登录页" width="100%" /> |
+
+### 移动端 H5（`@shygon/mobile-ui` · 62 枚触感组件 + 悬浮滑行底栏 + 8 套触控图表）
+
+| 移动端首页工作台（晨露亚麻 Light） | 移动端发现页与触控图表（暮林松烟 Dark） |
+| :---: | :---: |
+| <img src="./docs/assets/mobile-home-light.png" alt="Shygon Mobile UI 首页（浅色模式）" width="100%" /> | <img src="./docs/assets/mobile-explore-dark.png" alt="Shygon Mobile UI 发现与图表（暗色模式）" width="100%" /> |
 
 ---
 
@@ -160,4 +190,16 @@ npm run docs:build
 - **[移动端组件 API 手册 (`docs/MOBILE_COMPONENTS.md`)](./docs/MOBILE_COMPONENTS.md)** — 62 个 `Sm*` 组件 + 8 套触控图表、手势弹层、3 个 Composable + `confirmDialog` + `ShygonMobileResolver` 速查
 - **[主题与设计变量字典 (`docs/THEMING_AND_TOKENS.md`)](./docs/THEMING_AND_TOKENS.md)** — 双主题色板对照、Flat 2.0 配方与自定义品牌色
 - **[工程架构与发布规范 (`docs/ARCHITECTURE.md`)](./docs/ARCHITECTURE.md)** — Monorepo 分层、库构建产物规范与发版清单
-- **[设计系统规范 (`DESIGN_SYSTEM.md`)](./DESIGN_SYSTEM.md)** · **[贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)** · **[变更日志 (`CHANGELOG.md`)](./CHANGELOG.md)** · **[MIT 协议 (`LICENSE`)](./LICENSE)**
+- **[设计系统规范 (`DESIGN_SYSTEM.md`)](./DESIGN_SYSTEM.md)** · **[贡献指南 (`CONTRIBUTING.md`)](./CONTRIBUTING.md)** · **[变更日志 (`CHANGELOG.md`)](./CHANGELOG.md)** · **[安全政策 (`SECURITY.md`)](./SECURITY.md)**
+
+---
+
+## 开源协议（License）
+
+本项目基于 **[MIT License](./LICENSE)** 协议开源。
+
+- 允许免费用于 **个人学习、商业项目、二次修改与再分发**，无传染性限制；
+- 使用或分发本软件及其修改版本时，请保留原始版权声明与 [LICENSE](./LICENSE) 许可条款；
+- 本软件按“原样（AS IS）”提供，不附带任何明示或暗示的担保责任。
+
+Copyright (c) 2026 Shygon UI Contributors. All rights reserved.

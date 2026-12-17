@@ -26,3 +26,17 @@ features:
   - title: 原生 AI 编程友好
     details: 内置 llms.txt 与 docs/AI_GUIDE.md 单文件规范，投喂给 Claude Code / Cursor / Copilot 即可零幻觉一键生成业务页面。
 ---
+
+## 界面效果预览
+
+| Web 管理端 · 晨露亚麻（Light） | Web 数据图表中心 · 暮林松烟（Dark） |
+| :---: | :---: |
+| ![Shygon Admin UI 概览](/showcase/web-dashboard-light.png) | ![Shygon Admin UI 图表暗色](/showcase/web-charts-dark.png) |
+
+| 移动端 H5 · 晨露亚麻（Light） | 移动端触控图表 · 暮林松烟（Dark） |
+| :---: | :---: |
+| ![Shygon Mobile UI 首页](/showcase/mobile-home-light.png) | ![Shygon Mobile UI 发现暗色](/showcase/mobile-explore-dark.png) |
+
+## 开源协议
+
+Shygon UI 采用宽松的 **MIT License** 开源，支持自由用于个人与商业项目，完整条款请参阅仓库根目录的 `LICENSE` 文件。
