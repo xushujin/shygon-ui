@@ -1,13 +1,17 @@
 import { defineConfig } from 'vitepress'
 import { fileURLToPath, URL } from 'node:url'
 
+const rawBase = process.env.VITEPRESS_BASE?.trim() || '/'
+const base = `/${rawBase.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/+$/, '/')
+
 export default defineConfig({
+  base,
   title: 'Shygon UI',
   description: '暖茶森绿 × 清润亚麻 · 扁平化 2.0 Vue 3 跨端组件库（134 个组件）',
   lang: 'zh-CN',
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['link', { rel: 'alternate icon', href: '/favicon.ico' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'alternate icon', href: `${base}favicon.ico` }],
   ],
   themeConfig: {
     siteTitle: 'Shygon UI',

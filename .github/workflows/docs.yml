@@ -23,9 +23,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build:tokens
-      - run: npm run docs:build
+      - name: Build VitePress Docs
+        env:
+          VITEPRESS_BASE: ${{ steps.pages.outputs.base_path }}
+        run: npm run docs:build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs-site/.vitepress/dist
