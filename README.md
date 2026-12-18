@@ -18,6 +18,17 @@ Shygon UI 采用标准 **5 包 Monorepo** 工程化架构，包含框架无关�
 
 ---
 
+## 在线演示（Live Demo）
+
+| 入口 | 在线地址 | 说明 |
+| :--- | :--- | :--- |
+| **官方文档与组件站** | [https://xushujin.github.io/shygon-ui/](https://xushujin.github.io/shygon-ui/) | 完整文档、134 枚组件 API、实时交互组件区与在线 Props 调试台 |
+| **Web 管理后台完整演示** | [https://xushujin.github.io/shygon-ui/demo/admin/](https://xushujin.github.io/shygon-ui/demo/admin/) | 72 枚 Web 组件、二级可拖拽侧栏、多标签栏、8 套图表、登录页与调音台 |
+| **移动端 H5 手机展台** | [https://xushujin.github.io/shygon-ui/demo/mobile/](https://xushujin.github.io/shygon-ui/demo/mobile/) | 62 枚移动端组件、悬浮滑行底栏、8 套触控图表、10 级级联与手写签章 |
+| **在线 Props 演练场** | [https://xushujin.github.io/shygon-ui/components/playground.html](https://xushujin.github.io/shygon-ui/components/playground.html) | 实时切换组件属性与暗/浅双主题并一键复制 Vue 代码 |
+
+---
+
 ## 视觉效果图展示
 
 ### Web 管理端（`@shygon/admin-ui` · 晨露亚麻 Light / 暮林松烟 Dark）

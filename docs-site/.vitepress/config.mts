@@ -23,11 +23,14 @@ export default defineConfig({
       {
         text: '在线体验',
         items: [
-          { text: '完整 Web 管理后台演示', link: `${base}demo/admin/`, target: '_blank' },
-          { text: '完整移动端 H5 手机展台', link: `${base}demo/mobile/`, target: '_blank' },
+          { text: '完整 Web 管理后台演示', link: '/demo/admin/', target: '_blank' },
+          { text: '完整移动端 H5 手机展台', link: '/demo/mobile/', target: '_blank' },
         ],
       },
       { text: 'AI 接入', link: '/guide/ai' },
+    ],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/xushujin/shygon-ui' },
     ],
     sidebar: [
       {
@@ -51,8 +54,15 @@ export default defineConfig({
       {
         text: '完整交互演示站',
         items: [
-          { text: '打开 Web 完整演示站 ↗', link: `${base}demo/admin/`, target: '_blank' },
-          { text: '打开移动端 H5 展台 ↗', link: `${base}demo/mobile/`, target: '_blank' },
+          { text: '打开 Web 完整演示站 ↗', link: '/demo/admin/', target: '_blank' },
+          { text: '打开移动端 H5 展台 ↗', link: '/demo/mobile/', target: '_blank' },
+        ],
+      },
+      {
+        text: '开源仓库',
+        items: [
+          { text: 'GitHub 项目源码 ↗', link: 'https://github.com/xushujin/shygon-ui', target: '_blank' },
+          { text: 'Gitee 国内镜像 ↗', link: 'https://gitee.com/xushujin/shygon-ui', target: '_blank' },
         ],
       },
     ],

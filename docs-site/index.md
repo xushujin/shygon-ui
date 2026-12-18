@@ -11,15 +11,20 @@ hero:
       link: /guide/getting-started
     - theme: alt
       text: 完整 Web 后台演示 ↗
-      link: ./demo/admin/
+      link: /demo/admin/
       target: _blank
     - theme: alt
       text: 完整移动端 H5 展台 ↗
-      link: ./demo/mobile/
+      link: /demo/mobile/
       target: _blank
     - theme: alt
-      text: 在线 Props 调试台
-      link: /components/playground
+      text: GitHub 项目源码 ↗
+      link: https://github.com/xushujin/shygon-ui
+      target: _blank
+    - theme: alt
+      text: Gitee 国内镜像 ↗
+      link: https://gitee.com/xushujin/shygon-ui
+      target: _blank
 
 features:
   - title: 扁平化 2.0 统一暖瓷质感
