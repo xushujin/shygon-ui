@@ -16,26 +16,43 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'Shygon UI',
     nav: [
-      { text: '快速上手', link: '/guide/getting-started' },
-      { text: '在线演练场', link: '/components/playground' },
-      { text: 'Web 组件', link: '/components/admin' },
-      { text: '移动端组件', link: '/components/mobile' },
-      { text: 'AI 接入指南', link: '/guide/ai' },
+      { text: '指南', link: '/guide/getting-started' },
+      { text: 'Web 组件 (72)', link: '/components/admin' },
+      { text: '移动端 (62)', link: '/components/mobile' },
+      { text: 'Props 调试台', link: '/components/playground' },
+      {
+        text: '在线体验',
+        items: [
+          { text: '完整 Web 管理后台演示', link: `${base}demo/admin/`, target: '_blank' },
+          { text: '完整移动端 H5 手机展台', link: `${base}demo/mobile/`, target: '_blank' },
+        ],
+      },
+      { text: 'AI 接入', link: '/guide/ai' },
     ],
     sidebar: [
       {
-        text: '指南',
+        text: '入门与规范',
         items: [
           { text: '快速上手与按需引入', link: '/guide/getting-started' },
+          { text: '设计语言与视觉体系', link: '/guide/design-system' },
+          { text: '主题与设计变量字典', link: '/guide/tokens' },
+          { text: '工程架构与发版规范', link: '/guide/architecture' },
           { text: 'AI 编程助手接入规范', link: '/guide/ai' },
         ],
       },
       {
-        text: '交互式组件演练',
+        text: '组件库与交互演示',
         items: [
+          { text: 'Web 管理端 (@shygon/admin-ui · 72)', link: '/components/admin' },
+          { text: '移动端 H5 (@shygon/mobile-ui · 62)', link: '/components/mobile' },
           { text: '在线 Props 调试台', link: '/components/playground' },
-          { text: 'Web 管理端 (@shygon/admin-ui)', link: '/components/admin' },
-          { text: '移动端 H5 (@shygon/mobile-ui)', link: '/components/mobile' },
+        ],
+      },
+      {
+        text: '完整交互演示站',
+        items: [
+          { text: '打开 Web 完整演示站 ↗', link: `${base}demo/admin/`, target: '_blank' },
+          { text: '打开移动端 H5 展台 ↗', link: `${base}demo/mobile/`, target: '_blank' },
         ],
       },
     ],
@@ -43,7 +60,12 @@ export default defineConfig({
       provider: 'local',
     },
     outline: {
+      level: [2, 3],
       label: '本页目录',
+    },
+    footer: {
+      message: '基于 MIT License 开源协议发布 · 暖茶森绿 × 清润亚麻 Flat 2.0',
+      copyright: 'Copyright © 2026 Shygon UI Contributors',
     },
   },
   vite: {

@@ -28,10 +28,24 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build:tokens
+      - name: Build Web Admin Live Demo
+        env:
+          VITE_DEMO_BASE: ./
+        run: npm --workspace=@shygon/admin-ui run build:demo
+      - name: Build Mobile H5 Live Demo
+        env:
+          VITE_DEMO_BASE: ./
+        run: npm --workspace=@shygon/mobile-ui run build:demo
       - name: Build VitePress Docs
         env:
           VITEPRESS_BASE: ${{ steps.pages.outputs.base_path }}
         run: npm run docs:build
+      - name: Bundle Live Demos into Pages Output
+        run: |
+          mkdir -p docs-site/.vitepress/dist/demo/admin docs-site/.vitepress/dist/demo/mobile
+          cp -r shygon-admin-ui/dist-demo/* docs-site/.vitepress/dist/demo/admin/
+          cp -r shygon-mobile-ui/dist-demo/* docs-site/.vitepress/dist/demo/mobile/
+          touch docs-site/.vitepress/dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs-site/.vitepress/dist
