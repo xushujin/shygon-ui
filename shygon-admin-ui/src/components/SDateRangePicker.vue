@@ -233,7 +233,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
   box-shadow: 0 0 0 3.5px var(--sg-primary-ring);
 }
 .s-drp__icon { color: var(--sg-primary-500); }
-.s-drp__val { font-size: 13px; font-weight: 600; color: var(--sg-text-primary); }
+.s-drp__val { font-size: 13px; font-weight: 600; color: var(--sg-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-drp__ph { font-size: 13px; color: var(--sg-text-disabled); }
 
 .s-drp__panel {

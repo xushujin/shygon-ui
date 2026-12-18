@@ -184,8 +184,8 @@
   --sg-primary-800: #234E38;
   --sg-primary-900: #142D20;
 
-  --sg-primary-gradient: linear-gradient(180deg, #56A87E 0%, #3E8B64 100%);
-  --sg-primary-gradient-hover: linear-gradient(180deg, #62B48A 0%, #499770 100%);
+  --sg-primary-gradient: linear-gradient(180deg, #3A8660 0%, #2B6B4B 100%);
+  --sg-primary-gradient-hover: linear-gradient(180deg, #43966C 0%, #327A56 100%);
   --sg-primary-soft: rgba(74, 154, 113, 0.16);
   --sg-primary-soft-hover: rgba(74, 154, 113, 0.24);
   --sg-primary-border: rgba(74, 154, 113, 0.28);
@@ -216,7 +216,7 @@
   --sg-text-secondary: #A3B0A8;
   --sg-text-tertiary: #707E76;
   --sg-text-disabled: #49544E;
-  --sg-text-on-primary: #0F1D15;
+  --sg-text-on-primary: #F7FAF8;
   --sg-text-on-dark: #EDF2EE;
 
   --sg-border-subtle: rgba(228, 240, 232, 0.07);

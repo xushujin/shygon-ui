@@ -12,6 +12,11 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['link', { rel: 'alternate icon', href: `${base}favicon.ico` }],
+    [
+      'script',
+      {},
+      `try{if(!localStorage.getItem('vitepress-theme-appearance'))localStorage.setItem('vitepress-theme-appearance','light')}catch{}`,
+    ],
   ],
   themeConfig: {
     siteTitle: 'Shygon UI',

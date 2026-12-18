@@ -1,29 +1,86 @@
+/* ==========================================================================
+   Shygon UI VitePress Theme Alignment — 100% Warm Tea Forest × Sage Linen
+   Eliminates cold default VitePress grays & isolates interactive demo boxes
+   ========================================================================== */
+
 :root {
-  --vp-c-brand-1: #2F6E51;
-  --vp-c-brand-2: #245840;
+  --vp-c-brand-1: var(--sg-primary-500);
+  --vp-c-brand-2: var(--sg-primary-600);
   --vp-c-brand-3: #397D5E;
-  --vp-c-brand-soft: rgba(47, 110, 81, 0.12);
-  --vp-c-bg: #F3F4EE;
-  --vp-c-bg-alt: #EAECE4;
-  --vp-c-bg-soft: #FCFCF9;
+  --vp-c-brand-soft: var(--sg-primary-soft);
+
+  --vp-c-bg: var(--sg-bg-canvas);
+  --vp-c-bg-alt: var(--sg-bg-subtle);
+  --vp-c-bg-elv: var(--sg-bg-elevated);
+  --vp-c-bg-soft: var(--sg-bg-surface);
+
+  --vp-c-text-1: var(--sg-text-primary);
+  --vp-c-text-2: var(--sg-text-secondary);
+  --vp-c-text-3: var(--sg-text-tertiary);
+
+  --vp-c-divider: var(--sg-border-subtle);
+  --vp-c-border: var(--sg-border-default);
+  --vp-c-gutter: var(--sg-border-subtle);
+  --vp-c-default-soft: var(--sg-bg-subtle);
+  --vp-c-gray-soft: var(--sg-bg-subtle);
+  --vp-code-bg: var(--sg-bg-subtle);
+  --vp-code-color: var(--sg-primary-600);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #FCFBF7;
+  --vp-button-brand-bg: var(--sg-primary-500);
+  --vp-button-brand-hover-bg: var(--sg-primary-600);
+  --vp-button-brand-active-bg: var(--sg-primary-700);
+
+  --vp-button-alt-border: var(--sg-border-default);
+  --vp-button-alt-text: var(--sg-text-primary);
+  --vp-button-alt-bg: var(--sg-bg-surface);
+  --vp-button-alt-hover-bg: var(--sg-bg-elevated);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #2F6E51 20%, #C4833F 100%);
 }
 
 .dark {
-  --vp-c-brand-1: #56A87E;
-  --vp-c-brand-2: #60B086;
-  --vp-c-brand-3: #4A9A71;
-  --vp-c-bg: #121714;
-  --vp-c-bg-alt: #181F1B;
-  --vp-c-bg-soft: #1F2823;
+  --vp-c-brand-1: var(--sg-primary-600);
+  --vp-c-brand-2: var(--sg-primary-500);
+  --vp-c-brand-3: var(--sg-primary-700);
+  --vp-c-brand-soft: var(--sg-primary-soft);
+
+  --vp-c-bg: var(--sg-bg-canvas);
+  --vp-c-bg-alt: var(--sg-bg-subtle);
+  --vp-c-bg-elv: var(--sg-bg-elevated);
+  --vp-c-bg-soft: var(--sg-bg-surface);
+
+  --vp-c-text-1: var(--sg-text-primary);
+  --vp-c-text-2: var(--sg-text-secondary);
+  --vp-c-text-3: var(--sg-text-tertiary);
+
+  --vp-c-divider: var(--sg-border-subtle);
+  --vp-c-border: var(--sg-border-default);
+  --vp-c-gutter: var(--sg-border-subtle);
+  --vp-c-default-soft: var(--sg-bg-surface);
+  --vp-c-gray-soft: var(--sg-bg-surface);
+  --vp-code-bg: var(--sg-bg-surface);
+  --vp-code-color: var(--sg-primary-300);
+
+  --vp-button-brand-text: #F7FAF8;
+  --vp-button-brand-bg: #367F5B;
+  --vp-button-brand-hover-bg: #43966C;
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #60B086 20%, #DFA05B 100%);
 }
 
+/* Interactive Shygon Demo Container (matches SCard Flat 2.0 Surface) */
 .sg-demo-box {
-  margin: 16px 0;
-  padding: 20px;
-  border-radius: 20px;
-  background: var(--sg-surface-grad);
-  border: 1px solid var(--sg-border-default);
+  margin: 14px 0 22px;
+  padding: 18px 20px;
+  border-radius: var(--sg-radius-xl);
+  background: var(--sg-bg-surface);
+  border: 1px solid var(--sg-border-subtle);
   box-shadow: inset 0 1px 0 var(--sg-rim-light), var(--sg-shadow-sm);
+  color: var(--sg-text-primary);
+  line-height: 1.5;
 }
 
 .sg-demo-row {
@@ -34,14 +91,103 @@
 }
 
 .sg-phone-demo {
-  max-width: 375px;
-  margin: 16px auto;
+  max-width: 382px;
+  margin: 16px auto 24px;
   padding: 18px 16px;
-  border-radius: 30px;
+  border-radius: 32px;
   background: var(--sg-bg-canvas);
   border: 6px solid var(--sg-bg-elevated);
   box-shadow: 0 0 0 1px var(--sg-border-default), var(--sg-shadow-md);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  color: var(--sg-text-primary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Strict Isolation: prevent VitePress .vp-doc Markdown CSS from polluting
+   Shygon UI live components (especially STable, SCard, SAlert, SmCard)
+   ========================================================================== */
+.vp-doc .sg-demo-box table,
+.vp-doc .sg-phone-demo table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  overflow: visible;
+}
+
+.vp-doc .sg-demo-box tr,
+.vp-doc .sg-phone-demo tr {
+  background-color: transparent;
+  border-top: none;
+  transition: background-color 140ms;
+}
+
+.vp-doc .sg-demo-box tr:nth-child(2n),
+.vp-doc .sg-phone-demo tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc .sg-demo-box .s-tbl.is-striped .s-tbl__row:nth-child(even) {
+  background: var(--sg-table-stripe);
+}
+
+.vp-doc .sg-demo-box .s-tbl__row:hover {
+  background: var(--sg-primary-50);
+}
+
+.vp-doc .sg-demo-box .s-tbl__row.is-selected {
+  background: var(--sg-primary-soft);
+}
+
+.vp-doc .sg-demo-box th,
+.vp-doc .sg-demo-box td,
+.vp-doc .sg-phone-demo th,
+.vp-doc .sg-phone-demo td {
+  border: none;
+  border-bottom: 1px solid var(--sg-border-subtle);
+  padding: 7px 10px;
+}
+
+.vp-doc .sg-demo-box th {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--sg-text-tertiary);
+  background: var(--sg-bg-subtle);
+}
+
+.vp-doc .sg-demo-box td {
+  font-size: 13px;
+  color: var(--sg-text-primary);
+}
+
+.vp-doc .sg-demo-box p,
+.vp-doc .sg-phone-demo p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.vp-doc .sg-demo-box h3,
+.vp-doc .sg-demo-box h4,
+.vp-doc .sg-phone-demo h3,
+.vp-doc .sg-phone-demo h4 {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.vp-doc .sg-demo-box ul,
+.vp-doc .sg-demo-box ol,
+.vp-doc .sg-phone-demo ul,
+.vp-doc .sg-phone-demo ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .sg-demo-box li + li,
+.vp-doc .sg-phone-demo li + li {
+  margin-top: 0;
 }

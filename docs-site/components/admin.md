@@ -266,7 +266,7 @@ const adminDemoUrl = withBase('/demo/admin/')
 ### 3. 日期区间、时间、取色器与双向穿梭框（`SDateRangePicker` / `SDatePicker` / `STimePicker` / `SColorPicker` / `STransfer`）
 
 <div class="sg-demo-box">
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px">
     <SDateRangePicker v-model="range" label="双月日期区间 (内置近 7/30/90 天)" />
     <SDatePicker v-model="pickedDate" label="单日历 (SDatePicker)" />
     <STimePicker v-model="pickedTime" label="双列时间 (STimePicker)" />
